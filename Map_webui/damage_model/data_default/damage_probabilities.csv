@@ -1,0 +1,14 @@
+component,p_replace_partial,p_replace_full,p_repair_partial,p_repair_full
+power_transformer,0.0,0.05,0.001,0.2
+current_transformer,0.0,0.001,0.0,0.0
+potential_transformer,0.0,0.002,0.0,0.0
+disconnect_stick,0.0,0.0,0.0,0.0
+disconnect_motor,0.0,0.0,0.0,0.0
+voltage_regulator,0.0,0.05,0.001,0.1
+relay_house,0.0,0.2,0.5,0.8
+relay_panel,0.2,0.4,0.3,0.6
+accessory_box,0.2,0.4,0.3,0.6
+surge_arrester,0.05,0.3,0.0,0.0
+breaker_sf6,0.0,0.001,0.001,0.002
+breaker_vacuum_oil,0.05,0.3,0.1,0.6
+circuit_switcher,0.0,0.01,0.0,0.005

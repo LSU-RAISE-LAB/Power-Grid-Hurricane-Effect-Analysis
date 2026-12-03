@@ -1,0 +1,185 @@
+﻿id,name,lat,lon,connected_to,grid_level,industrial,lines_735kV,lines_500kV,lines_345kV,lines_220-287kV,lines_100-161kV,lines_under100kV,lines_unknown,transformers_seen,good_image,tiger_dam_ft,elevation_ft,surge_color_cat1,surge_color_cat2,surge_color_cat3,surge_color_cat4,surge_color_cat5,has_generation,generation_gwh,generation_type,in_baton_rouge,parish,arcgis_subid,flood_map_sub,flood_map_area,fema_zone_sub,fema_zone_area
+1,Addis Entergy Power Station,30.3817305,-91.2552597,2;16;28;42;77;81;82;104;105;111;112;140;144;153;157;166;9999,3,,0,0,0,5,1,2,3,5,1,0.0,18.7,N,N,N,B,O,n,0,L,n,W,156,d,d,D,D
+2,Air Liquide Entergy Power Station,30.3243821,-91.2505788,1;15;105;157,0,,0,0,0,1,0,1,0,1,1,0.0,17.0,N,N,N,Y,R,n,0,L,n,W,149,d,d,D,D
+3,Air Products Entergy Power Station,30.2525664,-91.093867,112;182,2,y,0,0,0,0,2,0,0,1,0,0.0,17.0,N,B,R,R,R,n,0,L,n,O,80,d,d,D,D
+4,Alchem Entergy Power Station,30.2294437,-91.0522058,22;33;70;112,3,,0,0,0,0,3,0,0,2,1,0.0,17.9,N,B,R,R,R,n,0,L,n,O,85,s,s,D,D
+5,Alsen Entergy Power Station,30.5776017,-91.2123728,13;85;133,2,,0,0,0,0,0,3,0,2,0,0.0,67.7,N,N,N,N,N,n,0,L,n,E,59,n,n,X,AE
+6,Baker Entergy Power Station,30.5843388,-91.1695111,13;29;53;85;86;117;134,2,,0,0,0,1,0,2,0,2,0,0.0,72.4,N,N,N,N,N,n,0,L,n,E,18,n,h,X,AE
+7,Bayou Labutte Entergy Power Station,30.2566065,-91.1680077,36;54;112;154,4,,0,2,0,1,0,0,0,8,1,0.0,16.8,N,N,N,B,Y,n,0,L,n,O,,d,d,D,D
+8,Bayou Verret Entergy Power Station,30.0835652,-90.952492,66;88;9998,2,,0,0,0,0,1,0,1,5,1,0.0,16.8,N,N,O,R,R,n,0,L,n,O,140,d,d,D,D
+9,Bayview Entergy Power Station,30.3328309,-90.8324971,174;175,0,,0,0,0,0,0,2,0,1,0,0.0,7.1,Y,R,R,R,R,n,0,L,n,O,113,h,f,D,D
+10,Beauregard Entergy Power Station,30.4410485,-91.188285,11;32;58;104;109,2,n,0,0,0,0,0,1,1,3,1,0.0,29.8,N,N,N,Y,R,n,0,L,y,E,13,h,f,X,AE
+11,Belfair Entergy Power Station,30.4739011,-91.1443119,10;32;50;58;74;75;90;109;127,2,n,0,0,0,0,1,3,1,4,0,0.0,53.2,N,N,N,N,N,n,0,L,y,E,61,n,s,X,AE
+12,Belle Helene Entergy Power Station,30.1973598,-90.9920825,21;116,4,,0,0,0,3,0,0,0,3,1,0.0,18.0,N,Y,R,R,R,n,0,L,n,O,123,n,n,D,D
+13,Blount Entergy Power Station,30.5403402,-91.1930555,5;6;46;56;65;85;9998,3,n,0,0,0,0,0,5,0,2,0,0.0,70.3,N,N,N,N,N,n,0,L,y,E,56,n,n,X,AE
+14,Capitol Entergy Power Station,30.458352,-91.1894173,62;74,2,n,0,0,0,0,0,2,0,2,0,0.0,48.9,N,N,N,N,N,n,0,L,y,E,41,n,n,X,AE
+15,Chenango Entergy Power Station,30.325515,-91.264003,2;82;157,4,,0,0,0,2,0,0,0,2,0,0.0,15.8,N,N,N,Y,R,n,0,L,n,W,146,d,d,D,D
+16,Claire Entergy Power Station,30.358108,-91.2711757,1;82;153;9999,4,,0,0,0,2,0,0,1,1,0,0.0,15.7,N,N,N,O,R,n,0,L,n,W,154,d,d,D,D
+17,Clinton Entergy Power Station,30.8635842,-91.0230412,162;163,0,,0,0,0,0,0,1,0,1,0,0.0,182.9,N,N,N,N,N,n,0,L,n,O,108,n,s,D,D
+18,Colonial Springs Entergy Power Station,30.5282217,-91.7467895,183,0,,0,0,0,0,0,0,1,1,0,0.0,29.8,N,N,N,N,N,n,0,L,n,O,166,d,d,D,D
+19,Coly Entergy Power Station,30.4881656,-90.896265,40;49;56;57;61;69;84;112;124;158;161;176;180,4,,0,2,0,5,0,5,5,10,0,0.0,41.5,N,N,N,N,N,n,0,L,n,O,34,s,f,D,D
+20,Concord Entergy Power Station,30.4161378,-91.1393548,24;30;58,4,n,0,0,0,2,0,0,0,2,1,0.0,26.3,N,N,N,O,R,n,0,L,y,E,4,s,h,X,AE
+21,Conway Entergy Power Station,30.1739404,-90.9667461,12;33;78;95;106;112;116;148;160;167;169,4,,0,0,0,6,2,0,0,1,0,0.0,13.0,B,O,R,R,R,n,0,L,n,O,125,n,s,D,D
+22,Cosmar Entergy Power Station,30.227773,-91.068268,4;101,2,,0,0,0,0,2,0,0,2,0,0.0,16.9,N,Y,R,R,R,n,0,L,n,O,86,d,d,D,D
+23,Crown Zellerbach Entergy Power Station,30.7102582,-91.3215407,53;85;98,5,,0,0,0,0,2,0,0,4,0,0.0,68.2,N,N,N,N,N,n,0,L,n,O,92,n,n,D,D
+24,Dawson Creek Entergy Power Station,30.3912781,-91.0986245,20;51;73;92;104;107;108;109;121;128,4,n,0,0,0,2,0,1,0,3,1,0.0,37.9,N,N,N,N,B,n,0,L,n,E,66,n,s,X,AE
+25,Delmont Entergy Power Station,30.4946998,-91.1626381,35;129,4,n,0,0,0,2,0,0,1,1,1,0.0,56.9,N,N,N,N,N,n,0,L,y,E,37,n,h,X,AE
+26,Denham Springs Entergy Power Station,30.4811634,-90.959881,40;43;84;119;126,2,,0,0,0,0,1,0,1,2,0,0.0,50.1,N,N,N,N,N,n,0,L,n,O,23,n,f,D,D
+27,Derrick Entergy Power Station,30.2363051,-91.2431185,54;82,1,,0,0,0,2,0,0,0,2,0,0.0,8.4,N,N,Y,R,R,n,0,L,n,O,143,d,d,D,D
+28,Devin Entergy Power Station,30.4692891,-91.3119793,1;60;111;140;144;166,4,,0,0,0,1,1,0,0,1,0,0.0,15.1,N,N,N,O,R,n,0,L,n,W,162,d,d,D,D
+29,Dixie Baker Entergy Power Station,30.6116802,-91.1672538,6;117,0,,0,0,0,0,0,2,0,1,0,0.0,76.1,N,N,N,N,N,n,0,L,n,E,19,n,s,AE,AE
+30,Downtown Entergy Power Station,30.452478,-91.1778632,20;37;58;79,4,n,0,0,0,2,0,0,0,2,0,0.0,49.3,N,N,N,N,N,n,0,L,y,E,40,n,n,X,X
+31,Drusilla Entergy Power Station,30.4306966,-91.0859772,50;120,3,n,0,0,0,0,0,1,1,2,0,0.0,36.6,N,N,N,N,Y,n,0,L,y,E,6,n,s,AE,AE
+32,East Entergy Power Station,30.4494428,-91.1432618,10;11;58;109;120,2,n,0,0,0,0,0,3,0,4,0,0.0,48.3,N,N,N,N,N,n,0,L,y,E,39,n,n,AE,AE
+33,Ellem Entergy Power Station,30.2270775,-90.995123,4;21;70;95;112,1,,0,0,0,0,3,0,0,0,0,0.0,15.4,B,O,R,R,R,n,0,L,n,O,,s,s,D,D
+34,Enco Entergy Power Station,30.4910188,-91.1851714,37;41;56;79;145,4,y,0,0,0,4,0,0,0,6,1,0.0,63.3,N,N,N,N,N,n,0,L,n,E,35,n,n,X,X
+35,Esso Entergy Power Station,30.4892025,-91.1773442,25;37;38;79;145,4,y,0,0,0,3,0,0,0,4,0,0.0,63.0,N,N,N,N,N,n,0,L,n,E,42,n,n,X,AE
+36,Evergreen Entergy Power Station,30.2479215,-91.1719304,7;54;66;83;112;115;152;154;9998,4,,0,1,0,4,0,0,3,6,0,0.0,12.9,N,N,B,R,R,n,0,L,n,O,135,d,d,D,D
+37,Exxon Co Entergy Power Station,30.481764,-91.1889068,30;34;35;79,5,,0,0,0,4,0,0,0,4,0,0.0,56.4,N,N,N,N,N,Y,653.6,NG,n,E,43,n,n,X,AE
+38,Exxon Pipeline Entergy Power Station,30.4927349,-91.187308,35;145,0,y,0,0,0,1,0,0,0,2,0,0.0,60.6,N,N,N,N,N,n,0,L,n,E,44,n,n,X,X
+39,Fancy Point Entergy Power Station,30.7460264,-91.3309856,53;85;136;139;141;161;184,4,,0,2,0,7,0,0,0,8,0,0.0,113.6,N,N,N,N,N,n,0,L,n,O,101,n,n,D,D
+40,Flannery Rea Entergy Power Station,30.4748901,-91.0323863,19;26;43;56;84;119;124;125;126;135;9998,1,p,0,0,0,1,2,2,0,0,1,0.0,44.5,N,N,N,N,N,n,0,L,n,E,,s,f,A,AE
+41,Formosa Co Entergy Power Station,30.4989157,-91.1856083,34;62;87;111,5,y,0,0,0,2,0,0,0,3,0,0.0,50.2,N,N,N,N,N,Y,402.4,NG,n,E,46,n,n,X,AE
+42,Gardere Entergy Power Station,30.345584,-91.1415081,1;104;112,4,n,0,0,0,3,1,0,0,2,1,0.0,24.1,N,N,Y,R,R,n,0,L,y,E,167,n,f,X,AE
+43,Gloria Entergy Power Station,30.4562767,-91.0181406,26;40;50;119;126,2,n,0,0,0,0,2,0,1,2,1,0.0,45.0,N,N,N,N,N,n,0,L,n,E,10,n,h,X,AE
+44,Gonzales Entergy Power Station,30.2310357,-90.9044163,92;94;112;159,2,,0,0,0,1,1,0,1,2,0,0.0,7.5,O,R,R,R,R,n,0,L,n,O,127,s,h,D,D
+45,Goudchaux Entergy Power Station,30.5108568,-91.1774676,56;142,2,n,0,0,0,0,0,1,1,2,0,0.0,56.8,N,N,N,N,N,n,0,L,y,E,50,n,n,X,AE
+46,Grace Entergy Power Station,30.5621937,-91.2045653,13;52;133,1,,0,0,0,0,0,3,0,2,0,0.0,69.3,N,N,N,N,N,n,0,L,n,E,57,s,h,X,AE
+47,Grant Entergy Power Station,30.7508069,-91.3350749,103,0,,0,0,0,0,1,0,0,1,0,0.0,105.2,N,N,N,N,N,n,0,L,n,O,96,n,n,D,D
+48,Greenwell Springs Entergy Power Station,30.4790598,-91.1069389,50;67;75;91;129,3,n,0,0,0,1,2,0,0,2,0,0.0,55.7,N,N,N,N,N,n,0,L,y,E,64,n,h,X,AE
+49,Hammond Substation,30.5050608,-90.5171155,19;61;96;9998;9999,1,,0,0,0,4,0,0,0,3,1,0.0,41.6,N,N,N,N,N,n,0,L,n,O,117,s,f,D,D
+50,Harrelson Entergy Power Station,30.4358297,-91.0589958,11;31;43;48;57;67;75;80;90;91;108;112;121;127,4,n,0,0,0,5,2,0,2,4,1,0.0,42.1,N,N,N,N,N,n,0,L,y,E,75,n,s,X,AE
+51,Highland [LA] Entergy Power Station,30.3953994,-91.158769,24;73;92;104;107;108;109;121;128,2,n,0,0,0,0,0,1,2,2,0,0.0,42.9,N,N,N,N,N,n,0,L,y,E,168,n,s,X,AE
+52,Hoechst Entergy Power Station,30.5550553,-91.2010199,46;130,2,,0,0,0,0,0,2,0,1,0,0.0,71.5,N,N,N,N,N,n,0,L,n,E,15,n,s,X,AE
+53,Horseshoe Entergy Power Station,30.6700695,-91.2743787,6;23;39;85;86;134,4,,0,0,0,3,2,0,0,1,1,0.0,99.7,N,N,N,N,N,n,0,L,n,E,,n,n,X,A
+54,Iberville Entergy Power Station,30.2455727,-91.1815908,7;27;36;9998,1,,0,0,0,5,0,0,0,0,0,0.0,12.2,N,N,B,O,N,n,0,L,n,O,,d,d,D,D
+55,Irion Entergy Power Station,30.2730181,-91.2579775,105,0,,0,0,0,0,0,1,0,3,1,0.0,20.6,N,N,N,B,O,n,0,L,n,O,145,d,d,D,D
+56,Jaguar Entergy Power Station,30.5193768,-91.1826722,13;19;34;40;45;59;84;130;131;134;145,4,n,0,0,0,3,0,5,0,2,0,0.0,65.9,N,N,N,N,N,n,0,L,n,E,,n,n,X,AE
+57,Jones Creek Entergy Power Station,30.4233529,-91.0224089,19;50;108;171,3,n,0,0,0,1,0,2,0,2,1,0.0,39.1,N,N,N,N,N,n,0,L,n,E,11,n,s,X,AE
+58,Julia Entergy Power Station,30.4372633,-91.1735006,10;11;20;30;32;109;128,3,n,0,0,0,1,0,2,0,1,1,0.0,54.0,N,N,N,N,N,n,0,L,y,E,12,n,n,X,AE
+59,Kaiser Entergy Power Station,30.5048146,-91.1848555,56;68,2,y,0,0,0,0,0,2,0,2,0,0.0,60.5,N,N,N,N,N,n,0,L,n,E,47,n,n,X,AE
+60,Livonia Entergy Power Station,30.5468772,-91.5497924,28;111;144;183;9999,3,,0,0,0,0,2,2,0,2,0,0.0,25.0,N,N,N,N,Y,n,0,L,n,O,164,d,d,D,D
+61,Loblolly Entergy Power Station,30.4960326,-90.854096,19;49,0,,0,0,0,1,0,0,3,2,0,0.0,48.4,N,N,N,N,N,n,0,L,n,O,111,s,f,D,D
+62,Louisiana Station Entergy Power Station,30.4910222,-91.1874883,14;41;68;81;87;100;111;134;142,5,y,0,0,0,2,0,4,0,6,0,0.0,54.1,N,N,N,N,N,n,0,L,n,E,,n,n,X,AE
+63,LSU Entergy Power Station,30.4097275,-91.1814391,104;122,5,n,0,0,0,0,0,1,1,5,1,0.0,24.1,N,N,Y,R,R,Y,870.2,NG,y,E,8,s,f,X,AE
+64,Magnolia Entergy Power Station,30.2703125,-91.1543763,83;143,0,,0,0,0,1,0,0,0,2,0,0.0,23.4,N,N,N,N,Y,n,0,L,n,O,,d,d,D,D
+65,Main Line Entergy Power Station,30.5451426,-91.1673284,13;67;9998,0,y,0,0,0,0,0,2,0,2,0,0.0,66.6,N,N,N,N,N,n,0,L,n,E,14,n,s,X,AE
+66,McCall Entergy Power Station,30.1040586,-91.0891259,8;36;76;82,3,,0,0,0,1,0,0,3,1,1,0.0,9.5,N,B,O,R,R,n,0,L,n,O,137,d,d,D,D
+67,Mickens Entergy Power Station,30.5208975,-91.1236927,48;50;65;75;91;131;9998,3,n,0,0,0,0,1,2,0,2,1,0.0,59.8,N,N,N,N,N,n,0,L,y,E,54,s,h,X,AE
+68,Mohican Entergy Power Station,30.4927568,-91.1884794,59;62,2,y,0,0,0,0,0,2,0,2,0,0.0,54.5,N,N,N,N,N,n,0,L,n,E,45,n,n,X,AE
+69,Moler Entergy Power Station,30.5646026,-90.8950927,19;119;9998,1,,0,0,0,3,0,0,0,0,0,0.0,65.6,N,N,N,N,N,n,0,L,n,O,31,s,f,D,D
+70,Monochem Entergy Power Station,30.2089184,-91.0083425,4;33;95;112,2,,0,0,0,0,2,0,0,3,0,0.0,18.9,N,Y,R,R,R,n,0,L,n,O,90,n,n,D,D
+71,Mt Houmas Entergy Power Station,30.1962154,-91.0139836,97;148;150,1,,0,0,0,2,0,0,0,1,0,0.0,22.4,N,N,Y,R,R,n,0,L,n,O,,n,n,D,D
+72,Napoleonville Entergy Power Station,29.9466904,-91.0305134,76;9999,2,,0,0,0,0,1,0,1,2,0,0.0,18.0,N,N,B,O,R,n,0,L,n,O,139,d,d,D,D
+73,Nesser Entergy Power Station,30.408646,-91.0717512,24;51;92;104;107;108;109;121;128,0,n,0,0,0,0,0,1,0,2,0,0.0,30.1,N,N,N,Y,R,n,0,L,n,E,67,n,s,AE,AE
+74,Northdale Entergy Power Station,30.4680708,-91.1692464,11;14,2,n,0,0,0,0,0,1,1,2,0,0.0,52.8,N,N,N,N,N,n,0,L,y,E,51,n,n,X,AE
+75,Oak Villa Entergy Power Station,30.4572751,-91.08699,11;48;50;67;90;91;127;129,4,n,0,0,0,2,2,0,0,2,1,0.0,49.8,N,N,N,N,N,n,0,L,y,E,65,n,s,X,AE
+76,Paincourtville Entergy Power Station,30.004,-91.0915524,66;72,2,,0,0,0,0,1,0,1,4,0,0.0,7.9,N,Y,O,R,R,n,0,L,n,O,138,d,d,D,D
+77,Pam Entergy Power Station,30.3875979,-91.3196978,1,0,,0,0,0,0,0,1,0,1,0,0.0,11.1,N,B,Y,R,R,n,0,L,n,W,155,d,d,D,D
+78,Panama Entergy Power Station,30.1220046,-90.8650104,21;94;113;160;170,4,,0,0,0,2,0,0,2,0,0,0.0,4.5,O,R,R,R,R,n,0,L,n,O,131,s,h,D,D
+79,PDC 12,30.4813398,-91.1884206,30;34;35;37,0,p,0,0,0,4,0,0,0,0,0,0.0,61.4,N,N,N,N,N,n,0,L,n,E,,n,n,X,X
+80,Pecue Entergy Power Station,30.3616672,-91.047811,50;108;112;121,1,p,0,0,0,3,0,0,0,3,0,0.0,23.0,N,N,O,R,R,n,0,L,n,E,69,s,h,X,AE
+81,Placid Co Entergy Power Station,30.4750238,-91.2108262,1;62;100,0,,0,0,0,2,0,0,0,2,0,0.0,22.3,N,N,N,B,O,n,0,L,n,W,157,d,d,D,D
+82,Plaquemine Entergy Power Station,30.2615265,-91.2544097,1;15;16;27;66;157,4,,0,0,0,2,0,0,2,1,0,0.0,17.4,N,N,N,Y,R,n,0,L,n,O,144,d,d,D,D
+83,Point Pleasant Entergy Power Station,30.2520388,-91.1605905,36;64;112;143,4,,0,0,0,3,0,0,0,0,0,0.0,17.4,N,N,N,Y,O,n,0,L,n,O,,d,d,D,D
+84,Polyform Entergy Power Station,30.4879106,-90.9229427,19;26;40;56,0,,0,0,0,1,0,0,2,1,0,0.0,45.5,N,N,N,N,N,n,0,L,n,O,24,s,f,D,D
+85,Port Hudson Entergy Power Station,30.6387872,-91.2451753,5;6;13;23;39;53;86;89;98;117;118;119;134;162,4,,0,0,0,4,2,4,0,5,0,0.0,88.6,N,N,N,N,N,n,0,L,n,E,58,n,n,X,A
+86,Repapco Entergy Power Station,30.6527643,-91.2799731,6;53;85;134,0,,0,0,0,1,0,0,0,2,0,0.0,90.9,N,N,N,N,N,Y,760.7,BL,n,E,21,n,n,X,A
+87,Riverview Entergy Power Station,30.4918181,-91.2164938,41;62;111,1,,0,0,0,1,0,0,0,1,0,0.0,23.0,N,N,N,N,Y,n,0,L,n,W,163,d,d,D,D
+88,Saint James Entergy Power Station,30.001049,-90.8936316,8;147,2,,0,0,0,1,0,0,1,2,0,0.0,5.0,B,R,R,R,R,n,0,L,n,O,141,d,d,D,D
+89,Sandy Creek Entergy Power Station,30.695914,-91.2656305,85;162;9999,0,n,0,0,0,0,0,2,0,1,0,0.0,71.8,N,N,N,N,N,n,0,L,n,E,93,n,n,A,A
+90,Sears Entergy Power Station,30.4544089,-91.1254732,11;50;75;127,2,n,0,0,0,0,2,0,0,2,0,0.0,52.2,N,N,N,N,N,n,0,L,y,E,38,n,n,X,AE
+91,Sharp Entergy Power Station,30.4721164,-91.0606373,48;50;67;75;126,2,n,0,0,0,0,1,1,0,2,0,0.0,50.0,N,N,N,N,N,n,0,L,y,E,77,n,s,X,AE
+92,Shenandoah Entergy Power Station,30.3878528,-91.0048692,24;44;51;73;104;107;108;109;112;121;128;159;9998,2,,0,0,0,0,1,1,0,2,0,0.0,22.4,N,N,Y,R,R,n,0,L,n,E,73,s,h,AE,AE
+93,Sidco Entergy Power Station,30.328801,-91.2774568,105;153;155;156,0,,0,0,0,0,0,1,0,2,0,0.0,12.7,N,N,B,R,R,n,0,L,n,W,152,d,d,D,D
+94,Sorrento Entergy Power Station,30.1855124,-90.8488241,44;78;113;159;160;169;173;9999,4,,0,0,0,3,0,0,3,3,0,0.0,5.0,R,R,R,R,R,n,0,L,n,O,128,s,f,D,D
+95,Southwood Entergy Power Station/Geismar cogen,30.208596,-90.9911437,21;33;70,6,,0,0,0,0,2,0,0,5,0,0.0,19.2,B,B,O,R,R,y,585.7,NG,n,O,124,n,n,D,D
+96,Springfield Entergy Power Station,30.4506749,-90.5739451,49;173,1,,0,0,0,2,0,0,0,1,0,0.0,25.7,N,N,N,Y,Y,n,0,L,n,O,,s,f,D,D
+97,St Gabriel Entergy Power Station,30.2298005,-91.0665379,71;114;150;9998,4,y,0,0,0,3,0,0,0,3,0,0.0,15.6,N,Y,R,R,R,n,0,L,n,O,29,d,d,D,D
+98,Starhill Entergy Power Station,30.710534168947245,-91.28389252659508,23;85,0,,0,0,0,0,1,0,0,3,0,0.0,105.3,N,N,N,N,N,n,0,L,n,O,94,n,n,D,D
+99,Stauffer Entergy Power Station,30.2428938,-91.1040669,101;182,2,y,0,0,0,0,2,0,0,2,0,0.0,18.7,N,B,R,R,R,n,0,L,n,O,81,d,d,D,D
+100,Sugar House Entergy Power Station,30.4886651,-91.2157459,62;81,2,,0,0,0,1,0,0,0,0,0,0.0,23.4,N,N,N,N,Y,n,0,L,n,W,158,d,d,D,D
+101,Sutan Co Entergy Power Station,30.2370188,-91.0956439,22;99,2,y,0,0,0,0,2,0,0,2,0,0.0,19.7,N,B,O,R,R,n,0,L,n,O,83,d,d,D,D
+102,Texas Eastern Transmission,30.836179,-91.25301,162;164;184,0,,0,0,0,0,0,0,1,3,0,0.0,188.3,N,N,N,N,N,n,0,L,n,O,105,n,n,D,D
+103,Thomas Entergy Power Station,30.5626368,-91.1767289,47;134,2,,0,0,0,0,2,0,0,2,0,0.0,66.3,N,N,N,N,N,n,0,L,n,E,53,h,f,X,AE
+104,Tiger Entergy Power Station,30.3848613,-91.176025,1;10;24;42;51;63;73;92;107;108;109;112;121;122;128,4,n,0,0,0,3,1,1,5,5,0,0.0,23.3,N,N,Y,R,R,n,0,L,y,E,9,y,f,X,AE
+105,Turnerville Entergy Power Station,30.3161792,-91.2506555,1;2;55;93;153;155;156;9998,3,,0,0,0,0,0,3,0,2,0,0.0,18.3,N,N,N,Y,O,n,0,L,n,O,153,d,d,D,D
+106,Vulchlor Entergy Power Station,30.1828128,-90.976639,21;116;148,4,,0,0,0,2,0,0,0,2,0,0.0,14.7,B,O,R,R,R,n,0,L,n,O,122,n,n,D,D
+107,Ward Creek Entergy Power Station,30.3854338,-91.0861894,24;51;73;92;104;108;109;112;121;128,4,n,0,0,0,2,0,1,0,2,0,0.0,25.6,N,N,B,O,R,n,0,L,n,E,68,n,s,X,AE
+108,Weiner Entergy Power Station,30.4098597,-91.028945,24;50;51;57;73;80;92;104;107;109;112;121;128,4,,0,0,0,5,0,1,0,2,1,0.0,4.2,N,N,N,N,N,n,0,L,n,E,74,n,s,X,AE
+109,Westdale Entergy Power Station,30.4277968,-91.1369631,10;11;24;32;51;58;73;92;104;107;108;121;128,2,n,0,0,0,0,0,2,0,2,0,0.0,54.4,N,N,N,N,N,n,0,L,y,E,2,n,h,X,AE
+110,Westlake Vinyls Entergy Power Station,30.2103619,-91.0076706,167,2,Y,0,0,0,3,0,0,3,2,0,0.0,17.9,N,Y,R,R,R,n,0,L,n,O,89,n,n,D,D
+111,Wilbert Entergy Power Station,30.4545989,-91.3133704,1;28;41;60;62;87;140;144;166;9999,4,,0,0,0,2,2,0,1,1,0,0.0,13.3,N,N,B,R,R,n,0,L,n,W,161,d,d,D,D
+112,Willow Glen Entergy Power Station,30.2768246,-91.1103295,1;3;4;7;19;21;33;36;42;44;50;70;80;83;92;104;107;108;114;115;159;9999,4,,0,3,0,13,11,0,0,7,0,0.0,17.0,N,B,R,R,R,n,0,L,n,O,70,d,d,D,D
+113,Wilton Entergy Power Station,30.0860365,-90.8328891,78;94;9999,2,,0,0,0,0,0,0,3,0,0,0.0,5.9,O,R,R,R,R,n,0,L,n,O,132,d,d,D,D
+114,Wintz Entergy Power Station,30.2549557,-91.0957154,97;112,4,p,0,0,0,2,0,0,0,1,0,0.0,17.0,N,B,R,R,R,n,0,L,n,O,28,d,d,D,D
+115,Wise Entergy Power Station,30.2462762,-91.1616267,36;112,0,,0,0,0,1,0,0,0,0,0,0.0,14.0,N,N,B,O,R,n,0,L,n,O,133,d,d,D,D
+116,Woodstock Co Entergy Power Station,30.1862452,-90.9867333,12;21;106;148,4,,0,0,0,2,0,0,0,8,0,0.0,16.5,N,Y,R,R,R,n,0,L,n,O,121,n,n,D,D
+117,Zachary Entergy Power Station,30.6500773,-91.1575826,6;29;85;118,0,,0,0,0,0,0,2,0,2,0,0.0,103.9,N,N,N,N,N,n,0,L,n,E,60,n,h,X,AE
+118,Zachary Rea Entergy Power Station,30.6421257,-91.1612123,85;117;135;9998,2,,0,0,0,0,0,3,0,2,0,0.0,90.8,N,N,N,N,N,n,0,L,n,E,20,n,s,X,AE
+119,Zoar Entergy Power Station,30.5673351,-91.0036409,26;40;43;69;85;126,4,,0,0,0,2,1,0,0,2,0,0.0,64.4,N,N,N,N,N,n,0,L,n,E,22,s,f,X,AE
+120,Unknown substation at Jefferson Hwy,30.4298598,-91.1088748,31;32,2,n,0,0,0,0,0,2,0,2,0,0.0,48.5,N,N,N,N,N,n,0,L,y,E,62,,,,
+121,Unknown substation at Jefferson Hwy#2,30.3892429,-91.0342951,24;50;51;73;80;92;104;107;108;109;128,4,n,0,0,0,2,0,1,0,2,0,0.0,25.2,N,N,N,Y,O,n,0,L,n,E,26,,,,
+122,Unknown substation at Alaska St,30.4227766,-91.1840903,63;104,2,n,0,0,0,0,0,2,1,3,0,0.0,31.6,N,N,Y,R,R,n,0,L,y,E,3,,,,
+123,Unknown substation at Powell Ln,30.4599489,-90.918187,124;172,2,,0,0,0,0,0,2,0,1,0,0.0,36.3,N,N,N,N,N,n,0,L,n,O,79,,,,
+124,Unknown substation at Lockhart Rd,30.4999749,-90.9178942,19;40;123;135;9998,3,,0,0,0,0,0,4,0,2,0,0.0,48.2,N,N,N,N,N,n,0,L,n,O,25,,,,
+125,Unknown substation next to Flannery Rea,30.4731786,-91.0326547,40,1,n,0,0,0,0,0,1,0,2,0,0.0,44.5,N,N,N,N,N,n,0,L,n,E,7,,,,
+126,Sharp Entergy substation (Unknown substation at S Choctaw Dr),30.4741811,-91.0430955,26;40;43;91;119,2,n,0,0,0,0,1,1,0,1,0,0.0,49.2,N,N,N,N,N,n,0,L,n,E,76,,,,
+127,Unknown substation at Wooddale Blvd,30.4560513,-91.1081257,11;50;75;90,2,n,0,0,0,0,2,0,0,2,0,0.0,52.1,N,N,N,N,N,n,0,L,y,E,63,,,,
+128,Unknown substation at Broussard St,30.4364429,-91.153507,24;51;58;73;92;104;107;108;109;121,2,n,0,0,0,0,0,1,2,4,0,0.0,34.7,N,N,N,B,O,n,0,L,y,E,1,,,,
+129,Unknown substation at Evangeline St,30.4925707,-91.1347283,25;48;75,4,n,0,0,0,2,0,0,0,2,0,0.0,54.1,N,N,N,N,N,n,0,L,y,E,5,,,,
+130,Unknown substation at W.K. Gordon St,30.5303542,-91.188,52;56,2,n,0,0,0,0,0,2,0,2,0,0.0,61.9,N,N,N,N,N,n,0,L,y,E,55,,,,
+131,Unknown substation at 72nd Ave,30.5149778,-91.1605189,56;67,2,n,0,0,0,0,0,2,0,2,0,0.0,59.7,N,N,N,N,N,n,0,L,y,E,52,,,,
+132,Unknown substation at Linde LLC (probably not a substation!),30.5602986,-91.20346,,0,y,0,0,0,0,0,0,0,0,0,0.0,69.0,N,N,N,N,N,n,0,L,n,E,16,,,,
+133,Unknown substation at ExxonMobil Baton Rouge Polyolefins,30.5603256,-91.2139492,5;46,2,y,0,0,0,0,0,2,2,4,0,0.0,75.5,N,N,N,N,N,n,0,L,n,E,17,,,,
+134,Unknown substation at ExxonMobil Baton Rouge Plastics Plant,30.5533244,-91.1774479,6;53;56;62;85;86;103,4,y,0,0,0,2,1,1,0,3,0,0.0,68.2,N,N,N,N,N,n,0,L,n,E,36,,,,
+135,Unknown substation at Denham Rd,30.5915131,-91.0060798,40;118;124;177;181;9999,3,n,0,0,0,0,0,1,3,1,0,0.0,69.6,N,N,N,N,N,n,0,L,n,E,106,,,,
+136,Big Cajun 2 Power Plant,30.7268321,-91.3686475,39;154;9999,6,PP,0,2,0,0,0,0,0,4,0,0.0,37.7,N,N,N,N,N,y,2200,"O, NG",n,O,109,,,,
+137,Unknown substation at Patin Dyke Rd,30.6830363,-91.3740081,138;9999,3,n,0,0,0,0,0,1,2,1,0,0.0,35.7,N,N,N,N,N,n,0,L,n,O,,,,,
+138,Unknown substation at Sweet Home Ln,30.6730016,-91.3714274,137;139;140;9999,4,n,0,0,0,2,0,0,3,4,0,0.0,33.9,N,N,N,N,N,n,0,L,n,O,110,,,,
+139,Unknown substation at Ventress Rd,30.6732669,-91.3766702,39;138;184;9999,4,n,0,0,0,2,0,0,0,0,0,0.0,34.8,N,N,N,N,N,n,0,L,n,O,99,,,,
+140,Big Cajun 1 Power Plant,30.6726548,-91.3550597,1;28;111;138;144;166,6,PP,0,0,0,2,0,0,0,6,0,0.0,36.3,N,N,N,N,N,y,151,NG,n,O,97,,,,
+141,River Bend Power Station,30.7575717,-91.3317448,39,6,PP,0,0,0,3,0,0,0,5,0,0.0,92.7,N,N,N,N,N,y,7000,N,n,O,95,,,,
+142,Unknown substation at ExxonMobil Baton Rouge Chemical North,30.501445,-91.1742167,45;62,2,y,0,0,0,0,0,1,1,2,0,0.0,47.2,N,N,N,N,N,n,0,L,n,E,48,,,,
+143,Magnolia Power Generation,30.2541205,-91.1633721,64;83,6,PP,0,0,0,1,0,0,0,1,0,0.0,18.8,N,N,N,O,R,y,0,L,n,O,134,,,,
+144,LA3 West Baton Rouge Solar Facility,30.4686765,-91.3226122,1;28;60;111;140;166,6,PP,0,0,0,1,1,0,0,20,0,0.0,13.3,N,N,B,R,R,Y,112.2,S,n,W,159,,,,
+145,Louisiana 1,30.4939012,-91.1786227,34;35;38;56,6,PP,0,0,0,2,0,0,0,3,0,0.0,58.6,N,N,N,N,N,Y,2900,"NG,G",n,E,49,,,,
+146,Plaquemine Cogeneration Plant,30.3218103,-91.241192,151;157,6,y,0,0,0,4,0,0,1,7,0,0.0,19.3,N,N,N,B,Y,Y,5300,"NG,G",n,O,148,,,,
+147,St. James Solar (LA),29.9753812,-90.7350957,88;9998;9999,6,PP,0,0,0,2,0,0,0,6,0,0.0,5.5,Y,O,R,R,R,Y,45.4,S,n,O,142,,,,
+148,Geismar,30.1882501,-91.0118204,21;71;106;116,5,y,0,0,0,2,0,0,0,1,0,0.0,24.1,N,N,O,R,R,Y,514.1,"NG,G",n,O,119,,,,
+149,Shell Chemical,30.180173,-91.0040433,71;21,5,y,0,0,0,1,0,0,1,1,0,0.0,20.0,N,Y,R,R,R,Y,572.3,NG,n,O,120,,,,
+150,Carville Energy LLC,30.2289064,-91.0640914,71;97,6,y,0,0,0,2,0,0,0,0,0,0.0,13.7,N,N,Y,R,R,Y,3000,NG,n,O,87,,,,
+151,LaO Energy Systems,30.3183268,-91.2265332,146,6,y,0,0,0,0,0,0,1,4,0,0.0,22.2,N,N,N,B,O,Y,1400,"NG,G",n,O,147,,,,
+152,Westlake Plaquemine,30.2648377,-91.1857368,36;9998,6,y,0,0,0,0,2,0,5,3,0,0.0,16.1,N,N,B,O,R,Y,1400,"NG,G",n,O,136,,,,
+153,Unknown substation at Sid Richardson Rd,30.336133,-91.2708273,1;16;93;105;155;156;157,1,,0,0,0,2,0,2,0,0,1,0.0,11.2,N,N,B,R,R,n,,,n,W,,,,,
+154,Unknown subsation at Hurdle Rd,30.4420809,-91.4755627,7;36;136;9999,1,,0,3,0,0,0,0,0,2,0,0.0,17.5,N,N,N,O,R,n,,,n,O,160,,,,
+155,Unknown substation at Bayou Bourbeaux,30.3179126,-91.3082591,93;105;153;156,2,,0,0,0,0,0,2,0,5,0,0.0,8.1,N,B,O,R,R,n,,,n,O,151,,,,
+156,Unknown substation at Bayou Bourbeaux#2,30.3105758,-91.3070673,93;105;153;155,0,,0,0,0,0,0,1,0,2,0,0.0,6.6,N,B,O,R,R,n,,,n,O,150,,,,
+157,Unknown substation at Bayou Bourbeaux#3,30.3277846,-91.2655987,1;2;15;82;146;153,4,,0,0,0,8,0,0,0,0,1,0.0,14.5,N,N,Y,O,R,n,,,n,W,,,,,
+158,Unknown subsation at S Vignes Rd,30.3717516,-90.9761838,19;159,4,,0,0,0,2,0,0,0,1,1,0.0,23.4,N,Y,R,R,R,n,,,n,E,71,,,,
+159,Unknown subsation at Darville Rd,30.3009178,-90.958387,44;92;94;112;158,4,,0,0,0,2,1,0,0,1,1,0.0,21.0,N,N,Y,R,R,n,,,n,O,84,,,,
+160,Unknown subsation at Hackett Canal,30.1506365,-90.9147172,21;78;94,0,,0,0,0,1,0,0,1,4,0,0.0,18.4,B,O,R,R,R,n,,,n,O,126,,,,
+161,Unknown subsation at Allen Ln,30.7496772,-90.8794052,19;39;9999,1,,0,4,0,0,0,0,0,0,1,0.0,135.4,N,N,N,N,N,n,,,n,O,112,,,,
+162,Unknown subsation at Walker Dr,30.8313739,-91.2076993,17;85;89;102;163;164;184,1,,0,0,0,0,0,3,0,0,1,0.0,169.0,N,N,N,N,N,n,,,n,O,104,,,,
+163,Unknown subsation at Hybiscus Dr,30.8579378,-91.0477387,17;162,2,,0,0,0,0,0,2,0,3,0,0.0,210.1,N,N,N,N,N,n,,,n,O,107,,,,
+164,Unknown subsation at Cutrer Rd,30.8466998,-91.3013276,102;162;165;184,2,,0,0,0,0,0,3,0,2,0,0.0,224.0,N,N,N,N,N,n,,,n,O,103,,,,
+165,Unknown subsation at Bains Rd,30.8282536,-91.3793834,164,2,,0,0,0,0,0,1,1,1,0,0.0,153.4,N,N,N,N,N,n,,,n,O,102,,,,
+166,Oxbow Solar 1,30.6674139,-91.3915031,1;28;111;140;144,6,,0,0,0,1,0,0,0,2,0,0.0,26.0,N,N,N,N,Y,Y,561.7,S,n,O,98,,,,
+167,Unknown subsation at Westlake Geismar,30.2149071,-91.0033911,21;110;168,5,,0,0,0,5,0,0,0,0,1,0.0,19.4,N,B,O,R,R,n,,,n,O,,,,,
+168,Unknown subsation at Methanex USA,30.2135542,-91.0196597,167,0,,0,0,0,1,0,0,0,2,0,0.0,19.7,N,N,Y,R,R,n,,,n,O,88,,,,
+169,Unknown subsation at Star Enterprise Rd,30.1167837,-90.8974573,21;94;170,4,,0,0,0,3,0,0,0,9,0,0.0,14.6,B,O,R,R,R,n,,,n,O,129,,,,
+170,Unknown subsation at Air Products Chemicals,30.1200517,-90.8697771,78;169,3,,0,0,0,1,0,0,1,5,0,0.0,7.5,R,R,R,R,R,n,,,n,O,130,,,,
+171,Unknown subsation at S Harrells Ferry Rd,30.4156899,-90.9726981,57;172,2,,0,0,0,0,0,2,0,1,0,0.0,35.5,N,N,N,N,B,n,,,n,E,72,,,,
+172,Unknown subsation at Rolling Acres Dr,30.3922444,-90.892021,123;171;173,2,,0,0,0,0,0,3,0,3,0,0.0,32.8,N,N,B,Y,O,n,,,n,O,78,,,,
+173,Unknown subsation at Keller Ln,30.2865971,-90.7861185,94;96;172;174;178;9999,4,,0,0,0,2,0,2,1,2,0,0.0,6.0,O,R,R,R,R,n,,,n,O,118,,,,
+174,Unknown subsation at Colyell Creek,30.3409564,-90.8234635,9;173;175,2,,0,0,0,0,0,1,1,1,0,0.0,10.7,O,R,R,R,R,n,,,n,O,,,,,
+175,Unknown subsation at Lake Village Rd,30.2874481,-90.8714551,9;174,0,,0,0,0,0,0,1,0,2,0,0.0,13.8,N,Y,R,R,R,n,,,n,O,91,,,,
+176,Unknown subsation at Reinninger Rd,30.5878498,-90.8863333,19;177;180;181,3,,0,0,0,0,0,4,0,2,0,0.0,73.5,N,N,N,N,N,n,,,n,O,32,,,,
+177,Unknown subsation at Courtney Ln,30.5165214,-90.6728173,135;176;179;9999,3,,0,0,0,0,0,3,0,1,0,0.0,46.5,N,N,N,N,N,n,,,n,O,115,,,,
+178,Unknown subsation at Old Frost Rd,30.3340212,-90.7303573,173;179,3,,0,0,0,0,0,3,0,0,0,0.0,15.9,N,B,O,R,R,n,,,n,O,114,,,,
+179,Unknown subsation at Caney Branch,30.4312186,-90.710593,177;178,0,,0,0,0,0,0,2,0,1,0,0.0,24.4,N,N,N,B,Y,n,,,n,O,116,,,,
+180,Unknown subsation at Duff Rd,30.5207374,-90.888449,19;176,2,,0,0,0,0,0,2,0,2,0,0.0,50.8,N,N,N,N,N,n,,,n,O,33,,,,
+181,Unknown subsation at Kripple K Rd,30.584211,-90.949726,135;176,2,,0,0,0,0,0,2,0,2,0,0.0,69.1,N,N,N,N,N,n,,,n,O,30,,,,
+182,Unknown subsation near Air Products,30.2465387,-91.1012266,3;99,2,,0,0,0,0,2,0,0,2,0,0.0,19.0,N,B,R,R,R,n,,,,,82,,,,
+183,Unknown subsation at W Atena Flaya,30.5252889,-91.7518287,18;60;9999,3,,0,0,0,0,3,0,1,2,0,0.0,22.6,N,N,N,N,N,n,,,,,165,,,,
+184,Francis Entergy Power Station,30.788810809918324,-91.38282234142743,39;102;139;162;164;9999,3,,0,0,0,1,0,2,1,2,0,0.0,164.0,N,N,N,N,N,n,,,,,100,,,,

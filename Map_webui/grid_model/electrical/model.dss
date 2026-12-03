@@ -1,0 +1,1043 @@
+! Transmission model built by build_electrical.py - base case: average load, average generation
+Clear
+Set DefaultBaseFrequency=60
+New Circuit.ebrp bus1=refbus basekv=230 pu=1.0 angle=0   ! reference only, nothing is connected to this bus
+New Vsource.src_s1 bus1=s1_230 basekv=230 pu=1.0 angle=0 MVAsc3=10000 MVAsc1=10000
+New Vsource.src_s16 bus1=s16_230 basekv=230 pu=1.0 angle=0 MVAsc3=10000 MVAsc1=10000
+New Vsource.src_s49 bus1=s49_230 basekv=230 pu=1.0 angle=0 MVAsc3=10000 MVAsc1=10000
+New Vsource.src_s60 bus1=s60_138 basekv=138 pu=1.0 angle=0 MVAsc3=5000 MVAsc1=5000
+New Vsource.src_s72 bus1=s72_138 basekv=138 pu=1.0 angle=0 MVAsc3=5000 MVAsc1=5000
+New Vsource.src_s89 bus1=s89_69 basekv=69 pu=1.0 angle=0 MVAsc3=2000 MVAsc1=2000
+New Vsource.src_s94 bus1=s94_230 basekv=230 pu=1.0 angle=0 MVAsc3=10000 MVAsc1=10000
+New Vsource.src_s111 bus1=s111_230 basekv=230 pu=1.0 angle=0 MVAsc3=10000 MVAsc1=10000
+New Vsource.src_s112 bus1=s112_500 basekv=500 pu=1.0 angle=0 MVAsc3=20000 MVAsc1=20000
+New Vsource.src_s113 bus1=s113_u230 basekv=230 pu=1.0 angle=0 MVAsc3=10000 MVAsc1=10000
+New Vsource.src_s135 bus1=s135_69 basekv=69 pu=1.0 angle=0 MVAsc3=2000 MVAsc1=2000
+New Vsource.src_s136 bus1=s136_500 basekv=500 pu=1.0 angle=0 MVAsc3=20000 MVAsc1=20000
+New Vsource.src_s137 bus1=s137_69 basekv=69 pu=1.0 angle=0 MVAsc3=2000 MVAsc1=2000
+New Vsource.src_s138 bus1=s138_230 basekv=230 pu=1.0 angle=0 MVAsc3=10000 MVAsc1=10000
+New Vsource.src_s139 bus1=s139_230 basekv=230 pu=1.0 angle=0 MVAsc3=10000 MVAsc1=10000
+New Vsource.src_s147 bus1=s147_230 basekv=230 pu=1.0 angle=0 MVAsc3=10000 MVAsc1=10000
+New Vsource.src_s154 bus1=s154_500 basekv=500 pu=1.0 angle=0 MVAsc3=20000 MVAsc1=20000
+New Vsource.src_s161 bus1=s161_500 basekv=500 pu=1.0 angle=0 MVAsc3=20000 MVAsc1=20000
+New Vsource.src_s173 bus1=s173_230 basekv=230 pu=1.0 angle=0 MVAsc3=10000 MVAsc1=10000
+New Vsource.src_s177 bus1=s177_69 basekv=69 pu=1.0 angle=0 MVAsc3=2000 MVAsc1=2000
+New Vsource.src_s183 bus1=s183_138 basekv=138 pu=1.0 angle=0 MVAsc3=5000 MVAsc1=5000
+New Vsource.src_s184 bus1=s184_230 basekv=230 pu=1.0 angle=0 MVAsc3=10000 MVAsc1=10000
+
+New LineCode.t69_linnet nphases=3 units=km r1=0.20300 x1=0.43891 c1=9.917 r0=0.38100 x0=1.31673 c0=5.950 normamps=529 emergamps=608
+New LineCode.t69_hawk nphases=3 units=km r1=0.14400 x1=0.42586 c1=10.234 r0=0.32200 x0=1.27758 c0=6.140 normamps=659 emergamps=758
+New LineCode.t69_drake nphases=3 units=km r1=0.08680 x1=0.40663 c1=10.739 r0=0.26480 x0=1.21988 c0=6.444 normamps=907 emergamps=1043
+New LineCode.t138_hawk nphases=3 units=km r1=0.14400 x1=0.47184 c1=9.202 r0=0.32200 x0=1.41551 c0=5.521 normamps=659 emergamps=758
+New LineCode.t138_drake nphases=3 units=km r1=0.08680 x1=0.45260 c1=9.608 r0=0.26480 x0=1.35781 c0=5.765 normamps=907 emergamps=1043
+New LineCode.t138_bittern nphases=3 units=km r1=0.05580 x1=0.43949 c1=9.941 r0=0.23380 x0=1.31847 c0=5.965 normamps=1184 emergamps=1362
+New LineCode.t138_2drake nphases=3 units=km r1=0.04340 x1=0.31335 c1=13.738 r0=0.22140 x0=0.94006 c0=8.243 normamps=1814 emergamps=2086
+New LineCode.t230_drake nphases=3 units=km r1=0.08680 x1=0.48946 c1=8.860 r0=0.26480 x0=1.46838 c0=5.316 normamps=907 emergamps=1043
+New LineCode.t230_bittern nphases=3 units=km r1=0.05580 x1=0.47635 c1=9.143 r0=0.23380 x0=1.42904 c0=5.486 normamps=1184 emergamps=1362
+New LineCode.t230_2drake nphases=3 units=km r1=0.04340 x1=0.35021 c1=12.258 r0=0.22140 x0=1.05064 c0=7.355 normamps=1814 emergamps=2086
+New LineCode.t230_2bittern nphases=3 units=km r1=0.02790 x1=0.34365 c1=12.525 r0=0.20590 x0=1.03096 c0=7.515 normamps=2368 emergamps=2723
+New LineCode.t500_3rail nphases=3 units=km r1=0.02443 x1=0.34031 c1=12.540 r0=0.20243 x0=1.02093 c0=7.524 normamps=2979 emergamps=3426
+New LineCode.t500_3bittern nphases=3 units=km r1=0.01860 x1=0.33672 c1=12.677 r0=0.19660 x0=1.01017 c0=7.606 normamps=3552 emergamps=4085
+
+New Line.l_l100308_1 bus1=j1_138 bus2=s47_138 linecode=t138_hawk length=28.579 units=km
+New Line.l_l100844_1 bus1=s82_230 bus2=jt157_100844_230 linecode=t230_drake length=7.898 units=km
+New Line.l_l100844_2 bus1=jt157_100844_230 bus2=s15_230 linecode=t230_drake length=0.413 units=km
+New Line.l_l101931_1 bus1=j5_230 bus2=j376_230 linecode=t230_drake length=13.905 units=km
+New Line.l_l102047_1 bus1=s141_230 bus2=s39_230 linecode=t230_drake length=1.339 units=km
+New Line.l_l102509_1 bus1=s19_230 bus2=jt84_102509_230 linecode=t230_drake length=3.055 units=km
+New Line.l_l102509_2 bus1=jt84_102509_230 bus2=jt40_102509_230 linecode=t230_drake length=10.616 units=km
+New Line.l_l102509_3 bus1=jt40_102509_230 bus2=s56_230 linecode=t230_drake length=23.415 units=km
+New Line.l_l103008_1 bus1=j10_138 bus2=s112_138 linecode=t138_hawk length=0.615 units=km
+New Line.l_l103343_1 bus1=h_union_carbide_230 bus2=h_dow_st_charles_operations_230 linecode=t230_drake length=3.325 units=km
+New Line.l_l103423_1 bus1=e12_230 bus2=h_little_gypsy_station_230 linecode=t230_drake length=0.178 units=km
+New Line.l_l103843_1 bus1=j13_69 bus2=e378_69 linecode=t69_linnet length=9.118 units=km
+New Line.l_l105098_1 bus1=j14_138 bus2=j356_138 linecode=t138_hawk length=9.364 units=km
+New Line.l_l105273_1 bus1=s122_69 bus2=j290_69 linecode=t69_linnet length=0.361 units=km
+New Line.l_l105869_1 bus1=s133_69 bus2=s5_69 linecode=t69_linnet length=2.807 units=km
+New Line.l_l106540_1 bus1=s85_230 bus2=jt53_106540_230 linecode=t230_drake length=6.357 units=km
+New Line.l_l106540_2 bus1=jt53_106540_230 bus2=s39_230 linecode=t230_drake length=12.815 units=km
+New Line.l_l106606_1 bus1=jt_bayview_69 bus2=s9_69 linecode=t69_linnet length=0.017 units=km
+New Line.l_l107208_1 bus1=h_teche_138 bus2=j14_138 linecode=t138_hawk length=23.811 units=km
+New Line.l_l107230_1 bus1=s135_u69 bus2=j194_69 linecode=t69_linnet length=7.557 units=km
+New Line.l_l107839_1 bus1=s128_u69 bus2=j23_69 linecode=t69_linnet length=4.585 units=km
+New Line.l_l107839_2 bus1=j23_69 bus2=s51_u69 linecode=t69_drake length=0.985 units=km
+New Line.l_l107839_2_c2 bus1=j23_69 bus2=s51_u69 linecode=t69_drake length=0.985 units=km
+New Line.l_l108323_1 bus1=h_waterford_230kv_230 bus2=h_luling_230 linecode=t230_drake length=15.524 units=km
+New Line.l_l109509_1 bus1=e25_69 bus2=e380_69 linecode=t69_linnet length=23.006 units=km
+New Line.l_l110306_1 bus1=s21_230 bus2=s106_230 linecode=t230_drake length=1.952 units=km
+New Line.l_l110625_1 bus1=j28_230 bus2=h_little_gypsy_station_230 linecode=t230_drake length=3.733 units=km
+New Line.l_l110985_1 bus1=j29_69 bus2=j34_69 linecode=t69_linnet length=0.106 units=km
+New Line.l_l111385_1 bus1=h_hopkins_138 bus2=j257_138 linecode=t138_hawk length=17.190 units=km
+New Line.l_l111549_1 bus1=s78_u230 bus2=s170_u230 linecode=t230_drake length=0.697 units=km
+New Line.l_l112166_1 bus1=h_waterford_3_230 bus2=h_waterford_230kv_230 linecode=t230_drake length=1.036 units=km
+New Line.l_l112597_1 bus1=jp_willowglen_conway_138 bus2=s112_138 linecode=t138_hawk length=13.977 units=km
+New Line.l_l113678_1 bus1=j34_69 bus2=s155_69 linecode=t69_linnet length=4.355 units=km
+New Line.l_l115033_1 bus1=s121_230 bus2=jt108_115033_230 linecode=t230_drake length=2.450 units=km
+New Line.l_l115033_2 bus1=jt108_115033_230 bus2=s50_230 linecode=t230_drake length=4.055 units=km
+New Line.l_l115208_1 bus1=s46_69 bus2=jp52_115208_69 linecode=t69_linnet length=0.762 units=km
+New Line.l_l115208_2 bus1=jp52_115208_69 bus2=s13_69 linecode=t69_linnet length=2.311 units=km
+New Line.l_l116226_1 bus1=e40_230 bus2=s12_230 linecode=t230_drake length=0.699 units=km
+New Line.l_l116499_1 bus1=s104_u69 bus2=j42_69 linecode=t69_linnet length=0.777 units=km
+New Line.l_l116499_2 bus1=j42_69 bus2=j250_69 linecode=t69_linnet length=1.869 units=km
+New Line.l_l117590_1 bus1=s112_230 bus2=s19_230 linecode=t230_drake length=33.769 units=km
+New Line.l_l117698_1 bus1=j44_138 bus2=h_youngsville_138 linecode=t138_hawk length=19.372 units=km
+New Line.l_l118846_1 bus1=s135_69 bus2=s181_69 linecode=t69_linnet length=5.857 units=km
+New Line.l_l119015_1 bus1=s117_69 bus2=jt_zacharyrea_69 linecode=t69_linnet length=1.021 units=km
+New Line.l_l119548_1 bus1=h_waterford_230kv_230 bus2=e382_230 linecode=t230_drake length=52.346 units=km
+New Line.l_l119659_1 bus1=h_morbihan_138 bus2=j353_138 linecode=t138_hawk length=34.158 units=km
+New Line.l_l119788_1 bus1=s51_u69 bus2=s104_u69 linecode=t69_drake length=2.773 units=km
+New Line.l_l119788_1_c2 bus1=s51_u69 bus2=s104_u69 linecode=t69_drake length=2.773 units=km
+New Line.l_l120657_1 bus1=h_luling_230 bus2=j266_230 linecode=t230_drake length=11.622 units=km
+New Line.l_l122684_1 bus1=j50_69 bus2=s156_69 linecode=t69_linnet length=0.422 units=km
+New Line.l_l122891_1 bus1=s92_69 bus2=jt108_122891_69 linecode=t69_linnet length=3.392 units=km
+New Line.l_l122891_2 bus1=jt108_122891_69 bus2=jt121_122891_69 linecode=t69_linnet length=2.408 units=km
+New Line.l_l122891_3 bus1=jt121_122891_69 bus2=j56_69 linecode=t69_linnet length=6.850 units=km
+New Line.l_l124181_1 bus1=jt_sandycreek_69 bus2=s85_69 linecode=t69_drake length=6.942 units=km
+New Line.l_l124181_1_c2 bus1=jt_sandycreek_69 bus2=s85_69 linecode=t69_drake length=6.942 units=km
+New Line.l_l124310_1 bus1=j55_230 bus2=j384_230 linecode=t230_drake length=0.563 units=km
+New Line.l_l125285_1 bus1=j56_69 bus2=s73_69 linecode=t69_linnet length=3.553 units=km
+New Line.l_l125530_1 bus1=s21_230 bus2=s167_230 linecode=t230_drake length=9.340 units=km
+New Line.l_l125567_1 bus1=j57_115 bus2=e386_115 linecode=t138_hawk length=13.028 units=km
+New Line.l_l126494_1 bus1=j58_138 bus2=e387_138 linecode=t138_hawk length=11.591 units=km
+New Line.l_l127513_1 bus1=j59_69 bus2=s66_u69 linecode=t69_linnet length=11.521 units=km
+New Line.l_l127594_1 bus1=s34_230 bus2=jt79_127594_230 linecode=t230_drake length=1.199 units=km
+New Line.l_l127594_2 bus1=jt79_127594_230 bus2=s37_230 linecode=t230_drake length=0.046 units=km
+New Line.l_l127892_1 bus1=h_norco_u230 bus2=j322_230 linecode=t230_drake length=0.211 units=km
+New Line.l_l128573_1 bus1=s112_230 bus2=j10_230 linecode=t230_drake length=0.744 units=km
+New Line.l_l128646_1 bus1=s36_230 bus2=jt115_128646_230 linecode=t230_drake length=0.857 units=km
+New Line.l_l128646_2 bus1=jt115_128646_230 bus2=s112_230 linecode=t230_drake length=6.806 units=km
+New Line.l_l128801_1 bus1=h_union_carbide_230 bus2=j339_230 linecode=t230_drake length=0.553 units=km
+New Line.l_l128884_1 bus1=h_waterford_230kv_230 bus2=j123_230 linecode=t230_drake length=2.235 units=km
+New Line.l_l130104_1 bus1=s61_u230 bus2=s19_u230 linecode=t230_drake length=4.868 units=km
+New Line.l_l130156_1 bus1=jt_cutrer_69 bus2=s184_69 linecode=t69_linnet length=11.946 units=km
+New Line.l_l131017_1 bus1=s74_69 bus2=s14_69 linecode=t69_linnet length=3.274 units=km
+New Line.l_l131611_1 bus1=h_segura_138 bus2=h_delcambre_138 linecode=t138_hawk length=11.466 units=km
+New Line.l_l132177_1 bus1=h_amite_115 bus2=h_kentwood_115 linecode=t138_hawk length=20.601 units=km
+New Line.l_l132208_1 bus1=s27_230 bus2=s82_230 linecode=t230_drake length=3.530 units=km
+New Line.l_l133477_1 bus1=s24_230 bus2=s107_230 linecode=t230_drake length=1.481 units=km
+New Line.l_l134890_1 bus1=s108_230 bus2=s50_230 linecode=t230_drake length=4.098 units=km
+New Line.l_l135693_1 bus1=j75_138 bus2=h_celcia_138 linecode=t138_hawk length=1.142 units=km
+New Line.l_l135706_1 bus1=h_vacherie_230 bus2=jt147_135706_230 linecode=t230_drake length=1.410 units=km
+New Line.l_l135706_2 bus1=jt147_135706_230 bus2=j297_230 linecode=t230_drake length=10.551 units=km
+New Line.l_l136044_1 bus1=e78_138 bus2=s152_u138 linecode=t138_hawk length=0.213 units=km
+New Line.l_l136168_1 bus1=s112_138 bus2=j156_138 linecode=t138_hawk length=0.704 units=km
+New Line.l_l136463_1 bus1=j79_69 bus2=s58_69 linecode=t69_drake length=0.156 units=km
+New Line.l_l137088_1 bus1=s43_u138 bus2=s50_u138 linecode=t138_hawk length=5.354 units=km
+New Line.l_l138314_1 bus1=h_taft_cogeneration_facility_u230 bus2=h_hooker_u230 linecode=t230_drake length=0.422 units=km
+New Line.l_l138352_1 bus1=j82_138 bus2=jt159_138352_138 linecode=t138_hawk length=2.393 units=km
+New Line.l_l138352_2 bus1=jt159_138352_138 bus2=jh_duplessis_138 linecode=t138_hawk length=3.889 units=km
+New Line.l_l138727_1 bus1=s182_138 bus2=s99_138 linecode=t138_hawk length=1.124 units=km
+New Line.l_l139051_1 bus1=j85_69 bus2=j227_69 linecode=t69_linnet length=6.863 units=km
+New Line.l_l141270_1 bus1=s177_69 bus2=j191_69 linecode=t69_linnet length=20.868 units=km
+New Line.l_l143498_1 bus1=s20_230 bus2=s24_230 linecode=t230_drake length=4.908 units=km
+New Line.l_l143617_1 bus1=e88_230 bus2=h_ponchatoula_230 linecode=t230_drake length=29.960 units=km
+New Line.l_l143685_1 bus1=h_little_gypsy_station_230 bus2=h_claytonia_230 linecode=t230_drake length=7.893 units=km
+New Line.l_l144009_1 bus1=jt_greenwellsprings_138 bus2=s67_138 linecode=t138_hawk length=5.753 units=km
+New Line.l_l144132_1 bus1=d91_230 bus2=j265_230 linecode=t230_drake length=5.636 units=km
+New Line.l_l145952_1 bus1=j92_69 bus2=j176_69 linecode=t69_linnet length=12.489 units=km
+New Line.l_l148295_1 bus1=s62_69 bus2=s68_69 linecode=t69_linnet length=0.917 units=km
+New Line.l_l148365_1 bus1=j94_230 bus2=s69_230 linecode=t230_drake length=39.091 units=km
+New Line.l_l148673_1 bus1=s112_230 bus2=j10_230 linecode=t230_drake length=0.752 units=km
+New Line.l_l151141_1 bus1=h_claytonia_230 bus2=h_norco_230 linecode=t230_drake length=2.007 units=km
+New Line.l_l167674_1 bus1=j96_138 bus2=j97_138 linecode=t138_hawk length=35.929 units=km
+New Line.l_l167674_2 bus1=j97_138 bus2=h_cecilia_138 linecode=t138_hawk length=5.538 units=km
+New Line.l_l167917_1 bus1=h_cecilia_138 bus2=h_kirk_substation_138 linecode=t138_hawk length=23.828 units=km
+New Line.l_l171752_1 bus1=e99_138 bus2=j14_138 linecode=t138_hawk length=13.098 units=km
+New Line.l_l171754_1 bus1=h_kirk_substation_138 bus2=h_segura_138 linecode=t138_hawk length=16.138 units=km
+New Line.l_l171786_1 bus1=j101_115 bus2=j287_115 linecode=t138_hawk length=11.799 units=km
+New Line.l_l176461_1 bus1=j102_230 bus2=j343_230 linecode=t230_drake length=2.857 units=km
+New Line.l_l179040_1 bus1=s162_69 bus2=j373_69 linecode=t69_linnet length=4.589 units=km
+New Line.l_l180176_1 bus1=j104_69 bus2=h_kirk_substation_69 linecode=t69_linnet length=9.991 units=km
+New Line.l_l100322_1 bus1=s112_500 bus2=s7_500 linecode=t500_3rail length=8.600 units=km
+New Line.l_l102128_1 bus1=h_union_carbide_230 bus2=h_hooker_230 linecode=t230_drake length=2.414 units=km
+New Line.l_l102405_1 bus1=j29_69 bus2=j50_69 linecode=t69_linnet length=5.776 units=km
+New Line.l_l102440_1 bus1=s21_230 bus2=jt160_102440_230 linecode=t230_drake length=6.992 units=km
+New Line.l_l102440_2 bus1=jt160_102440_230 bus2=s78_230 linecode=t230_drake length=7.391 units=km
+New Line.l_l104020_1 bus1=s164_69 bus2=s165_69 linecode=t69_linnet length=8.814 units=km
+New Line.l_l104301_1 bus1=s1_230 bus2=jt111_104301_230 linecode=t230_drake length=11.407 units=km
+New Line.l_l104301_2 bus1=jt111_104301_230 bus2=jt144_104301_230 linecode=t230_drake length=1.672 units=km
+New Line.l_l104301_3 bus1=jt144_104301_230 bus2=jt28_104301_230 linecode=t230_drake length=0.080 units=km
+New Line.l_l104301_4 bus1=jt28_104301_230 bus2=jt166_104301_230 linecode=t230_drake length=24.824 units=km
+New Line.l_l104301_5 bus1=jt166_104301_230 bus2=s140_230 linecode=t230_drake length=2.289 units=km
+New Line.l_l105812_1 bus1=s56_230 bus2=s134_230 linecode=t230_drake length=4.083 units=km
+New Line.l_l106224_1 bus1=j113_69 bus2=j114_69 linecode=t69_linnet length=5.713 units=km
+New Line.l_l106224_2 bus1=j114_69 bus2=j208_69 linecode=t69_linnet length=0.022 units=km
+New Line.l_l106857_1 bus1=s157_230 bus2=s1_230 linecode=t230_2drake length=7.082 units=km
+New Line.l_l108008_1 bus1=j116_230 bus2=j164_230 linecode=t230_drake length=0.533 units=km
+New Line.l_l109530_1 bus1=j117_230 bus2=j253_230 linecode=t230_drake length=0.198 units=km
+New Line.l_l109930_1 bus1=s13_69 bus2=s65_69 linecode=t69_linnet length=2.563 units=km
+New Line.l_l110004_1 bus1=s173_u69 bus2=s174_u69 linecode=t69_linnet length=8.273 units=km
+New Line.l_l110565_1 bus1=j120_138 bus2=j140_138 linecode=t138_hawk length=0.078 units=km
+New Line.l_l111989_1 bus1=s60_138 bus2=s183_138 linecode=t138_hawk length=20.960 units=km
+New Line.l_l112243_1 bus1=s177_69 bus2=s179_69 linecode=t69_linnet length=10.514 units=km
+New Line.l_l113248_1 bus1=j123_230 bus2=h_waterford_1_2_230 linecode=t230_drake length=0.112 units=km
+New Line.l_l113420_1 bus1=s121_230 bus2=s80_230 linecode=t230_drake length=3.430 units=km
+New Line.l_l114101_1 bus1=s104_230 bus2=s1_230 linecode=t230_drake length=9.489 units=km
+New Line.l_l115623_1 bus1=s131_69 bus2=s56_69 linecode=t69_linnet length=2.624 units=km
+New Line.l_l116515_1 bus1=s120_69 bus2=s32_69 linecode=t69_linnet length=6.424 units=km
+New Line.l_l117381_1 bus1=s137_69 bus2=j127_69 linecode=t69_linnet length=11.705 units=km
+New Line.l_l117381_2 bus1=j127_69 bus2=j92_69 linecode=t69_linnet length=0.038 units=km
+New Line.l_l118033_1 bus1=h_cecilia_138 bus2=j128_138 linecode=t138_hawk length=10.451 units=km
+New Line.l_l118033_2 bus1=j128_138 bus2=h_scott_138 linecode=t138_hawk length=16.593 units=km
+New Line.l_l120892_1 bus1=s63_69 bus2=j290_69 linecode=t69_hawk length=2.234 units=km
+New Line.l_l122075_1 bus1=j130_115 bus2=h_kentwood_115 linecode=t138_hawk length=14.300 units=km
+New Line.l_l122387_1 bus1=h_cecilia_69 bus2=j243_69 linecode=t69_linnet length=10.583 units=km
+New Line.l_l122706_1 bus1=e131_230 bus2=h_thibodaux_230 linecode=t230_drake length=24.716 units=km
+New Line.l_l123403_1 bus1=s80_230 bus2=s112_230 linecode=t230_drake length=11.804 units=km
+New Line.l_l124881_1 bus1=s135_u69 bus2=j85_69 linecode=t69_linnet length=14.115 units=km
+New Line.l_l125833_1 bus1=j133_138 bus2=s112_138 linecode=t138_hawk length=8.301 units=km
+New Line.l_l126215_1 bus1=s119_138 bus2=j120_138 linecode=t138_hawk length=10.103 units=km
+New Line.l_l126569_1 bus1=s5_69 bus2=s85_69 linecode=t69_linnet length=7.616 units=km
+New Line.l_l127505_1 bus1=s34_230 bus2=jt79_127505_230 linecode=t230_drake length=1.245 units=km
+New Line.l_l127505_2 bus1=jt79_127505_230 bus2=s37_230 linecode=t230_drake length=0.051 units=km
+New Line.l_l127870_1 bus1=j137_230 bus2=h_luling_230 linecode=t230_drake length=12.033 units=km
+New Line.l_l128540_1 bus1=s3_138 bus2=s112_138 linecode=t138_hawk length=4.460 units=km
+New Line.l_l128748_1 bus1=s4_138 bus2=j219_138 linecode=t138_hawk length=3.633 units=km
+New Line.l_l129509_1 bus1=j140_138 bus2=jt_flanneryrea_138_138 linecode=t138_hawk length=2.303 units=km
+New Line.l_l130409_1 bus1=s94_u230 bus2=s44_u230 linecode=t230_drake length=7.603 units=km
+New Line.l_l132234_1 bus1=h_hooker_u230 bus2=h_taft_cogeneration_facility_u230 linecode=t230_drake length=0.442 units=km
+New Line.l_l132827_1 bus1=e143_230 bus2=h_dow_st_charles_operations_230 linecode=t230_drake length=0.177 units=km
+New Line.l_l132947_1 bus1=s34_230 bus2=s41_230 linecode=t230_drake length=0.966 units=km
+New Line.l_l133927_1 bus1=h_hooker_230 bus2=j144_230 linecode=t230_drake length=0.478 units=km
+New Line.l_l133927_2 bus1=j144_230 bus2=h_waterford_230kv_230 linecode=t230_drake length=2.815 units=km
+New Line.l_l134223_1 bus1=jh_mcmanus_69 bus2=jt_hybiscus_69 linecode=t69_linnet length=7.987 units=km
+New Line.l_l134327_1 bus1=s172_69 bus2=s171_69 linecode=t69_linnet length=9.943 units=km
+New Line.l_l134342_1 bus1=j147_230 bus2=j116_230 linecode=t230_drake length=16.929 units=km
+New Line.l_l134531_1 bus1=s110_u230 bus2=e70_136487_230 linecode=t230_drake length=0.223 units=km
+New Line.l_l135895_1 bus1=j149_230 bus2=jt150_135895_230 linecode=t230_drake length=1.037 units=km
+New Line.l_l135895_2 bus1=jt150_135895_230 bus2=s97_230 linecode=t230_drake length=0.423 units=km
+New Line.l_l136064_1 bus1=jt_greenwellsprings_138 bus2=s48_138 linecode=t138_hawk length=0.016 units=km
+New Line.l_l136600_1 bus1=s176_69 bus2=s19_69 linecode=t69_linnet length=11.573 units=km
+New Line.l_l136741_1 bus1=j10_138 bus2=s112_138 linecode=t138_hawk length=0.769 units=km
+New Line.l_l137394_1 bus1=s90_138 bus2=j269_138 linecode=t138_hawk length=2.094 units=km
+New Line.l_l137930_1 bus1=j154_69 bus2=d395_69 linecode=t69_linnet length=4.465 units=km
+New Line.l_l139887_1 bus1=j155_230 bus2=s116_230 linecode=t230_drake length=1.081 units=km
+New Line.l_l140646_1 bus1=s112_230 bus2=j156_230 linecode=t230_drake length=0.970 units=km
+New Line.l_l140646_2 bus1=j156_230 bus2=s42_230 linecode=t230_drake length=7.441 units=km
+New Line.l_l141090_1 bus1=s56_69 bus2=s13_69 linecode=t69_linnet length=2.821 units=km
+New Line.l_l141215_1 bus1=s57_230 bus2=jt108_141215_230 linecode=t230_drake length=1.972 units=km
+New Line.l_l141215_2 bus1=jt108_141215_230 bus2=s50_230 linecode=t230_drake length=4.117 units=km
+New Line.l_l141266_1 bus1=s116_230 bus2=s12_230 linecode=t230_drake length=2.548 units=km
+New Line.l_l141324_1 bus1=j160_138 bus2=h_segura_138 linecode=t138_hawk length=7.234 units=km
+New Line.l_l141588_1 bus1=s104_u69 bus2=j42_69 linecode=t69_linnet length=0.771 units=km
+New Line.l_l142820_1 bus1=s20_230 bus2=jt58_142820_230 linecode=t230_drake length=4.177 units=km
+New Line.l_l142820_2 bus1=jt58_142820_230 bus2=s30_230 linecode=t230_drake length=2.026 units=km
+New Line.l_l143997_1 bus1=s37_230 bus2=jt79_143997_230 linecode=t230_drake length=0.063 units=km
+New Line.l_l143997_2 bus1=jt79_143997_230 bus2=s30_230 linecode=t230_drake length=4.954 units=km
+New Line.l_l144015_1 bus1=j164_230 bus2=j229_230 linecode=t230_drake length=1.125 units=km
+New Line.l_l144218_1 bus1=s94_230 bus2=s169_230 linecode=t230_drake length=11.640 units=km
+New Line.l_l144263_1 bus1=j94_230 bus2=j315_230 linecode=t230_drake length=0.115 units=km
+New Line.l_l145909_1 bus1=h_segura_69 bus2=h_new_iberia_69 linecode=t69_linnet length=6.532 units=km
+New Line.l_l146153_1 bus1=h_thibodaux_u138 bus2=s72_u138 linecode=t138_hawk length=27.531 units=km
+New Line.l_l146871_1 bus1=j166_230 bus2=j296_230 linecode=t230_drake length=5.221 units=km
+New Line.l_l146889_1 bus1=j167_69 bus2=j323_69 linecode=t69_linnet length=1.979 units=km
+New Line.l_l147119_1 bus1=s112_500 bus2=s19_500 linecode=t500_3rail length=33.715 units=km
+New Line.l_l147208_1 bus1=s1_230 bus2=j336_230 linecode=t230_drake length=9.602 units=km
+New Line.l_l147575_1 bus1=j168_69 bus2=s67_69 linecode=t69_linnet length=5.265 units=km
+New Line.l_l147894_1 bus1=s59_69 bus2=s56_69 linecode=t69_linnet length=1.709 units=km
+New Line.l_l148092_1 bus1=s119_230 bus2=s69_230 linecode=t230_drake length=11.420 units=km
+New Line.l_l148429_1 bus1=d170_138 bus2=h_cecilia_138 linecode=t138_hawk length=5.607 units=km
+New Line.l_l148851_1 bus1=s97_230 bus2=s114_230 linecode=t230_2drake length=4.467 units=km
+New Line.l_l148909_1 bus1=s56_230 bus2=jt145_148909_230 linecode=t230_drake length=3.269 units=km
+New Line.l_l148909_2 bus1=jt145_148909_230 bus2=s34_230 linecode=t230_drake length=0.995 units=km
+New Line.l_l150838_1 bus1=jt_dixiebaker_69 bus2=s117_69 linecode=t69_linnet length=5.428 units=km
+New Line.l_l150980_1 bus1=e174_230 bus2=h_taft_cogeneration_facility_u230 linecode=t230_drake length=0.144 units=km
+New Line.l_l157307_1 bus1=s141_230 bus2=s39_230 linecode=t230_bittern length=1.157 units=km
+New Line.l_l165913_1 bus1=j175_138 bus2=s85_138 linecode=t138_hawk length=8.537 units=km
+New Line.l_l165933_1 bus1=j176_69 bus2=j178_69 linecode=t69_linnet length=13.136 units=km
+New Line.l_l165968_1 bus1=e177_230 bus2=s61_u230 linecode=t230_drake length=8.817 units=km
+New Line.l_l166153_1 bus1=j178_69 bus2=e400_69 linecode=t69_linnet length=5.785 units=km
+New Line.l_l171753_1 bus1=h_kirk_substation_69 bus2=h_new_iberia_69 linecode=t69_linnet length=9.745 units=km
+New Line.l_l171785_1 bus1=j179_115 bus2=j101_115 linecode=t138_hawk length=11.881 units=km
+New Line.l_l171791_1 bus1=h_independence_u230 bus2=e401_230 linecode=t230_drake length=25.964 units=km
+New Line.l_l175319_1 bus1=s138_230 bus2=s139_230 linecode=t230_drake length=0.604 units=km
+New Line.l_l175319_2 bus1=s139_230 bus2=j293_230 linecode=t230_2drake length=5.500 units=km
+New Line.l_l180200_1 bus1=s153_230 bus2=s157_230 linecode=t230_2bittern length=1.354 units=km
+New Line.l_l180200_1_c2 bus1=s153_230 bus2=s157_230 linecode=t230_2bittern length=1.354 units=km
+New Line.l_l180361_1 bus1=s85_138 bus2=s53_138 linecode=t138_hawk length=6.133 units=km
+New Line.l_l101578_1 bus1=s46_69 bus2=s133_69 linecode=t69_linnet length=1.656 units=km
+New Line.l_l102053_1 bus1=s70_138 bus2=jt33_102053_138 linecode=t138_hawk length=2.822 units=km
+New Line.l_l102053_2 bus1=jt33_102053_138 bus2=s95_138 linecode=t138_hawk length=3.734 units=km
+New Line.l_l102303_1 bus1=j186_69 bus2=j227_69 linecode=t69_linnet length=27.019 units=km
+New Line.l_l103176_1 bus1=s67_69 bus2=s131_69 linecode=t69_linnet length=3.968 units=km
+New Line.l_l103347_1 bus1=j23_69 bus2=s109_69 linecode=t69_drake length=3.258 units=km
+New Line.l_l103542_1 bus1=s1_u230 bus2=s111_u230 linecode=t230_drake length=11.504 units=km
+New Line.l_l103622_1 bus1=s154_500 bus2=s136_500 linecode=t500_3rail length=42.651 units=km
+New Line.l_l103701_1 bus1=j189_69 bus2=e403_69 linecode=t69_linnet length=0.866 units=km
+New Line.l_l105109_1 bus1=j147_230 bus2=e404_230 linecode=t230_drake length=0.591 units=km
+New Line.l_l105610_1 bus1=j140_138 bus2=s43_138 linecode=t138_hawk length=3.150 units=km
+New Line.l_l106007_1 bus1=h_little_gypsy_station_230 bus2=h_waterford_230kv_230 linecode=t230_drake length=4.044 units=km
+New Line.l_l107277_1 bus1=j191_69 bus2=j113_69 linecode=t69_linnet length=15.352 units=km
+New Line.l_l108115_1 bus1=h_waterford_230kv_230 bus2=h_little_gypsy_station_230 linecode=t230_drake length=3.744 units=km
+New Line.l_l108170_1 bus1=j164_230 bus2=j166_230 linecode=t230_drake length=23.380 units=km
+New Line.l_l108648_1 bus1=j192_69 bus2=d405_69 linecode=t69_linnet length=1.573 units=km
+New Line.l_l109541_1 bus1=jt_flanneryrea_138_138 bus2=s40_138 linecode=t138_hawk length=0.016 units=km
+New Line.l_l109806_1 bus1=j194_69 bus2=j273_69 linecode=t69_linnet length=3.627 units=km
+New Line.l_l110662_1 bus1=j195_115 bus2=j287_115 linecode=t138_hawk length=1.235 units=km
+New Line.l_l110694_1 bus1=s38_230 bus2=jt145_110694_230 linecode=t230_drake length=0.974 units=km
+New Line.l_l110694_2 bus1=jt145_110694_230 bus2=s35_230 linecode=t230_drake length=0.626 units=km
+New Line.l_l111222_1 bus1=s126_69 bus2=s91_69 linecode=t69_linnet length=1.848 units=km
+New Line.l_l112002_1 bus1=s99_138 bus2=s101_138 linecode=t138_hawk length=1.057 units=km
+New Line.l_l112508_1 bus1=s152_u138 bus2=e407_138 linecode=t138_hawk length=1.256 units=km
+New Line.l_l112567_1 bus1=h_hopkins_138 bus2=h_segura_138 linecode=t138_hawk length=4.111 units=km
+New Line.l_l113862_1 bus1=s83_230 bus2=jt143_113862_230 linecode=t230_drake length=0.216 units=km
+New Line.l_l113862_2 bus1=jt143_113862_230 bus2=s64_230 linecode=t230_drake length=1.901 units=km
+New Line.l_l114535_1 bus1=s49_230 bus2=jt61_114535_230 linecode=t230_drake length=37.988 units=km
+New Line.l_l114535_2 bus1=jt61_114535_230 bus2=s19_230 linecode=t230_drake length=4.654 units=km
+New Line.l_l114793_1 bus1=j204_69 bus2=e409_69 linecode=t69_linnet length=12.025 units=km
+New Line.l_l115289_1 bus1=j57_115 bus2=e410_115 linecode=t138_hawk length=24.064 units=km
+New Line.l_l116330_1 bus1=j205_69 bus2=s135_u69 linecode=t69_linnet length=11.239 units=km
+New Line.l_l116404_1 bus1=s54_230 bus2=s7_230 linecode=t230_drake length=2.094 units=km
+New Line.l_l116775_1 bus1=d207_230 bus2=s184_u230 linecode=t230_drake length=3.617 units=km
+New Line.l_l117063_1 bus1=j208_69 bus2=j13_69 linecode=t69_linnet length=0.754 units=km
+New Line.l_l117415_1 bus1=s184_69 bus2=h_angola_69 linecode=t69_linnet length=26.821 units=km
+New Line.l_l117790_1 bus1=s10_69 bus2=j79_69 linecode=t69_linnet length=1.950 units=km
+New Line.l_l117831_1 bus1=jt_airliquide_chenango_230 bus2=s157_230 linecode=t230_drake length=0.061 units=km
+New Line.l_l120138_1 bus1=j192_69 bus2=j79_69 linecode=t69_drake length=2.498 units=km
+New Line.l_l121805_1 bus1=j195_115 bus2=e412_115 linecode=t138_hawk length=0.066 units=km
+New Line.l_l122134_1 bus1=jt_flanneryrea_138_138 bus2=s126_138 linecode=t138_hawk length=1.236 units=km
+New Line.l_l122339_1 bus1=s112_230 bus2=s114_230 linecode=t230_2drake length=3.478 units=km
+New Line.l_l122530_1 bus1=s118_69 bus2=j205_69 linecode=t69_linnet length=8.747 units=km
+New Line.l_l123353_1 bus1=j214_69 bus2=d413_69 linecode=t69_linnet length=0.532 units=km
+New Line.l_l123850_1 bus1=s152_u138 bus2=s36_u138 linecode=t138_hawk length=4.162 units=km
+New Line.l_l124081_1 bus1=j215_69 bus2=s62_69 linecode=t69_drake length=1.300 units=km
+New Line.l_l124081_1_c2 bus1=j215_69 bus2=s62_69 linecode=t69_drake length=1.300 units=km
+New Line.l_l124081_1_c3 bus1=j215_69 bus2=s62_69 linecode=t69_drake length=1.300 units=km
+New Line.l_l124276_1 bus1=h_destrehan_u230 bus2=j384_230 linecode=t230_drake length=8.247 units=km
+New Line.l_l124331_1 bus1=s66_u230 bus2=s82_u230 linecode=t230_drake length=23.727 units=km
+New Line.l_l124352_1 bus1=jp_east_124352_132002_69 bus2=j192_69 linecode=t69_drake length=1.462 units=km
+New Line.l_l124436_1 bus1=j75_138 bus2=h_scott_138 linecode=t138_hawk length=26.228 units=km
+New Line.l_l124929_1 bus1=s57_69 bus2=s19_69 linecode=t69_linnet length=16.758 units=km
+New Line.l_l125125_1 bus1=s173_69 bus2=j154_69 linecode=t69_linnet length=18.035 units=km
+New Line.l_l125263_1 bus1=j219_138 bus2=j133_138 linecode=t138_hawk length=1.538 units=km
+New Line.l_l126350_1 bus1=s16_230 bus2=s1_230 linecode=t230_drake length=3.472 units=km
+New Line.l_l126810_1 bus1=s138_u230 bus2=e414_230 linecode=t230_drake length=16.601 units=km
+New Line.l_l129237_1 bus1=j208_69 bus2=j114_69 linecode=t69_linnet length=0.025 units=km
+New Line.l_l129521_1 bus1=s50_138 bus2=jt75_129521_138 linecode=t138_hawk length=3.708 units=km
+New Line.l_l129521_2 bus1=jt75_129521_138 bus2=j268_138 linecode=t138_hawk length=3.906 units=km
+New Line.l_l129707_1 bus1=j10_138 bus2=s112_138 linecode=t138_hawk length=0.650 units=km
+New Line.l_l129973_1 bus1=s181_69 bus2=s176_69 linecode=t69_linnet length=6.314 units=km
+New Line.l_l130094_1 bus1=h_waterford_1_2_230 bus2=h_waterford_230kv_230 linecode=t230_drake length=2.124 units=km
+New Line.l_l130569_1 bus1=j26_69 bus2=e415_69 linecode=t69_linnet length=0.446 units=km
+New Line.l_l131013_1 bus1=h_wesco_u230 bus2=h_little_gypsy_station_u230 linecode=t230_drake length=8.734 units=km
+New Line.l_l132002_1 bus1=jp_east_124352_132002_69 bus2=s109_69 linecode=t69_hawk length=3.167 units=km
+New Line.l_l132354_1 bus1=jt_sandycreek_69 bus2=s162_69 linecode=t69_linnet length=16.972 units=km
+New Line.l_l132507_1 bus1=h_hooker_u230 bus2=j226_230 linecode=t230_drake length=0.365 units=km
+New Line.l_l132507_2 bus1=j226_230 bus2=e416_230 linecode=t230_drake length=0.116 units=km
+New Line.l_l132854_1 bus1=h_morbihan_138 bus2=h_hopkins_138 linecode=t138_hawk length=12.134 units=km
+New Line.l_l133159_1 bus1=j227_69 bus2=j35_69 linecode=t69_linnet length=7.628 units=km
+New Line.l_l134184_1 bus1=s101_138 bus2=s22_138 linecode=t138_hawk length=3.101 units=km
+New Line.l_l134648_1 bus1=j229_230 bus2=s94_u230 linecode=t230_drake length=29.896 units=km
+New Line.l_l136643_1 bus1=jp_east_124352_132002_69 bus2=s11_69 linecode=t69_linnet length=2.799 units=km
+New Line.l_l136643_2 bus1=s11_69 bus2=e417_69 linecode=t69_linnet length=2.287 units=km
+New Line.l_l137162_1 bus1=j231_230 bus2=h_dow_st_charles_operations_230 linecode=t230_drake length=1.235 units=km
+New Line.l_l137854_1 bus1=e232_138 bus2=e418_138 linecode=t138_hawk length=27.333 units=km
+New Line.l_l141630_1 bus1=s32_69 bus2=s11_69 linecode=t69_linnet length=2.731 units=km
+New Line.l_l142643_1 bus1=s146_230 bus2=e419_230 linecode=t230_drake length=0.082 units=km
+New Line.l_l143365_1 bus1=s137_u69 bus2=s138_u69 linecode=t69_linnet length=1.195 units=km
+New Line.l_l145025_1 bus1=jt_zacharyrea_69 bus2=s118_69 linecode=t69_linnet length=0.121 units=km
+New Line.l_l146324_1 bus1=s19_230 bus2=s158_230 linecode=t230_drake length=16.858 units=km
+New Line.l_l146956_1 bus1=h_celcia_u138 bus2=e420_138 linecode=t138_hawk length=15.867 units=km
+New Line.l_l147650_1 bus1=s85_230 bus2=s119_230 linecode=t230_drake length=28.676 units=km
+New Line.l_l147803_1 bus1=h_hooker_u230 bus2=e421_230 linecode=t230_drake length=0.349 units=km
+New Line.l_l148263_1 bus1=s103_138 bus2=j1_138 linecode=t138_hawk length=2.850 units=km
+New Line.l_l148690_1 bus1=s63_u69 bus2=s104_u69 linecode=t69_drake length=3.626 units=km
+New Line.l_l148690_1_c2 bus1=s63_u69 bus2=s104_u69 linecode=t69_drake length=3.626 units=km
+New Line.l_l149134_1 bus1=s152_u138 bus2=s36_u138 linecode=t138_hawk length=3.846 units=km
+New Line.l_l149910_1 bus1=s35_230 bus2=s25_230 linecode=t230_drake length=2.135 units=km
+New Line.l_l150570_1 bus1=s7_500 bus2=jt36_150570_500 linecode=t500_3rail length=1.429 units=km
+New Line.l_l150570_2 bus1=jt36_150570_500 bus2=s154_500 linecode=t500_3rail length=39.164 units=km
+New Line.l_l150687_1 bus1=s128_u69 bus2=d423_69 linecode=t69_linnet length=0.791 units=km
+New Line.l_l166152_1 bus1=s23_138 bus2=j175_138 linecode=t138_hawk length=3.914 units=km
+New Line.l_l166154_1 bus1=j178_69 bus2=e424_69 linecode=t69_linnet length=0.930 units=km
+New Line.l_l179584_1 bus1=s102_u69 bus2=j373_69 linecode=t69_linnet length=0.070 units=km
+New Line.l_l179881_1 bus1=j243_69 bus2=j104_69 linecode=t69_linnet length=3.294 units=km
+New Line.l_l180406_1 bus1=s39_230 bus2=s53_230 linecode=t230_drake length=12.759 units=km
+New Line.l_l101602_1 bus1=h_independence_230 bus2=h_amite_230 linecode=t230_drake length=14.123 units=km
+New Line.l_l103376_1 bus1=j120_138 bus2=s43_138 linecode=t138_hawk length=3.218 units=km
+New Line.l_l103847_1 bus1=s83_230 bus2=s112_230 linecode=t230_drake length=6.554 units=km
+New Line.l_l105116_1 bus1=s155_69 bus2=j50_69 linecode=t69_linnet length=0.965 units=km
+New Line.l_l105151_1 bus1=s81_230 bus2=jt100_105151_230 linecode=t230_drake length=5.274 units=km
+New Line.l_l105151_2 bus1=jt100_105151_230 bus2=s62_230 linecode=t230_drake length=2.871 units=km
+New Line.l_l105717_1 bus1=s137_u69 bus2=s138_u69 linecode=t69_linnet length=1.192 units=km
+New Line.l_l106184_1 bus1=s183_138 bus2=e425_138 linecode=t138_hawk length=8.233 units=km
+New Line.l_l107085_1 bus1=d249_230 bus2=j265_230 linecode=t230_drake length=6.768 units=km
+New Line.l_l107646_1 bus1=j250_69 bus2=j251_69 linecode=t69_linnet length=1.511 units=km
+New Line.l_l107646_2 bus1=j251_69 bus2=s122_u69 linecode=t69_linnet length=1.936 units=km
+New Line.l_l107763_1 bus1=s22_138 bus2=s4_138 linecode=t138_hawk length=2.375 units=km
+New Line.l_l108051_1 bus1=s157_230 bus2=s146_230 linecode=t230_2drake length=3.842 units=km
+New Line.l_l111606_1 bus1=j253_230 bus2=j231_230 linecode=t230_drake length=1.124 units=km
+New Line.l_l112706_1 bus1=j254_230 bus2=s54_230 linecode=t230_drake length=1.360 units=km
+New Line.l_l114163_1 bus1=s129_230 bus2=s25_230 linecode=t230_drake length=3.196 units=km
+New Line.l_l114185_1 bus1=j256_138 bus2=s92_138 linecode=t138_hawk length=3.048 units=km
+New Line.l_l114545_1 bus1=s162_69 bus2=jh_mcmanus_69 linecode=t69_linnet length=8.572 units=km
+New Line.l_l115283_1 bus1=h_segura_138 bus2=j44_138 linecode=t138_hawk length=1.036 units=km
+New Line.l_l115338_1 bus1=j257_138 bus2=h_teche_138 linecode=t138_hawk length=20.112 units=km
+New Line.l_l115430_1 bus1=s106_230 bus2=j155_230 linecode=t230_drake length=0.367 units=km
+New Line.l_l115684_1 bus1=e258_138 bus2=h_teche_138 linecode=t138_hawk length=0.067 units=km
+New Line.l_l116274_1 bus1=h_amite_115 bus2=j195_115 linecode=t138_hawk length=12.612 units=km
+New Line.l_l116511_1 bus1=s154_500 bus2=h_wells_500 linecode=t500_3rail length=64.070 units=km
+New Line.l_l116532_1 bus1=s60_69 bus2=j26_69 linecode=t69_linnet length=1.113 units=km
+New Line.l_l117018_1 bus1=s66_u138 bus2=s76_u138 linecode=t138_hawk length=11.182 units=km
+New Line.l_l118494_1 bus1=s123_69 bus2=s172_69 linecode=t69_linnet length=8.595 units=km
+New Line.l_l120516_1 bus1=h_amite_115 bus2=j57_115 linecode=t138_hawk length=40.123 units=km
+New Line.l_l122770_1 bus1=s158_230 bus2=s159_230 linecode=t230_drake length=9.092 units=km
+New Line.l_l125526_1 bus1=h_waterford_230kv_230 bus2=h_vacherie_230 linecode=t230_drake length=26.274 units=km
+New Line.l_l126198_1 bus1=s31_69 bus2=s120_69 linecode=t69_linnet length=2.465 units=km
+New Line.l_l127049_1 bus1=s183_138 bus2=j428_138 linecode=t138_hawk length=16.159 units=km
+New Line.l_l127698_1 bus1=j262_230 bus2=h_norco_230 linecode=t230_drake length=14.055 units=km
+New Line.l_l127715_1 bus1=s75_230 bus2=s50_230 linecode=t230_drake length=3.745 units=km
+New Line.l_l127754_1 bus1=j219_138 bus2=jt33_127754_138 linecode=t138_hawk length=4.352 units=km
+New Line.l_l127754_2 bus1=jt33_127754_138 bus2=s70_138 linecode=t138_hawk length=2.814 units=km
+New Line.l_l128296_1 bus1=j243_69 bus2=h_parks_69 linecode=t69_linnet length=0.048 units=km
+New Line.l_l128635_1 bus1=j265_230 bus2=s25_u230 linecode=t230_drake length=0.503 units=km
+New Line.l_l128840_1 bus1=j266_230 bus2=h_raceland_230 linecode=t230_drake length=22.728 units=km
+New Line.l_l129007_1 bus1=s21_138 bus2=s95_138 linecode=t138_hawk length=7.050 units=km
+New Line.l_l129119_1 bus1=s60_69 bus2=j96_69 linecode=t69_linnet length=19.591 units=km
+New Line.l_l129471_1 bus1=jt_hybiscus_69 bus2=s17_69 linecode=t69_linnet length=2.566 units=km
+New Line.l_l129627_1 bus1=s27_230 bus2=s54_230 linecode=t230_drake length=7.476 units=km
+New Line.l_l131030_1 bus1=s61_u230 bus2=s19_u230 linecode=t230_drake length=4.700 units=km
+New Line.l_l131104_1 bus1=j268_138 bus2=s127_138 linecode=t138_hawk length=2.012 units=km
+New Line.l_l132804_1 bus1=h_waterford_3_230 bus2=h_waterford_230kv_230 linecode=t230_drake length=1.178 units=km
+New Line.l_l132837_1 bus1=j269_138 bus2=j268_138 linecode=t138_hawk length=1.931 units=km
+New Line.l_l132884_1 bus1=s110_u230 bus2=e70_136487_230 linecode=t230_drake length=0.224 units=km
+New Line.l_l133722_1 bus1=s21_138 bus2=jt33_133722_138 linecode=t138_hawk length=8.549 units=km
+New Line.l_l133722_2 bus1=jt33_133722_138 bus2=jp_willowglen_conway_138 linecode=t138_hawk length=0.209 units=km
+New Line.l_l134107_1 bus1=h_waterford_230kv_230 bus2=j137_230 linecode=t230_drake length=3.503 units=km
+New Line.l_l134273_1 bus1=s141_230 bus2=s39_230 linecode=t230_drake length=1.322 units=km
+New Line.l_l136195_1 bus1=s88_u138 bus2=j320_138 linecode=t138_hawk length=13.904 units=km
+New Line.l_l136307_1 bus1=s130_69 bus2=s52_69 linecode=t69_linnet length=3.267 units=km
+New Line.l_l136487_1 bus1=s110_u230 bus2=e70_136487_230 linecode=t230_drake length=0.226 units=km
+New Line.l_l136611_1 bus1=e272_230 bus2=h_waterford_3_230 linecode=t230_drake length=0.141 units=km
+New Line.l_l136630_1 bus1=j273_69 bus2=s40_69 linecode=t69_linnet length=4.947 units=km
+New Line.l_l137180_1 bus1=j274_69 bus2=s133_u69 linecode=t69_linnet length=1.353 units=km
+New Line.l_l137249_1 bus1=s40_69 bus2=s125_69 linecode=t69_linnet length=0.241 units=km
+New Line.l_l137304_1 bus1=s111_138 bus2=jt144_137304_138 linecode=t138_hawk length=1.567 units=km
+New Line.l_l137304_2 bus1=jt144_137304_138 bus2=jt28_137304_138 linecode=t138_hawk length=0.064 units=km
+New Line.l_l137304_3 bus1=jt28_137304_138 bus2=s60_138 linecode=t138_hawk length=29.453 units=km
+New Line.l_l137324_1 bus1=s112_138 bus2=d432_138 linecode=t138_hawk length=0.798 units=km
+New Line.l_l137480_1 bus1=s96_230 bus2=s173_230 linecode=t230_drake length=27.632 units=km
+New Line.l_l137692_1 bus1=s124_69 bus2=j194_69 linecode=t69_linnet length=10.960 units=km
+New Line.l_l137884_1 bus1=s124_69 bus2=s19_69 linecode=t69_linnet length=4.164 units=km
+New Line.l_l138104_1 bus1=s39_230 bus2=s85_230 linecode=t230_drake length=18.541 units=km
+New Line.l_l138875_1 bus1=s68_69 bus2=s59_69 linecode=t69_linnet length=2.207 units=km
+New Line.l_l138894_1 bus1=s49_230 bus2=s96_230 linecode=t230_drake length=8.662 units=km
+New Line.l_l139085_1 bus1=s138_230 bus2=s140_230 linecode=t230_drake length=1.753 units=km
+New Line.l_l139990_1 bus1=s19_500 bus2=s161_500 linecode=t500_3rail length=29.241 units=km
+New Line.l_l140346_1 bus1=s52_69 bus2=s46_69 linecode=t69_linnet length=0.987 units=km
+New Line.l_l140450_1 bus1=j75_138 bus2=h_cecilia_138 linecode=t138_hawk length=0.961 units=km
+New Line.l_l140959_1 bus1=s65_69 bus2=j189_69 linecode=t69_linnet length=1.649 units=km
+New Line.l_l141417_1 bus1=h_hopkins_138 bus2=j44_138 linecode=t138_hawk length=4.773 units=km
+New Line.l_l141467_1 bus1=s103_138 bus2=s134_138 linecode=t138_hawk length=1.247 units=km
+New Line.l_l141621_1 bus1=s161_500 bus2=s39_500 linecode=t500_3rail length=44.476 units=km
+New Line.l_l142152_1 bus1=s174_69 bus2=jt_bayview_69 linecode=t69_linnet length=1.264 units=km
+New Line.l_l142884_1 bus1=s6_69 bus2=s13_69 linecode=t69_linnet length=6.239 units=km
+New Line.l_l143062_1 bus1=j287_69 bus2=e433_69 linecode=t69_linnet length=14.803 units=km
+New Line.l_l143080_1 bus1=s56_69 bus2=s130_69 linecode=t69_linnet length=1.483 units=km
+New Line.l_l144723_1 bus1=j288_138 bus2=s91_138 linecode=t138_hawk length=3.842 units=km
+New Line.l_l144732_1 bus1=jt_bayview_69 bus2=s175_69 linecode=t69_linnet length=6.837 units=km
+New Line.l_l144855_1 bus1=j269_138 bus2=s11_138 linecode=t138_hawk length=1.691 units=km
+New Line.l_l145745_1 bus1=j116_230 bus2=h_waterford_230kv_230 linecode=t230_drake length=21.581 units=km
+New Line.l_l145835_1 bus1=j160_138 bus2=j356_138 linecode=t138_hawk length=20.130 units=km
+New Line.l_l146572_1 bus1=s76_138 bus2=s72_138 linecode=t138_hawk length=8.886 units=km
+New Line.l_l146860_1 bus1=h_waterford_230kv_230 bus2=h_waterford_1_2_230 linecode=t230_drake length=2.107 units=km
+New Line.l_l148441_1 bus1=j290_69 bus2=s122_69 linecode=t69_linnet length=0.088 units=km
+New Line.l_l148959_1 bus1=j5_230 bus2=h_little_gypsy_station_u230 linecode=t230_drake length=15.169 units=km
+New Line.l_l149750_1 bus1=h_little_gypsy_station_230 bus2=j147_230 linecode=t230_drake length=3.435 units=km
+New Line.l_l150773_1 bus1=h_ponchatoula_230 bus2=s49_230 linecode=t230_drake length=9.868 units=km
+New Line.l_l151044_1 bus1=s171_69 bus2=s57_69 linecode=t69_linnet length=5.468 units=km
+New Line.l_l167425_1 bus1=j293_230 bus2=j294_230 linecode=t230_drake length=10.413 units=km
+New Line.l_l167425_2 bus1=j294_230 bus2=s184_230 linecode=t230_drake length=3.594 units=km
+New Line.l_l167870_1 bus1=h_cecilia_138 bus2=j128_138 linecode=t138_hawk length=10.451 units=km
+New Line.l_l174859_1 bus1=h_segura_69 bus2=d434_69 linecode=t69_linnet length=2.022 units=km
+New Line.l_l176458_1 bus1=h_st_john_u69 bus2=e435_69 linecode=t69_linnet length=3.196 units=km
+New Line.l_l179058_1 bus1=s153_69 bus2=s1_69 linecode=t69_linnet length=5.669 units=km
+New Line.l_l179211_1 bus1=j296_230 bus2=s113_u230 linecode=t230_drake length=6.266 units=km
+New Line.l_l400428_1 bus1=j297_230 bus2=h_thibodaux_230 linecode=t230_drake length=12.102 units=km
+New Line.l_l100148_1 bus1=s45_u69 bus2=s142_u69 linecode=t69_linnet length=1.356 units=km
+New Line.l_l100152_1 bus1=s176_69 bus2=s177_69 linecode=t69_linnet length=22.253 units=km
+New Line.l_l100591_1 bus1=s150_230 bus2=s97_230 linecode=t230_2drake length=0.121 units=km
+New Line.l_l102355_1 bus1=s82_u230 bus2=jt16_102355_230 linecode=t230_drake length=11.106 units=km
+New Line.l_l102355_2 bus1=jt16_102355_230 bus2=s1_u230 linecode=t230_drake length=3.257 units=km
+New Line.l_l103945_1 bus1=s94_230 bus2=jt44_103945_230 linecode=t230_drake length=7.631 units=km
+New Line.l_l103945_2 bus1=jt44_103945_230 bus2=s159_230 linecode=t230_drake length=9.813 units=km
+New Line.l_l104945_1 bus1=s124_69 bus2=s19_69 linecode=t69_linnet length=4.130 units=km
+New Line.l_l104963_1 bus1=jt_cutrer_69 bus2=s164_69 linecode=t69_linnet length=0.075 units=km
+New Line.l_l105513_1 bus1=s54_230 bus2=s36_230 linecode=t230_drake length=0.998 units=km
+New Line.l_l105994_1 bus1=s29_69 bus2=jt_dixiebaker_69 linecode=t69_linnet length=0.018 units=km
+New Line.l_l107137_1 bus1=s55_69 bus2=s105_69 linecode=t69_linnet length=5.849 units=km
+New Line.l_l107471_1 bus1=s178_69 bus2=jt173_107471_69 linecode=t69_linnet length=7.688 units=km
+New Line.l_l107471_2 bus1=jt173_107471_69 bus2=e436_69 linecode=t69_linnet length=2.837 units=km
+New Line.l_l108461_1 bus1=h_union_carbide_230 bus2=j137_230 linecode=t230_drake length=0.862 units=km
+New Line.l_l109028_1 bus1=s13_69 bus2=jt5_109028_69 linecode=t69_linnet length=4.576 units=km
+New Line.l_l109028_2 bus1=jt5_109028_69 bus2=s85_69 linecode=t69_linnet length=7.581 units=km
+New Line.l_l109305_1 bus1=s36_230 bus2=s83_230 linecode=t230_drake length=1.248 units=km
+New Line.l_l109526_1 bus1=s54_230 bus2=j254_230 linecode=t230_drake length=1.541 units=km
+New Line.l_l109761_1 bus1=j215_69 bus2=d437_69 linecode=t69_linnet length=3.137 units=km
+New Line.l_l110058_1 bus1=s152_u138 bus2=s36_u138 linecode=t138_hawk length=3.901 units=km
+New Line.l_l110674_1 bus1=j186_69 bus2=j13_69 linecode=t69_linnet length=11.416 units=km
+New Line.l_l111118_1 bus1=s49_230 bus2=h_independence_230 linecode=t230_drake length=15.566 units=km
+New Line.l_l112060_1 bus1=j29_69 bus2=s105_69 linecode=t69_linnet length=1.971 units=km
+New Line.l_l112232_1 bus1=j92_69 bus2=e438_69 linecode=t69_linnet length=0.025 units=km
+New Line.l_l113309_1 bus1=s4_138 bus2=j133_138 linecode=t138_hawk length=3.187 units=km
+New Line.l_l114737_1 bus1=j120_138 bus2=s26_138 linecode=t138_hawk length=4.990 units=km
+New Line.l_l114874_1 bus1=j274_69 bus2=s133_u69 linecode=t69_linnet length=1.393 units=km
+New Line.l_l114997_1 bus1=s167_230 bus2=s168_230 linecode=t230_drake length=2.645 units=km
+New Line.l_l116041_1 bus1=s105_69 bus2=j167_69 linecode=t69_linnet length=0.881 units=km
+New Line.l_l116083_1 bus1=jt_dixiebaker_69 bus2=s6_69 linecode=t69_linnet length=3.345 units=km
+New Line.l_l116574_1 bus1=s180_69 bus2=s19_69 linecode=t69_linnet length=4.381 units=km
+New Line.l_l116661_1 bus1=j116_230 bus2=j164_230 linecode=t230_drake length=0.758 units=km
+New Line.l_l118413_1 bus1=h_segura_69 bus2=j440_69 linecode=t69_linnet length=14.127 units=km
+New Line.l_l118529_1 bus1=s18_u138 bus2=s183_u138 linecode=t138_hawk length=0.744 units=km
+New Line.l_l118539_1 bus1=jt_airliquide_chenango_230 bus2=s2_230 linecode=t230_drake length=2.051 units=km
+New Line.l_l119557_1 bus1=e310_69 bus2=s178_69 linecode=t69_linnet length=6.736 units=km
+New Line.l_l119557_2 bus1=s178_69 bus2=s179_69 linecode=t69_linnet length=12.269 units=km
+New Line.l_l122504_1 bus1=s1_69 bus2=s77_69 linecode=t69_linnet length=7.722 units=km
+New Line.l_l122633_1 bus1=j116_230 bus2=j5_230 linecode=t230_drake length=7.485 units=km
+New Line.l_l122803_1 bus1=s8_u69 bus2=j59_69 linecode=t69_linnet length=8.328 units=km
+New Line.l_l123377_1 bus1=s26_u69 bus2=s84_u69 linecode=t69_linnet length=4.072 units=km
+New Line.l_l123377_2 bus1=s84_u69 bus2=s19_u69 linecode=t69_linnet length=3.050 units=km
+New Line.l_l124340_1 bus1=j315_230 bus2=j94_230 linecode=t230_drake length=0.130 units=km
+New Line.l_l124712_1 bus1=j288_138 bus2=jt_greenwellsprings_138 linecode=t138_hawk length=1.063 units=km
+New Line.l_l125579_1 bus1=h_vacherie_230 bus2=jt147_125579_230 linecode=t230_drake length=1.434 units=km
+New Line.l_l125579_2 bus1=jt147_125579_230 bus2=s88_230 linecode=t230_drake length=18.217 units=km
+New Line.l_l125736_1 bus1=s107_230 bus2=s112_230 linecode=t230_drake length=19.789 units=km
+New Line.l_l126512_1 bus1=j44_230 bus2=e443_230 linecode=t230_drake length=27.123 units=km
+New Line.l_l128715_1 bus1=h_little_gypsy_station_230 bus2=h_university_city_230 linecode=t230_drake length=26.330 units=km
+New Line.l_l128835_1 bus1=s41_230 bus2=jt62_128835_230 linecode=t230_bittern length=0.969 units=km
+New Line.l_l128835_2 bus1=jt62_128835_230 bus2=jt87_128835_230 linecode=t230_bittern length=2.750 units=km
+New Line.l_l128835_3 bus1=jt87_128835_230 bus2=s111_230 linecode=t230_bittern length=11.493 units=km
+New Line.l_l129799_1 bus1=s50_u69 bus2=s31_u69 linecode=t69_linnet length=2.715 units=km
+New Line.l_l130170_1 bus1=j167_69 bus2=s2_69 linecode=t69_linnet length=0.135 units=km
+New Line.l_l130331_1 bus1=j320_138 bus2=s8_138 linecode=t138_hawk length=6.458 units=km
+New Line.l_l131443_1 bus1=s94_u230 bus2=s160_u230 linecode=t230_drake length=10.134 units=km
+New Line.l_l133063_1 bus1=s69_230 bus2=s19_230 linecode=t230_drake length=8.900 units=km
+New Line.l_l133097_1 bus1=s176_69 bus2=s180_69 linecode=t69_linnet length=8.115 units=km
+New Line.l_l134685_1 bus1=j322_230 bus2=h_norco_u230 linecode=t230_drake length=0.196 units=km
+New Line.l_l134743_1 bus1=j323_69 bus2=j204_69 linecode=t69_linnet length=5.526 units=km
+New Line.l_l136042_1 bus1=h_franklin_500 bus2=s161_500 linecode=t500_3rail length=89.826 units=km
+New Line.l_l138812_1 bus1=s39_500 bus2=s136_500 linecode=t500_3rail length=5.004 units=km
+New Line.l_l140142_1 bus1=s58_69 bus2=s128_69 linecode=t69_linnet length=2.117 units=km
+New Line.l_l141086_1 bus1=s1_u69 bus2=j204_69 linecode=t69_linnet length=0.767 units=km
+New Line.l_l141821_1 bus1=h_waterford_230kv_230 bus2=h_raceland_230 linecode=t230_drake length=31.636 units=km
+New Line.l_l142554_1 bus1=e327_230 bus2=j28_230 linecode=t230_drake length=26.296 units=km
+New Line.l_l142671_1 bus1=s124_69 bus2=s123_69 linecode=t69_linnet length=4.772 units=km
+New Line.l_l143627_1 bus1=s170_230 bus2=s169_230 linecode=t230_drake length=2.957 units=km
+New Line.l_l144253_1 bus1=s39_230 bus2=j293_230 linecode=t230_2bittern length=6.087 units=km
+New Line.l_l144421_1 bus1=e329_230 bus2=h_little_gypsy_station_230 linecode=t230_drake length=55.348 units=km
+New Line.l_l144440_1 bus1=s14_69 bus2=s62_69 linecode=t69_linnet length=3.908 units=km
+New Line.l_l144529_1 bus1=s167_230 bus2=s110_230 linecode=t230_drake length=0.687 units=km
+New Line.l_l144637_1 bus1=e331_69 bus2=j250_69 linecode=t69_linnet length=0.178 units=km
+New Line.l_l145471_1 bus1=s146_230 bus2=s157_230 linecode=t230_2drake length=3.437 units=km
+New Line.l_l145853_1 bus1=s167_230 bus2=s110_230 linecode=t230_drake length=0.689 units=km
+New Line.l_l145959_1 bus1=s129_230 bus2=jt48_145959_230 linecode=t230_drake length=3.517 units=km
+New Line.l_l145959_2 bus1=jt48_145959_230 bus2=s75_230 linecode=t230_drake length=3.382 units=km
+New Line.l_l147149_1 bus1=j189_69 bus2=j168_69 linecode=t69_linnet length=2.056 units=km
+New Line.l_l147186_1 bus1=j23_69 bus2=jt51_147186_69 linecode=t69_linnet length=0.968 units=km
+New Line.l_l147186_2 bus1=jt51_147186_69 bus2=s104_69 linecode=t69_linnet length=2.755 units=km
+New Line.l_l147568_1 bus1=s11_u69 bus2=s74_u69 linecode=t69_linnet length=3.007 units=km
+New Line.l_l147850_1 bus1=s173_230 bus2=s94_230 linecode=t230_drake length=13.386 units=km
+New Line.l_l149101_1 bus1=s112_230 bus2=jt80_149101_230 linecode=t230_drake length=11.646 units=km
+New Line.l_l149101_2 bus1=jt80_149101_230 bus2=jt108_149101_230 linecode=t230_drake length=5.677 units=km
+New Line.l_l149101_3 bus1=jt108_149101_230 bus2=s50_230 linecode=t230_drake length=4.082 units=km
+New Line.l_l149785_1 bus1=j336_230 bus2=s81_230 linecode=t230_drake length=3.209 units=km
+New Line.l_l149898_1 bus1=s146_230 bus2=s157_230 linecode=t230_2drake length=3.754 units=km
+New Line.l_l150121_1 bus1=s78_230 bus2=j376_230 linecode=t230_drake length=20.900 units=km
+New Line.l_l150390_1 bus1=s142_69 bus2=j215_69 linecode=t69_drake length=1.198 units=km
+New Line.l_l150390_1_c2 bus1=s142_69 bus2=j215_69 linecode=t69_drake length=1.198 units=km
+New Line.l_l150390_1_c3 bus1=s142_69 bus2=j215_69 linecode=t69_drake length=1.198 units=km
+New Line.l_l150528_1 bus1=s37_230 bus2=jt79_150528_230 linecode=t230_drake length=0.061 units=km
+New Line.l_l150528_2 bus1=jt79_150528_230 bus2=s35_230 linecode=t230_drake length=3.360 units=km
+New Line.l_l150996_1 bus1=jt_hybiscus_69 bus2=s163_69 linecode=t69_linnet length=0.112 units=km
+New Line.l_l151100_1 bus1=j339_230 bus2=j117_230 linecode=t230_drake length=1.345 units=km
+New Line.l_l166156_1 bus1=j175_138 bus2=s98_138 linecode=t138_hawk length=1.386 units=km
+New Line.l_l171755_1 bus1=h_kirk_substation_69 bus2=j340_69 linecode=t69_linnet length=1.128 units=km
+New Line.l_l171756_1 bus1=j340_69 bus2=e448_69 linecode=t69_linnet length=1.561 units=km
+New Line.l_l171757_1 bus1=j340_69 bus2=j342_69 linecode=t69_linnet length=9.092 units=km
+New Line.l_l171792_1 bus1=s165_u69 bus2=e449_69 linecode=t69_linnet length=18.414 units=km
+New Line.l_l171830_1 bus1=j342_69 bus2=h_new_iberia_69 linecode=t69_linnet length=9.431 units=km
+New Line.l_l176462_1 bus1=j343_230 bus2=e450_230 linecode=t230_drake length=2.494 units=km
+New Line.l_l177715_1 bus1=j155_230 bus2=jt21_177715_230 linecode=t230_drake length=1.462 units=km
+New Line.l_l177715_2 bus1=jt21_177715_230 bus2=s148_230 linecode=t230_bittern length=5.521 units=km
+New Line.l_l177715_3 bus1=s148_230 bus2=s71_230 linecode=t230_drake length=1.050 units=km
+New Line.l_l179035_1 bus1=s113_u230 bus2=e451_230 linecode=t230_drake length=3.179 units=km
+New Line.l_l179454_1 bus1=j34_69 bus2=jt93_179454_69 linecode=t69_linnet length=0.756 units=km
+New Line.l_l179454_2 bus1=jt93_179454_69 bus2=s153_69 linecode=t69_linnet length=0.874 units=km
+New Line.l_l179841_1 bus1=s53_230 bus2=jt86_179841_230 linecode=t230_drake length=2.088 units=km
+New Line.l_l179841_2 bus1=jt86_179841_230 bus2=jt85_179841_230 linecode=t230_drake length=4.134 units=km
+New Line.l_l179841_3 bus1=jt85_179841_230 bus2=jt6_179841_230 linecode=t230_drake length=13.309 units=km
+New Line.l_l179841_4 bus1=jt6_179841_230 bus2=s134_230 linecode=t230_drake length=3.721 units=km
+New Line.l_l180685_1 bus1=s53_138 bus2=s23_138 linecode=t138_hawk length=8.201 units=km
+New Line.l_l103159_1 bus1=j353_138 bus2=h_teche_138 linecode=t138_hawk length=1.467 units=km
+New Line.l_l104500_1 bus1=s85_69 bus2=jt_zacharyrea_69 linecode=t69_linnet length=9.332 units=km
+New Line.l_l104843_1 bus1=j251_69 bus2=e10_104843_69 linecode=t69_linnet length=4.023 units=km
+New Line.l_l106768_1 bus1=j5_230 bus2=h_little_gypsy_station_230 linecode=t230_drake length=15.021 units=km
+New Line.l_l106770_1 bus1=s71_230 bus2=j149_230 linecode=t230_drake length=5.028 units=km
+New Line.l_l109177_1 bus1=j82_138 bus2=j256_138 linecode=t138_hawk length=5.416 units=km
+New Line.l_l113236_1 bus1=j1_138 bus2=d453_138 linecode=t138_hawk length=0.813 units=km
+New Line.l_l115292_1 bus1=j113_69 bus2=e454_69 linecode=t69_linnet length=0.044 units=km
+New Line.l_l115967_1 bus1=s112_230 bus2=s108_230 linecode=t230_drake length=22.331 units=km
+New Line.l_l116719_1 bus1=s112_230 bus2=jt42_116719_230 linecode=t230_drake length=8.421 units=km
+New Line.l_l116719_2 bus1=jt42_116719_230 bus2=s104_230 linecode=t230_drake length=5.721 units=km
+New Line.l_l117010_1 bus1=j214_69 bus2=s134_69 linecode=t69_linnet length=2.921 units=km
+New Line.l_l119869_1 bus1=s3_138 bus2=s182_138 linecode=t138_hawk length=1.699 units=km
+New Line.l_l121028_1 bus1=h_waterford_230kv_230 bus2=h_ninemile_point_230 linecode=t230_drake length=50.127 units=km
+New Line.l_l121362_1 bus1=s21_230 bus2=s169_230 linecode=t230_drake length=13.334 units=km
+New Line.l_l124060_2 bus1=s10_u69 bus2=s104_u69 linecode=t69_linnet length=6.379 units=km
+New Line.l_l124418_1 bus1=s12_230 bus2=j456_230 linecode=t230_drake length=1.974 units=km
+New Line.l_l125321_1 bus1=j356_69 bus2=e457_69 linecode=t69_linnet length=3.571 units=km
+New Line.l_l126314_1 bus1=s21_230 bus2=j456_230 linecode=t230_drake length=3.104 units=km
+New Line.l_l126673_1 bus1=s167_230 bus2=s110_230 linecode=t230_drake length=0.687 units=km
+New Line.l_l127023_1 bus1=s62_69 bus2=j214_69 linecode=t69_linnet length=8.006 units=km
+New Line.l_l127652_1 bus1=jh_duplessis_138 bus2=s44_138 linecode=t138_hawk length=5.887 units=km
+New Line.l_l128758_1 bus1=s112_138 bus2=jt42_128758_138 linecode=t138_hawk length=8.144 units=km
+New Line.l_l128758_2 bus1=jt42_128758_138 bus2=jt104_128758_138 linecode=t138_hawk length=5.619 units=km
+New Line.l_l128758_3 bus1=jt104_128758_138 bus2=s1_138 linecode=t138_hawk length=9.254 units=km
+New Line.l_l129593_1 bus1=s89_69 bus2=jt_sandycreek_69 linecode=t69_linnet length=0.026 units=km
+New Line.l_l131337_1 bus1=h_waterford_500kv_500 bus2=s112_500 linecode=t500_3rail length=84.328 units=km
+New Line.l_l133144_1 bus1=h_little_gypsy_station_230 bus2=h_waterford_230kv_230 linecode=t230_drake length=3.696 units=km
+New Line.l_l133684_1 bus1=h_daniel_station_500 bus2=s161_500 linecode=t500_3rail length=243.694 units=km
+New Line.l_l134253_1 bus1=s42_230 bus2=s104_230 linecode=t230_drake length=5.691 units=km
+New Line.l_l135250_1 bus1=s66_230 bus2=s36_230 linecode=t230_drake length=25.633 units=km
+New Line.l_l136093_1 bus1=j23_69 bus2=jt24_136093_69 linecode=t69_linnet length=6.345 units=km
+New Line.l_l136093_2 bus1=jt24_136093_69 bus2=jt107_136093_69 linecode=t69_linnet length=1.594 units=km
+New Line.l_l136093_3 bus1=jt107_136093_69 bus2=j56_69 linecode=t69_linnet length=0.941 units=km
+New Line.l_l137149_1 bus1=h_wesco_230 bus2=j55_230 linecode=t230_drake length=0.778 units=km
+New Line.l_l137693_1 bus1=s45_69 bus2=s56_69 linecode=t69_linnet length=1.277 units=km
+New Line.l_l139211_1 bus1=s172_69 bus2=j154_69 linecode=t69_linnet length=1.261 units=km
+New Line.l_l139865_1 bus1=s50_138 bus2=jt75_139865_138 linecode=t138_hawk length=3.651 units=km
+New Line.l_l139865_2 bus1=jt75_139865_138 bus2=j288_138 linecode=t138_hawk length=2.327 units=km
+New Line.l_l141348_1 bus1=jt_airliquide_chenango_230 bus2=s15_230 linecode=t230_drake length=0.338 units=km
+New Line.l_l141578_1 bus1=h_waterford_500kv_230 bus2=h_waterford_230kv_230 linecode=t230_drake length=0.541 units=km
+New Line.l_l141732_1 bus1=e367_138 bus2=j58_138 linecode=t138_hawk length=26.693 units=km
+New Line.l_l143515_1 bus1=h_raceland_230 bus2=h_thibodaux_230 linecode=t230_drake length=25.552 units=km
+New Line.l_l144425_1 bus1=e369_115 bus2=j287_115 linecode=t138_hawk length=23.560 units=km
+New Line.l_l145126_1 bus1=j191_69 bus2=e458_69 linecode=t69_linnet length=0.038 units=km
+New Line.l_l147545_1 bus1=j256_138 bus2=s112_138 linecode=t138_hawk length=16.113 units=km
+New Line.l_l147804_1 bus1=s127_138 bus2=s90_138 linecode=t138_hawk length=3.039 units=km
+New Line.l_l148202_1 bus1=j10_230 bus2=s112_230 linecode=t230_drake length=1.009 units=km
+New Line.l_l148297_1 bus1=j10_138 bus2=s112_138 linecode=t138_hawk length=0.723 units=km
+New Line.l_l168208_1 bus1=j35_69 bus2=d459_69 linecode=t69_linnet length=0.112 units=km
+New Line.l_l171784_1 bus1=j371_115 bus2=j179_115 linecode=t138_hawk length=15.396 units=km
+New Line.l_l175173_1 bus1=s111_138 bus2=j96_138 linecode=t138_hawk length=12.083 units=km
+New Line.l_l176455_1 bus1=h_teche_138 bus2=j460_138 linecode=t138_hawk length=7.116 units=km
+New Line.l_l176457_1 bus1=h_new_iberia_u69 bus2=e461_69 linecode=t69_linnet length=1.252 units=km
+New Line.l_l179076_1 bus1=s16_230 bus2=s153_230 linecode=t230_2bittern length=2.533 units=km
+New Line.l_l179076_1_c2 bus1=s16_230 bus2=s153_230 linecode=t230_2bittern length=2.533 units=km
+New Line.l_l179325_1 bus1=s113_u230 bus2=s78_u230 linecode=t230_drake length=6.447 units=km
+New Line.l_l179712_1 bus1=j104_69 bus2=h_st_john_69 linecode=t69_linnet length=0.043 units=km
+New Line.l_l180261_1 bus1=j373_69 bus2=jt_cutrer_69 linecode=t69_linnet length=4.841 units=km
+New Line.l_l400429_1 bus1=j297_230 bus2=h_chackbay_230 linecode=t230_drake length=0.122 units=km
+New Line.l_lstub157_airliquide_chenango_1 bus1=jt_airliquide_chenango_230 bus2=s157_230 linecode=t230_drake length=0.056 units=km
+New Line.l_lstub40_flanneryrea_138_1 bus1=jt_flanneryrea_138_138 bus2=s40_138 linecode=t138_hawk length=0.010 units=km
+New Line.l_lstub89_sandycreek_1 bus1=jt_sandycreek_69 bus2=s89_69 linecode=t69_linnet length=0.023 units=km
+New Line.l_lstub163_hybiscus_1 bus1=jt_hybiscus_69 bus2=s163_69 linecode=t69_linnet length=0.010 units=km
+New Line.l_lstub164_cutrer_1 bus1=jt_cutrer_69 bus2=s164_69 linecode=t69_linnet length=0.012 units=km
+New Line.l_lstub9_bayview_1 bus1=jt_bayview_69 bus2=s9_69 linecode=t69_linnet length=0.020 units=km
+New Line.l_lstub29_dixiebaker_1 bus1=jt_dixiebaker_69 bus2=s29_69 linecode=t69_linnet length=0.023 units=km
+New Line.l_lstub118_zacharyrea_1 bus1=jt_zacharyrea_69 bus2=s118_69 linecode=t69_linnet length=0.095 units=km
+New Line.l_lstub32_136643_1 bus1=jp_east_124352_132002_69 bus2=s32_69 linecode=t69_drake length=0.082 units=km
+New Line.l_lstub48_greenwellsprings_1 bus1=jt_greenwellsprings_138 bus2=s48_138 linecode=t138_hawk length=0.020 units=km
+New Line.l_lstub157_100844_1 bus1=jt157_100844_230 bus2=s157_230 linecode=t230_drake length=0.058 units=km
+New Line.l_lstub40_102509_1 bus1=jt40_102509_230 bus2=s40_230 linecode=t230_drake length=0.025 units=km
+New Line.l_lstub53_106540_1 bus1=jt53_106540_230 bus2=s53_230 linecode=t230_drake length=0.077 units=km
+New Line.l_lstub108_115033_1 bus1=jt108_115033_230 bus2=s108_230 linecode=t230_drake length=0.064 units=km
+New Line.l_lstub108_122891_1 bus1=jt108_122891_69 bus2=s108_69 linecode=t69_linnet length=0.038 units=km
+New Line.l_lstub121_122891_1 bus1=jt121_122891_69 bus2=s121_69 linecode=t69_linnet length=0.040 units=km
+New Line.l_lstub79_127594_1 bus1=jt79_127594_230 bus2=s79_230 linecode=t230_drake length=0.048 units=km
+New Line.l_lstub147_135706_1 bus1=jt147_135706_230 bus2=s147_230 linecode=t230_drake length=0.370 units=km
+New Line.l_lstub160_102440_1 bus1=jt160_102440_230 bus2=s160_230 linecode=t230_drake length=0.062 units=km
+New Line.l_lstub111_104301_1 bus1=jt111_104301_230 bus2=s111_230 linecode=t230_drake length=0.037 units=km
+New Line.l_lstub79_127505_1 bus1=jt79_127505_230 bus2=s79_230 linecode=t230_drake length=0.042 units=km
+New Line.l_lstub150_135895_1 bus1=jt150_135895_230 bus2=s150_230 linecode=t230_drake length=0.195 units=km
+New Line.l_lstub108_141215_1 bus1=jt108_141215_230 bus2=s108_230 linecode=t230_drake length=0.047 units=km
+New Line.l_lstub58_142820_1 bus1=jt58_142820_230 bus2=s58_230 linecode=t230_drake length=0.020 units=km
+New Line.l_lstub79_143997_1 bus1=jt79_143997_230 bus2=s79_230 linecode=t230_drake length=0.022 units=km
+New Line.l_lstub145_148909_1 bus1=jt145_148909_230 bus2=s145_230 linecode=t230_bittern length=0.038 units=km
+New Line.l_lstub145_110694_1 bus1=jt145_110694_230 bus2=s145_230 linecode=t230_drake length=0.054 units=km
+New Line.l_lstub61_114535_1 bus1=jt61_114535_230 bus2=s61_230 linecode=t230_drake length=0.092 units=km
+New Line.l_lstub75_129521_1 bus1=jt75_129521_138 bus2=s75_138 linecode=t138_hawk length=0.034 units=km
+New Line.l_lstub36_150570_1 bus1=jt36_150570_500 bus2=s36_500 linecode=t500_3rail length=0.022 units=km
+New Line.l_lstub16_102355_1 bus1=jt16_102355_230 bus2=s16_u230 linecode=t230_drake length=0.061 units=km
+New Line.l_lstub44_103945_1 bus1=jt44_103945_230 bus2=s44_230 linecode=t230_drake length=0.023 units=km
+New Line.l_lstub173_107471_1 bus1=jt173_107471_69 bus2=s173_69 linecode=t69_linnet length=0.046 units=km
+New Line.l_lstub5_109028_1 bus1=jt5_109028_69 bus2=s5_69 linecode=t69_linnet length=0.026 units=km
+New Line.l_lstub147_125579_1 bus1=jt147_125579_230 bus2=s147_230 linecode=t230_drake length=0.385 units=km
+New Line.l_lstub62_128835_1 bus1=jt62_128835_230 bus2=s62_230 linecode=t230_drake length=0.083 units=km
+New Line.l_lstub87_128835_1 bus1=jt87_128835_230 bus2=s87_230 linecode=t230_drake length=0.071 units=km
+New Line.l_lstub48_145959_1 bus1=jt48_145959_230 bus2=s48_230 linecode=t230_drake length=0.010 units=km
+New Line.l_lstub51_147186_1 bus1=jt51_147186_69 bus2=s51_69 linecode=t69_linnet length=0.019 units=km
+New Line.l_lstub80_149101_1 bus1=jt80_149101_230 bus2=s80_230 linecode=t230_drake length=0.041 units=km
+New Line.l_lstub108_149101_1 bus1=jt108_149101_230 bus2=s108_230 linecode=t230_drake length=0.078 units=km
+New Line.l_lstub79_150528_1 bus1=jt79_150528_230 bus2=s79_230 linecode=t230_drake length=0.025 units=km
+New Line.l_lstub85_179841_1 bus1=jt85_179841_230 bus2=s85_230 linecode=t230_drake length=0.092 units=km
+New Line.l_lstub42_116719_1 bus1=jt42_116719_230 bus2=s42_230 linecode=t230_drake length=0.042 units=km
+New Line.l_lstub42_128758_1 bus1=jt42_128758_138 bus2=s42_138 linecode=t138_hawk length=0.033 units=km
+New Line.l_lstub104_128758_1 bus1=jt104_128758_138 bus2=s104_138 linecode=t138_hawk length=0.075 units=km
+New Line.l_lstub24_136093_1 bus1=jt24_136093_69 bus2=s24_69 linecode=t69_linnet length=0.038 units=km
+New Line.l_lstub107_136093_1 bus1=jt107_136093_69 bus2=s107_69 linecode=t69_linnet length=0.038 units=km
+New Line.l_lstub75_139865_1 bus1=jt75_139865_138 bus2=s75_138 linecode=t138_hawk length=0.039 units=km
+New Line.l_lstub6_179841_1 bus1=jt6_179841_230 bus2=s6_230 linecode=t230_drake length=0.045 units=km
+New Line.l_lstub86_179841_1 bus1=jt86_179841_230 bus2=s86_230 linecode=t230_drake length=0.713 units=km
+New Line.l_lstub84_102509_1 bus1=jt84_102509_230 bus2=s84_230 linecode=t230_drake length=0.046 units=km
+New Line.l_lstub100_105151_1 bus1=jt100_105151_230 bus2=s100_230 linecode=t230_drake length=0.246 units=km
+New Line.l_lstub143_113862_1 bus1=jt143_113862_230 bus2=s143_230 linecode=t230_drake length=0.280 units=km
+New Line.l_lstub166_104301_1 bus1=jt166_104301_230 bus2=s166_230 linecode=t230_drake length=1.639 units=km
+New Line.l_lstub28_104301_1 bus1=jt28_104301_230 bus2=s28_230 linecode=t230_drake length=0.137 units=km
+New Line.l_lstub28_137304_1 bus1=jt28_137304_138 bus2=s28_138 linecode=t138_hawk length=0.117 units=km
+New Line.l_lstub144_104301_1 bus1=jt144_104301_230 bus2=s144_230 linecode=t230_drake length=0.883 units=km
+New Line.l_lstub144_137304_1 bus1=jt144_137304_138 bus2=s144_138 linecode=t138_hawk length=0.904 units=km
+New Line.l_lstub115_128646_1 bus1=jt115_128646_230 bus2=s115_230 linecode=t230_drake length=0.521 units=km
+New Line.l_lstub93_179454_1 bus1=jt93_179454_69 bus2=s93_69 linecode=t69_linnet length=0.827 units=km
+New Line.l_lstub21_177715_1 bus1=jt21_177715_230 bus2=s21_230 linecode=t230_bittern length=0.125 units=km
+New Line.l_lstub159_138352_1 bus1=jt159_138352_138 bus2=s159_138 linecode=t138_hawk length=0.069 units=km
+New Line.l_lstub33_133722_1 bus1=jt33_133722_138 bus2=s33_138 linecode=t138_hawk length=0.167 units=km
+New Line.l_lstub33_102053_1 bus1=jt33_102053_138 bus2=s33_138 linecode=t138_hawk length=0.064 units=km
+New Line.l_lstub33_127754_1 bus1=jt33_127754_138 bus2=s33_138 linecode=t138_hawk length=0.089 units=km
+New Line.l_ladded146_151_1 bus1=s146_u230 bus2=s151_u230 linecode=t230_bittern length=1.462 units=km
+
+New Transformer.t_s82_u230 phases=3 windings=2 buses=(s82_230, s82_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s39_500_230 phases=3 windings=2 buses=(s39_500, s39_230) conns=(wye, wye) kvs=(500, 230) kvas=(50000, 50000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s19_500_230 phases=3 windings=2 buses=(s19_500, s19_230) conns=(wye, wye) kvs=(500, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s19_230_69 phases=3 windings=2 buses=(s19_230, s19_69) conns=(wye, wye) kvs=(230, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s19_u230 phases=3 windings=2 buses=(s19_230, s19_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s19_u69 phases=3 windings=2 buses=(s19_69, s19_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s56_230_69 phases=3 windings=2 buses=(s56_230, s56_69) conns=(wye, wye) kvs=(230, 69) kvas=(150000, 150000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_j10_230_138 phases=3 windings=2 buses=(j10_230, j10_138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie at junction (review)
+New Transformer.t_s112_500_230 phases=3 windings=2 buses=(s112_500, s112_230) conns=(wye, wye) kvs=(500, 230) kvas=(50000, 50000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s112_230_138 phases=3 windings=2 buses=(s112_230, s112_138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_h_little_gypsy_station_u230 phases=3 windings=2 buses=(h_little_gypsy_station_230, h_little_gypsy_station_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_j356_138_69 phases=3 windings=2 buses=(j356_138, j356_69) conns=(wye, wye) kvs=(138, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie at junction (review)
+New Transformer.t_s122_u69 phases=3 windings=2 buses=(s122_69, s122_u69) conns=(wye, wye) kvs=(69, 69) kvas=(75000, 75000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s133_u69 phases=3 windings=2 buses=(s133_69, s133_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s85_230_138 phases=3 windings=2 buses=(s85_230, s85_138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s85_138_69 phases=3 windings=2 buses=(s85_138, s85_69) conns=(wye, wye) kvs=(138, 69) kvas=(50000, 50000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s135_u69 phases=3 windings=2 buses=(s135_69, s135_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s128_u69 phases=3 windings=2 buses=(s128_69, s128_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s51_u69 phases=3 windings=2 buses=(s51_69, s51_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s21_230_138 phases=3 windings=2 buses=(s21_230, s21_138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s78_u230 phases=3 windings=2 buses=(s78_230, s78_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s170_u230 phases=3 windings=2 buses=(s170_230, s170_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s121_230_69 phases=3 windings=2 buses=(s121_230, s121_69) conns=(wye, wye) kvs=(230, 69) kvas=(75000, 75000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s50_230_138 phases=3 windings=2 buses=(s50_230, s50_138) conns=(wye, wye) kvs=(230, 138) kvas=(50000, 50000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s50_u138 phases=3 windings=2 buses=(s50_138, s50_u138) conns=(wye, wye) kvs=(138, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s50_u69 phases=3 windings=2 buses=(s50_138, s50_u69) conns=(wye, wye) kvs=(138, 69) kvas=(50000, 50000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus
+New Transformer.t_s104_230_138 phases=3 windings=2 buses=(s104_230, s104_138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s104_138_69 phases=3 windings=2 buses=(s104_138, s104_69) conns=(wye, wye) kvs=(138, 69) kvas=(75000, 75000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s104_u69 phases=3 windings=2 buses=(s104_69, s104_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_j44_230_138 phases=3 windings=2 buses=(j44_230, j44_138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie at junction (review)
+New Transformer.t_s92_138_69 phases=3 windings=2 buses=(s92_138, s92_69) conns=(wye, wye) kvs=(138, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s66_u230 phases=3 windings=2 buses=(s66_230, s66_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s66_u138 phases=3 windings=2 buses=(s66_230, s66_u138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus
+New Transformer.t_s66_u69 phases=3 windings=2 buses=(s66_230, s66_u69) conns=(wye, wye) kvs=(230, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus
+New Transformer.t_h_norco_u230 phases=3 windings=2 buses=(h_norco_230, h_norco_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s36_500_230 phases=3 windings=2 buses=(s36_500, s36_230) conns=(wye, wye) kvs=(500, 230) kvas=(50000, 50000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s36_u138 phases=3 windings=2 buses=(s36_230, s36_u138) conns=(wye, wye) kvs=(230, 138) kvas=(400000, 400000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus
+New Transformer.t_s61_u230 phases=3 windings=2 buses=(s61_230, s61_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s184_230_69 phases=3 windings=2 buses=(s184_230, s184_69) conns=(wye, wye) kvs=(230, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s184_u230 phases=3 windings=2 buses=(s184_230, s184_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s74_u69 phases=3 windings=2 buses=(s74_69, s74_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_h_segura_138_69 phases=3 windings=2 buses=(h_segura_138, h_segura_69) conns=(wye, wye) kvs=(138, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_h_amite_230_115 phases=3 windings=2 buses=(h_amite_230, h_amite_115) conns=(wye, wye) kvs=(230, 115) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s24_230_69 phases=3 windings=2 buses=(s24_230, s24_69) conns=(wye, wye) kvs=(230, 69) kvas=(75000, 75000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s107_230_69 phases=3 windings=2 buses=(s107_230, s107_69) conns=(wye, wye) kvs=(230, 69) kvas=(75000, 75000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s108_230_69 phases=3 windings=2 buses=(s108_230, s108_69) conns=(wye, wye) kvs=(230, 69) kvas=(50000, 50000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_h_celcia_u138 phases=3 windings=2 buses=(h_celcia_138, h_celcia_u138) conns=(wye, wye) kvs=(138, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_j156_230_138 phases=3 windings=2 buses=(j156_230, j156_138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie at junction (review)
+New Transformer.t_s58_230_69 phases=3 windings=2 buses=(s58_230, s58_69) conns=(wye, wye) kvs=(230, 69) kvas=(150000, 150000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s43_u138 phases=3 windings=2 buses=(s43_138, s43_u138) conns=(wye, wye) kvs=(138, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_h_hooker_u230 phases=3 windings=2 buses=(h_hooker_230, h_hooker_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s67_138_69 phases=3 windings=2 buses=(s67_138, s67_69) conns=(wye, wye) kvs=(138, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s62_230_69 phases=3 windings=2 buses=(s62_230, s62_69) conns=(wye, wye) kvs=(230, 69) kvas=(300000, 300000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_j96_138_69 phases=3 windings=2 buses=(j96_138, j96_69) conns=(wye, wye) kvs=(138, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie at junction (review)
+New Transformer.t_h_cecilia_138_69 phases=3 windings=2 buses=(h_cecilia_138, h_cecilia_69) conns=(wye, wye) kvs=(138, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_h_kirk_substation_138_69 phases=3 windings=2 buses=(h_kirk_substation_138, h_kirk_substation_69) conns=(wye, wye) kvs=(138, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_j287_115_69 phases=3 windings=2 buses=(j287_115, j287_69) conns=(wye, wye) kvs=(115, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie at junction (review)
+New Transformer.t_s7_500_230 phases=3 windings=2 buses=(s7_500, s7_230) conns=(wye, wye) kvs=(500, 230) kvas=(50000, 50000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s165_u69 phases=3 windings=2 buses=(s165_69, s165_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s1_230_138 phases=3 windings=2 buses=(s1_230, s1_138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s1_138_69 phases=3 windings=2 buses=(s1_138, s1_69) conns=(wye, wye) kvs=(138, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s1_u230 phases=3 windings=2 buses=(s1_230, s1_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s1_u69 phases=3 windings=2 buses=(s1_69, s1_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s134_230_138 phases=3 windings=2 buses=(s134_230, s134_138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s134_138_69 phases=3 windings=2 buses=(s134_138, s134_69) conns=(wye, wye) kvs=(138, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s173_230_69 phases=3 windings=2 buses=(s173_230, s173_69) conns=(wye, wye) kvs=(230, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s173_u69 phases=3 windings=2 buses=(s173_69, s173_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s174_u69 phases=3 windings=2 buses=(s174_69, s174_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s60_138_69 phases=3 windings=2 buses=(s60_138, s60_69) conns=(wye, wye) kvs=(138, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s183_u138 phases=3 windings=2 buses=(s183_138, s183_u138) conns=(wye, wye) kvs=(138, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s137_u69 phases=3 windings=2 buses=(s137_69, s137_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s63_u69 phases=3 windings=2 buses=(s63_69, s63_u69) conns=(wye, wye) kvs=(69, 69) kvas=(150000, 150000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_h_thibodaux_u138 phases=3 windings=2 buses=(h_thibodaux_230, h_thibodaux_u138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus
+New Transformer.t_s119_230_138 phases=3 windings=2 buses=(s119_230, s119_138) conns=(wye, wye) kvs=(230, 138) kvas=(50000, 50000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s94_u230 phases=3 windings=2 buses=(s94_230, s94_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s44_230_138 phases=3 windings=2 buses=(s44_230, s44_138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s44_u230 phases=3 windings=2 buses=(s44_230, s44_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s110_u230 phases=3 windings=2 buses=(s110_230, s110_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s48_230_138 phases=3 windings=2 buses=(s48_230, s48_138) conns=(wye, wye) kvs=(230, 138) kvas=(50000, 50000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s42_230_138 phases=3 windings=2 buses=(s42_230, s42_138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s57_230_69 phases=3 windings=2 buses=(s57_230, s57_69) conns=(wye, wye) kvs=(230, 69) kvas=(50000, 50000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_h_new_iberia_u69 phases=3 windings=2 buses=(h_new_iberia_69, h_new_iberia_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s72_u138 phases=3 windings=2 buses=(s72_138, s72_u138) conns=(wye, wye) kvs=(138, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_h_independence_u230 phases=3 windings=2 buses=(h_independence_230, h_independence_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s138_u230 phases=3 windings=2 buses=(s138_230, s138_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s138_u69 phases=3 windings=2 buses=(s138_230, s138_u69) conns=(wye, wye) kvs=(230, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus
+New Transformer.t_s153_230_69 phases=3 windings=2 buses=(s153_230, s153_69) conns=(wye, wye) kvs=(230, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s53_230_138 phases=3 windings=2 buses=(s53_230, s53_138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s111_230_138 phases=3 windings=2 buses=(s111_230, s111_138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s111_u230 phases=3 windings=2 buses=(s111_230, s111_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s40_230_138 phases=3 windings=2 buses=(s40_230, s40_138) conns=(wye, wye) kvs=(230, 138) kvas=(50000, 50000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s40_138_69 phases=3 windings=2 buses=(s40_138, s40_69) conns=(wye, wye) kvs=(138, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s126_138_69 phases=3 windings=2 buses=(s126_138, s126_69) conns=(wye, wye) kvs=(138, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s91_138_69 phases=3 windings=2 buses=(s91_138, s91_69) conns=(wye, wye) kvs=(138, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s10_u69 phases=3 windings=2 buses=(s10_69, s10_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s16_u230 phases=3 windings=2 buses=(s16_230, s16_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_h_wesco_u230 phases=3 windings=2 buses=(h_wesco_230, h_wesco_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s11_138_69 phases=3 windings=2 buses=(s11_138, s11_69) conns=(wye, wye) kvs=(138, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s11_u69 phases=3 windings=2 buses=(s11_69, s11_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s146_u230 phases=3 windings=2 buses=(s146_230, s146_u230) conns=(wye, wye) kvs=(230, 230) kvas=(400000, 400000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s25_u230 phases=3 windings=2 buses=(s25_230, s25_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s76_u138 phases=3 windings=2 buses=(s76_138, s76_u138) conns=(wye, wye) kvs=(138, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s159_230_138 phases=3 windings=2 buses=(s159_230, s159_138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s31_u69 phases=3 windings=2 buses=(s31_69, s31_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s75_230_138 phases=3 windings=2 buses=(s75_230, s75_138) conns=(wye, wye) kvs=(230, 138) kvas=(50000, 50000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s88_u138 phases=3 windings=2 buses=(s88_230, s88_u138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus
+New Transformer.t_s6_230_69 phases=3 windings=2 buses=(s6_230, s6_69) conns=(wye, wye) kvs=(230, 69) kvas=(75000, 75000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_h_st_john_u69 phases=3 windings=2 buses=(h_st_john_69, h_st_john_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s45_u69 phases=3 windings=2 buses=(s45_69, s45_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s142_u69 phases=3 windings=2 buses=(s142_69, s142_u69) conns=(wye, wye) kvs=(69, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_s26_u69 phases=3 windings=2 buses=(s26_138, s26_u69) conns=(wye, wye) kvs=(138, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus
+New Transformer.t_s2_230_69 phases=3 windings=2 buses=(s2_230, s2_69) conns=(wye, wye) kvs=(230, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s8_u69 phases=3 windings=2 buses=(s8_138, s8_u69) conns=(wye, wye) kvs=(138, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus
+New Transformer.t_s84_u69 phases=3 windings=2 buses=(s84_230, s84_u69) conns=(wye, wye) kvs=(230, 69) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus
+New Transformer.t_s160_u230 phases=3 windings=2 buses=(s160_230, s160_u230) conns=(wye, wye) kvs=(230, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! unknown-voltage bus 1:1
+New Transformer.t_h_waterford_500kv_500_230 phases=3 windings=2 buses=(h_waterford_500kv_500, h_waterford_500kv_230) conns=(wye, wye) kvs=(500, 230) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s28_230_138 phases=3 windings=2 buses=(s28_230, s28_138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s144_230_138 phases=3 windings=2 buses=(s144_230, s144_138) conns=(wye, wye) kvs=(230, 138) kvas=(25000, 25000) xhl=10.0 %loadloss=0.333   ! tie
+New Transformer.t_s5_load phases=3 windings=2 buses=(s5_69, s5_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(12500, 12500) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s6_load phases=3 windings=2 buses=(s6_69, s6_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(12500, 12500) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s9_load phases=3 windings=2 buses=(s9_69, s9_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s10_load phases=3 windings=2 buses=(s10_69, s10_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(12500, 12500) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s11_load phases=3 windings=2 buses=(s11_69, s11_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(40000, 40000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s13_load phases=3 windings=2 buses=(s13_69, s13_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s14_load phases=3 windings=2 buses=(s14_69, s14_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(10000, 10000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s20_load phases=3 windings=2 buses=(s20_230, s20_lv) conns=(wye, wye) kvs=(230, 13.8) kvas=(30000, 30000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s23_load phases=3 windings=2 buses=(s23_138, s23_lv) conns=(wye, wye) kvs=(138, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s24_load phases=3 windings=2 buses=(s24_69, s24_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(50000, 50000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s25_load phases=3 windings=2 buses=(s25_230, s25_lv) conns=(wye, wye) kvs=(230, 13.8) kvas=(20000, 20000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s26_load phases=3 windings=2 buses=(s26_u69, s26_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(20000, 20000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s29_load phases=3 windings=2 buses=(s29_69, s29_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(12500, 12500) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s30_load phases=3 windings=2 buses=(s30_230, s30_lv) conns=(wye, wye) kvs=(230, 13.8) kvas=(25000, 25000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s31_load phases=3 windings=2 buses=(s31_69, s31_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(20000, 20000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s32_load phases=3 windings=2 buses=(s32_69, s32_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(40000, 40000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s34_load phases=3 windings=2 buses=(s34_230, s34_lv) conns=(wye, wye) kvs=(230, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s35_load phases=3 windings=2 buses=(s35_230, s35_lv) conns=(wye, wye) kvs=(230, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s37_load phases=3 windings=2 buses=(s37_230, s37_lv) conns=(wye, wye) kvs=(230, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s39_load phases=3 windings=2 buses=(s39_230, s39_lv) conns=(wye, wye) kvs=(230, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s41_load phases=3 windings=2 buses=(s41_230, s41_lv) conns=(wye, wye) kvs=(230, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s42_load phases=3 windings=2 buses=(s42_138, s42_lv) conns=(wye, wye) kvs=(138, 13.8) kvas=(40000, 40000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s43_load phases=3 windings=2 buses=(s43_138, s43_lv) conns=(wye, wye) kvs=(138, 13.8) kvas=(25000, 25000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s44_load phases=3 windings=2 buses=(s44_138, s44_lv) conns=(wye, wye) kvs=(138, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s45_load phases=3 windings=2 buses=(s45_69, s45_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(10000, 10000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s46_load phases=3 windings=2 buses=(s46_69, s46_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s48_load phases=3 windings=2 buses=(s48_138, s48_lv) conns=(wye, wye) kvs=(138, 13.8) kvas=(25000, 25000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s50_load phases=3 windings=2 buses=(s50_u69, s50_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(40000, 40000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s51_load phases=3 windings=2 buses=(s51_69, s51_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(40000, 40000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s52_load phases=3 windings=2 buses=(s52_69, s52_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s57_load phases=3 windings=2 buses=(s57_69, s57_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(20000, 20000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s58_load phases=3 windings=2 buses=(s58_69, s58_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(20000, 20000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s59_load phases=3 windings=2 buses=(s59_69, s59_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s61_load phases=3 windings=2 buses=(s61_230, s61_lv) conns=(wye, wye) kvs=(230, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s63_load phases=3 windings=2 buses=(s63_69, s63_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(30000, 30000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s65_load phases=3 windings=2 buses=(s65_69, s65_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(7500, 7500) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s67_load phases=3 windings=2 buses=(s67_69, s67_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(25000, 25000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s69_load phases=3 windings=2 buses=(s69_230, s69_lv) conns=(wye, wye) kvs=(230, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s73_load phases=3 windings=2 buses=(s73_69, s73_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(30000, 30000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s74_load phases=3 windings=2 buses=(s74_69, s74_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(25000, 25000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s75_load phases=3 windings=2 buses=(s75_138, s75_lv) conns=(wye, wye) kvs=(138, 13.8) kvas=(20000, 20000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s80_load phases=3 windings=2 buses=(s80_230, s80_lv) conns=(wye, wye) kvs=(230, 13.8) kvas=(40000, 40000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s85_load phases=3 windings=2 buses=(s85_69, s85_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s86_load phases=3 windings=2 buses=(s86_230, s86_lv) conns=(wye, wye) kvs=(230, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s89_load phases=3 windings=2 buses=(s89_69, s89_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(10000, 10000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s90_load phases=3 windings=2 buses=(s90_138, s90_lv) conns=(wye, wye) kvs=(138, 13.8) kvas=(15000, 15000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s91_load phases=3 windings=2 buses=(s91_69, s91_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(25000, 25000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s92_load phases=3 windings=2 buses=(s92_69, s92_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(20000, 20000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s98_load phases=3 windings=2 buses=(s98_138, s98_lv) conns=(wye, wye) kvs=(138, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s103_load phases=3 windings=2 buses=(s103_138, s103_lv) conns=(wye, wye) kvs=(138, 13.8) kvas=(15000, 15000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s104_load phases=3 windings=2 buses=(s104_69, s104_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(25000, 25000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s107_load phases=3 windings=2 buses=(s107_69, s107_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(50000, 50000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s108_load phases=3 windings=2 buses=(s108_69, s108_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(25000, 25000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s109_load phases=3 windings=2 buses=(s109_69, s109_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(20000, 20000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s112_load phases=3 windings=2 buses=(s112_138, s112_lv) conns=(wye, wye) kvs=(138, 13.8) kvas=(20000, 20000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s114_load phases=3 windings=2 buses=(s114_230, s114_lv) conns=(wye, wye) kvs=(230, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s117_load phases=3 windings=2 buses=(s117_69, s117_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(10000, 10000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s118_load phases=3 windings=2 buses=(s118_69, s118_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(12500, 12500) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s119_load phases=3 windings=2 buses=(s119_138, s119_lv) conns=(wye, wye) kvs=(138, 13.8) kvas=(25000, 25000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s120_load phases=3 windings=2 buses=(s120_69, s120_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(40000, 40000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s121_load phases=3 windings=2 buses=(s121_69, s121_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(30000, 30000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s122_load phases=3 windings=2 buses=(s122_69, s122_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(20000, 20000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s123_load phases=3 windings=2 buses=(s123_69, s123_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s124_load phases=3 windings=2 buses=(s124_69, s124_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s125_load phases=3 windings=2 buses=(s125_69, s125_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(12500, 12500) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s127_load phases=3 windings=2 buses=(s127_138, s127_lv) conns=(wye, wye) kvs=(138, 13.8) kvas=(20000, 20000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s128_load phases=3 windings=2 buses=(s128_69, s128_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(10000, 10000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s129_load phases=3 windings=2 buses=(s129_230, s129_lv) conns=(wye, wye) kvs=(230, 13.8) kvas=(25000, 25000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s130_load phases=3 windings=2 buses=(s130_69, s130_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(7500, 7500) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s131_load phases=3 windings=2 buses=(s131_69, s131_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(25000, 25000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s133_load phases=3 windings=2 buses=(s133_69, s133_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s134_load phases=3 windings=2 buses=(s134_69, s134_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s135_load phases=3 windings=2 buses=(s135_69, s135_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(20000, 20000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s142_load phases=3 windings=2 buses=(s142_69, s142_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s145_load phases=3 windings=2 buses=(s145_230, s145_lv) conns=(wye, wye) kvs=(230, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s159_load phases=3 windings=2 buses=(s159_138, s159_lv) conns=(wye, wye) kvs=(138, 13.8) kvas=(15000, 15000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s161_load phases=3 windings=2 buses=(s161_500, s161_lv) conns=(wye, wye) kvs=(500, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s162_load phases=3 windings=2 buses=(s162_69, s162_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(7500, 7500) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s163_load phases=3 windings=2 buses=(s163_69, s163_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(7500, 7500) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s171_load phases=3 windings=2 buses=(s171_69, s171_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(15000, 15000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s172_load phases=3 windings=2 buses=(s172_69, s172_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(10000, 10000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s175_load phases=3 windings=2 buses=(s175_69, s175_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s176_load phases=3 windings=2 buses=(s176_69, s176_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s180_load phases=3 windings=2 buses=(s180_69, s180_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(5000, 5000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s181_load phases=3 windings=2 buses=(s181_69, s181_lv) conns=(wye, wye) kvs=(69, 13.8) kvas=(10000, 10000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s5_ind phases=3 windings=2 buses=(s5_69, s5_ind) conns=(wye, wye) kvs=(69, 13.8) kvas=(10000, 10000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s10_ind phases=3 windings=2 buses=(s10_69, s10_ind) conns=(wye, wye) kvs=(69, 13.8) kvas=(10000, 10000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s13_ind phases=3 windings=2 buses=(s13_69, s13_ind) conns=(wye, wye) kvs=(69, 13.8) kvas=(25000, 25000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s34_ind phases=3 windings=2 buses=(s34_230, s34_ind) conns=(wye, wye) kvs=(230, 13.8) kvas=(25000, 25000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s35_ind phases=3 windings=2 buses=(s35_230, s35_ind) conns=(wye, wye) kvs=(230, 13.8) kvas=(400000, 400000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s38_ind phases=3 windings=2 buses=(s38_230, s38_ind) conns=(wye, wye) kvs=(230, 13.8) kvas=(10000, 10000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s41_ind phases=3 windings=2 buses=(s41_230, s41_ind) conns=(wye, wye) kvs=(230, 13.8) kvas=(100000, 100000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s42_ind phases=3 windings=2 buses=(s42_230, s42_ind) conns=(wye, wye) kvs=(230, 13.8) kvas=(50000, 50000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s59_ind phases=3 windings=2 buses=(s59_69, s59_ind) conns=(wye, wye) kvs=(69, 13.8) kvas=(10000, 10000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s62_ind phases=3 windings=2 buses=(s62_230, s62_ind) conns=(wye, wye) kvs=(230, 13.8) kvas=(50000, 50000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s65_ind phases=3 windings=2 buses=(s65_69, s65_ind) conns=(wye, wye) kvs=(69, 13.8) kvas=(25000, 25000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s73_ind phases=3 windings=2 buses=(s73_69, s73_ind) conns=(wye, wye) kvs=(69, 13.8) kvas=(10000, 10000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s86_ind phases=3 windings=2 buses=(s86_230, s86_ind) conns=(wye, wye) kvs=(230, 13.8) kvas=(100000, 100000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s133_ind phases=3 windings=2 buses=(s133_69, s133_ind) conns=(wye, wye) kvs=(69, 13.8) kvas=(75000, 75000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s134_ind phases=3 windings=2 buses=(s134_230, s134_ind) conns=(wye, wye) kvs=(230, 13.8) kvas=(100000, 100000) xhl=8.0 %loadloss=0.267   ! distribution
+New Transformer.t_s142_ind phases=3 windings=2 buses=(s142_69, s142_ind) conns=(wye, wye) kvs=(69, 13.8) kvas=(400000, 400000) xhl=8.0 %loadloss=0.267   ! distribution
+
+New Load.load_s5 bus1=s5_lv phases=3 kv=13.8 kw=4581.0 kvar=1505.7 model=1 vminpu=0.8
+New Load.load_s6 bus1=s6_lv phases=3 kv=13.8 kw=4816.5 kvar=1583.1 model=1 vminpu=0.8
+New Load.load_s9 bus1=s9_lv phases=3 kv=13.8 kw=133.1 kvar=43.8 model=1 vminpu=0.8
+New Load.load_s10 bus1=s10_lv phases=3 kv=13.8 kw=4655.2 kvar=1530.1 model=1 vminpu=0.8
+New Load.load_s11 bus1=s11_lv phases=3 kv=13.8 kw=13881.4 kvar=4562.6 model=1 vminpu=0.8
+New Load.load_s13 bus1=s13_lv phases=3 kv=13.8 kw=1978.8 kvar=650.4 model=1 vminpu=0.8
+New Load.load_s14 bus1=s14_lv phases=3 kv=13.8 kw=3693.9 kvar=1214.1 model=1 vminpu=0.8
+New Load.load_s20 bus1=s20_lv phases=3 kv=13.8 kw=10734.1 kvar=3528.1 model=1 vminpu=0.8
+New Load.load_s23 bus1=s23_lv phases=3 kv=13.8 kw=4.7 kvar=1.5 model=1 vminpu=0.8
+New Load.load_s24 bus1=s24_lv phases=3 kv=13.8 kw=18467.4 kvar=6070.0 model=1 vminpu=0.8
+New Load.load_s25 bus1=s25_lv phases=3 kv=13.8 kw=7348.5 kvar=2415.3 model=1 vminpu=0.8
+New Load.load_s26 bus1=s26_lv phases=3 kv=13.8 kw=6346.2 kvar=2085.9 model=1 vminpu=0.8
+New Load.load_s29 bus1=s29_lv phases=3 kv=13.8 kw=4255.8 kvar=1398.8 model=1 vminpu=0.8
+New Load.load_s30 bus1=s30_lv phases=3 kv=13.8 kw=8783.1 kvar=2886.9 model=1 vminpu=0.8
+New Load.load_s31 bus1=s31_lv phases=3 kv=13.8 kw=6657.3 kvar=2188.2 model=1 vminpu=0.8
+New Load.load_s32 bus1=s32_lv phases=3 kv=13.8 kw=12738.2 kvar=4186.8 model=1 vminpu=0.8
+New Load.load_s34 bus1=s34_lv phases=3 kv=13.8 kw=0.3 kvar=0.1 model=1 vminpu=0.8
+New Load.load_s35 bus1=s35_lv phases=3 kv=13.8 kw=7.9 kvar=2.6 model=1 vminpu=0.8
+New Load.load_s37 bus1=s37_lv phases=3 kv=13.8 kw=450.2 kvar=148.0 model=1 vminpu=0.8
+New Load.load_s39 bus1=s39_lv phases=3 kv=13.8 kw=171.4 kvar=56.3 model=1 vminpu=0.8
+New Load.load_s41 bus1=s41_lv phases=3 kv=13.8 kw=4.1 kvar=1.3 model=1 vminpu=0.8
+New Load.load_s42 bus1=s42_lv phases=3 kv=13.8 kw=13900.7 kvar=4568.9 model=1 vminpu=0.8
+New Load.load_s43 bus1=s43_lv phases=3 kv=13.8 kw=9693.5 kvar=3186.1 model=1 vminpu=0.8
+New Load.load_s44 bus1=s44_lv phases=3 kv=13.8 kw=433.7 kvar=142.6 model=1 vminpu=0.8
+New Load.load_s45 bus1=s45_lv phases=3 kv=13.8 kw=3932.3 kvar=1292.5 model=1 vminpu=0.8
+New Load.load_s46 bus1=s46_lv phases=3 kv=13.8 kw=1377.9 kvar=452.9 model=1 vminpu=0.8
+New Load.load_s48 bus1=s48_lv phases=3 kv=13.8 kw=8628.1 kvar=2835.9 model=1 vminpu=0.8
+New Load.load_s50 bus1=s50_lv phases=3 kv=13.8 kw=14768.9 kvar=4854.3 model=1 vminpu=0.8
+New Load.load_s51 bus1=s51_lv phases=3 kv=13.8 kw=15291.9 kvar=5026.2 model=1 vminpu=0.8
+New Load.load_s52 bus1=s52_lv phases=3 kv=13.8 kw=3.0 kvar=1.0 model=1 vminpu=0.8
+New Load.load_s57 bus1=s57_lv phases=3 kv=13.8 kw=8224.9 kvar=2703.4 model=1 vminpu=0.8
+New Load.load_s58 bus1=s58_lv phases=3 kv=13.8 kw=6451.9 kvar=2120.7 model=1 vminpu=0.8
+New Load.load_s59 bus1=s59_lv phases=3 kv=13.8 kw=6.1 kvar=2.0 model=1 vminpu=0.8
+New Load.load_s61 bus1=s61_lv phases=3 kv=13.8 kw=1.3 kvar=0.4 model=1 vminpu=0.8
+New Load.load_s63 bus1=s63_lv phases=3 kv=13.8 kw=10706.1 kvar=3518.9 model=1 vminpu=0.8
+New Load.load_s65 bus1=s65_lv phases=3 kv=13.8 kw=2204.8 kvar=724.7 model=1 vminpu=0.8
+New Load.load_s67 bus1=s67_lv phases=3 kv=13.8 kw=10162.6 kvar=3340.3 model=1 vminpu=0.8
+New Load.load_s69 bus1=s69_lv phases=3 kv=13.8 kw=602.1 kvar=197.9 model=1 vminpu=0.8
+New Load.load_s73 bus1=s73_lv phases=3 kv=13.8 kw=12150.0 kvar=3993.5 model=1 vminpu=0.8
+New Load.load_s74 bus1=s74_lv phases=3 kv=13.8 kw=9543.3 kvar=3136.7 model=1 vminpu=0.8
+New Load.load_s75 bus1=s75_lv phases=3 kv=13.8 kw=8279.0 kvar=2721.2 model=1 vminpu=0.8
+New Load.load_s80 bus1=s80_lv phases=3 kv=13.8 kw=15749.5 kvar=5176.6 model=1 vminpu=0.8
+New Load.load_s85 bus1=s85_lv phases=3 kv=13.8 kw=583.0 kvar=191.6 model=1 vminpu=0.8
+New Load.load_s86 bus1=s86_lv phases=3 kv=13.8 kw=120.6 kvar=39.6 model=1 vminpu=0.8
+New Load.load_s89 bus1=s89_lv phases=3 kv=13.8 kw=3511.5 kvar=1154.2 model=1 vminpu=0.8
+New Load.load_s90 bus1=s90_lv phases=3 kv=13.8 kw=5272.1 kvar=1732.9 model=1 vminpu=0.8
+New Load.load_s91 bus1=s91_lv phases=3 kv=13.8 kw=8399.7 kvar=2760.8 model=1 vminpu=0.8
+New Load.load_s92 bus1=s92_lv phases=3 kv=13.8 kw=8040.1 kvar=2642.7 model=1 vminpu=0.8
+New Load.load_s98 bus1=s98_lv phases=3 kv=13.8 kw=4.7 kvar=1.5 model=1 vminpu=0.8
+New Load.load_s103 bus1=s103_lv phases=3 kv=13.8 kw=5762.9 kvar=1894.2 model=1 vminpu=0.8
+New Load.load_s104 bus1=s104_lv phases=3 kv=13.8 kw=8534.2 kvar=2805.1 model=1 vminpu=0.8
+New Load.load_s107 bus1=s107_lv phases=3 kv=13.8 kw=19473.0 kvar=6400.5 model=1 vminpu=0.8
+New Load.load_s108 bus1=s108_lv phases=3 kv=13.8 kw=10071.9 kvar=3310.5 model=1 vminpu=0.8
+New Load.load_s109 bus1=s109_lv phases=3 kv=13.8 kw=6474.9 kvar=2128.2 model=1 vminpu=0.8
+New Load.load_s112 bus1=s112_lv phases=3 kv=13.8 kw=7258.1 kvar=2385.6 model=1 vminpu=0.8
+New Load.load_s114 bus1=s114_lv phases=3 kv=13.8 kw=370.1 kvar=121.6 model=1 vminpu=0.8
+New Load.load_s117 bus1=s117_lv phases=3 kv=13.8 kw=3298.6 kvar=1084.2 model=1 vminpu=0.8
+New Load.load_s118 bus1=s118_lv phases=3 kv=13.8 kw=4221.5 kvar=1387.5 model=1 vminpu=0.8
+New Load.load_s119 bus1=s119_lv phases=3 kv=13.8 kw=9542.7 kvar=3136.5 model=1 vminpu=0.8
+New Load.load_s120 bus1=s120_lv phases=3 kv=13.8 kw=15492.3 kvar=5092.1 model=1 vminpu=0.8
+New Load.load_s121 bus1=s121_lv phases=3 kv=13.8 kw=11743.9 kvar=3860.0 model=1 vminpu=0.8
+New Load.load_s122 bus1=s122_lv phases=3 kv=13.8 kw=6405.6 kvar=2105.4 model=1 vminpu=0.8
+New Load.load_s123 bus1=s123_lv phases=3 kv=13.8 kw=110.3 kvar=36.3 model=1 vminpu=0.8
+New Load.load_s124 bus1=s124_lv phases=3 kv=13.8 kw=606.8 kvar=199.5 model=1 vminpu=0.8
+New Load.load_s125 bus1=s125_lv phases=3 kv=13.8 kw=4967.5 kvar=1632.7 model=1 vminpu=0.8
+New Load.load_s127 bus1=s127_lv phases=3 kv=13.8 kw=7668.0 kvar=2520.3 model=1 vminpu=0.8
+New Load.load_s128 bus1=s128_lv phases=3 kv=13.8 kw=3858.8 kvar=1268.3 model=1 vminpu=0.8
+New Load.load_s129 bus1=s129_lv phases=3 kv=13.8 kw=9129.7 kvar=3000.8 model=1 vminpu=0.8
+New Load.load_s130 bus1=s130_lv phases=3 kv=13.8 kw=2670.8 kvar=877.8 model=1 vminpu=0.8
+New Load.load_s131 bus1=s131_lv phases=3 kv=13.8 kw=8442.6 kvar=2774.9 model=1 vminpu=0.8
+New Load.load_s133 bus1=s133_lv phases=3 kv=13.8 kw=2.4 kvar=0.8 model=1 vminpu=0.8
+New Load.load_s134 bus1=s134_lv phases=3 kv=13.8 kw=835.1 kvar=274.5 model=1 vminpu=0.8
+New Load.load_s135 bus1=s135_lv phases=3 kv=13.8 kw=7651.2 kvar=2514.8 model=1 vminpu=0.8
+New Load.load_s142 bus1=s142_lv phases=3 kv=13.8 kw=750.5 kvar=246.7 model=1 vminpu=0.8
+New Load.load_s145 bus1=s145_lv phases=3 kv=13.8 kw=12.8 kvar=4.2 model=1 vminpu=0.8
+New Load.load_s159 bus1=s159_lv phases=3 kv=13.8 kw=5877.3 kvar=1931.8 model=1 vminpu=0.8
+New Load.load_s161 bus1=s161_lv phases=3 kv=13.8 kw=1106.8 kvar=363.8 model=1 vminpu=0.8
+New Load.load_s162 bus1=s162_lv phases=3 kv=13.8 kw=2492.3 kvar=819.2 model=1 vminpu=0.8
+New Load.load_s163 bus1=s163_lv phases=3 kv=13.8 kw=3103.9 kvar=1020.2 model=1 vminpu=0.8
+New Load.load_s171 bus1=s171_lv phases=3 kv=13.8 kw=5979.1 kvar=1965.2 model=1 vminpu=0.8
+New Load.load_s172 bus1=s172_lv phases=3 kv=13.8 kw=3439.3 kvar=1130.5 model=1 vminpu=0.8
+New Load.load_s175 bus1=s175_lv phases=3 kv=13.8 kw=515.2 kvar=169.3 model=1 vminpu=0.8
+New Load.load_s176 bus1=s176_lv phases=3 kv=13.8 kw=574.6 kvar=188.9 model=1 vminpu=0.8
+New Load.load_s180 bus1=s180_lv phases=3 kv=13.8 kw=0.2 kvar=0.1 model=1 vminpu=0.8
+New Load.load_s181 bus1=s181_lv phases=3 kv=13.8 kw=4080.5 kvar=1341.2 model=1 vminpu=0.8
+New Load.load_s5_ind bus1=s5_ind phases=3 kv=13.8 kw=1594.7 kvar=772.3 model=1 vminpu=0.8
+New Load.load_s10_ind bus1=s10_ind phases=3 kv=13.8 kw=708.9 kvar=343.3 model=1 vminpu=0.8
+New Load.load_s13_ind bus1=s13_ind phases=3 kv=13.8 kw=15144.0 kvar=7334.6 model=1 vminpu=0.8
+New Load.load_s34_ind bus1=s34_ind phases=3 kv=13.8 kw=6342.0 kvar=3071.6 model=1 vminpu=0.8
+New Load.load_s35_ind bus1=s35_ind phases=3 kv=13.8 kw=196041.1 kvar=94947.0 model=1 vminpu=0.8
+New Load.load_s38_ind bus1=s38_ind phases=3 kv=13.8 kw=3917.0 kvar=1897.1 model=1 vminpu=0.8
+New Load.load_s41_ind bus1=s41_ind phases=3 kv=13.8 kw=50000.0 kvar=24216.1 model=1 vminpu=0.8
+New Load.load_s42_ind bus1=s42_ind phases=3 kv=13.8 kw=25240.0 kvar=12224.3 model=1 vminpu=0.8
+New Load.load_s59_ind bus1=s59_ind phases=3 kv=13.8 kw=4631.2 kvar=2243.0 model=1 vminpu=0.8
+New Load.load_s62_ind bus1=s62_ind phases=3 kv=13.8 kw=20420.1 kvar=9889.9 model=1 vminpu=0.8
+New Load.load_s65_ind bus1=s65_ind phases=3 kv=13.8 kw=7762.0 kvar=3759.3 model=1 vminpu=0.8
+New Load.load_s73_ind bus1=s73_ind phases=3 kv=13.8 kw=768.0 kvar=372.0 model=1 vminpu=0.8
+New Load.load_s86_ind bus1=s86_ind phases=3 kv=13.8 kw=53000.0 kvar=25669.1 model=1 vminpu=0.8
+New Load.load_s133_ind bus1=s133_ind phases=3 kv=13.8 kw=45216.0 kvar=21899.1 model=1 vminpu=0.8
+New Load.load_s134_ind bus1=s134_ind phases=3 kv=13.8 kw=56661.0 kvar=27442.2 model=1 vminpu=0.8
+New Load.load_s142_ind bus1=s142_ind phases=3 kv=13.8 kw=151626.7 kvar=73436.2 model=1 vminpu=0.8
+
+New Generator.gen_s37 bus1=s37_230 phases=3 kv=230 kw=74600 kva=150778 pf=1 model=1
+New Generator.gen_s41 bus1=s41_230 phases=3 kv=230 kw=45900 kva=92778 pf=1 model=1
+New Generator.gen_s63 bus1=s63_69 phases=3 kv=69 kw=99300 kva=200667 pf=1 model=1
+New Generator.gen_s86 bus1=s86_230 phases=3 kv=230 kw=86800 kva=141889 pf=1 model=1
+New Generator.gen_s95 bus1=s95_138 phases=3 kv=138 kw=66900 kva=135111 pf=1 model=1
+New Generator.gen_s136 bus1=s136_500 phases=3 kv=500 kw=251100 kva=620111 pf=1 model=1
+New Generator.gen_s140 bus1=s140_230 phases=3 kv=230 kw=17200 kva=34778 pf=1 model=1
+New Generator.gen_s141 bus1=s141_230 phases=3 kv=230 kw=799100 kva=965111 pf=1 model=1
+New Generator.gen_s144 bus1=s144_230 phases=3 kv=230 kw=12800 kva=59333 pf=1 model=1
+New Generator.gen_s145 bus1=s145_230 phases=3 kv=230 kw=331100 kva=668778 pf=1 model=1
+New Generator.gen_s146 bus1=s146_230 phases=3 kv=230 kw=605000 kva=1222222 pf=1 model=1
+New Generator.gen_s147 bus1=s147_230 phases=3 kv=230 kw=5200 kva=24000 pf=1 model=1
+New Generator.gen_s148 bus1=s148_230 phases=3 kv=230 kw=58700 kva=118556 pf=1 model=1
+New Generator.gen_s150 bus1=s150_230 phases=3 kv=230 kw=342500 kva=691889 pf=1 model=1
+New Generator.gen_s151 bus1=s151_u230 phases=3 kv=230 kw=159800 kva=322889 pf=1 model=1
+New Generator.gen_s152 bus1=s152_u138 phases=3 kv=138 kw=159800 kva=322889 pf=1 model=1
+New Generator.gen_s166 bus1=s166_230 phases=3 kv=230 kw=64100 kva=296889 pf=1 model=1
+
+Set voltagebases=[500, 230, 138, 115, 69, 13.8]
+Calcvoltagebases
+Set maxiterations=100
+Set maxcontroliter=50
+Solve

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.dashboard_pids.json
+lo_profile/
+damage_model/data/history/

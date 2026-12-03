@@ -1,0 +1,18 @@
+﻿name,substation_id,substation,bus,kv,type,generation_gwh,avg_mw,capacity_factor,capacity_mw
+gen_s37,37,Exxon Co Entergy Power Station,s37_230,230.0,NG,653.6,74.6,0.55,135.7
+gen_s41,41,Formosa Co Entergy Power Station,s41_230,230.0,NG,402.4,45.9,0.55,83.5
+gen_s63,63,LSU Entergy Power Station,s63_69,69.0,NG,870.2,99.3,0.55,180.6
+gen_s86,86,Repapco Entergy Power Station,s86_230,230.0,BL,760.7,86.8,0.68,127.7
+gen_s95,95,Southwood Entergy Power Station/Geismar cogen,s95_138,138.0,NG,585.7,66.9,0.55,121.6
+gen_s136,136,Big Cajun 2 Power Plant,s136_500,500.0,"O,NG",2200.0,251.1,0.45,558.1
+gen_s140,140,Big Cajun 1 Power Plant,s140_230,230.0,NG,151.0,17.2,0.55,31.3
+gen_s141,141,River Bend Power Station,s141_230,230.0,N,7000.0,799.1,0.92,868.6
+gen_s144,144,LA3 West Baton Rouge Solar Facility,s144_230,230.0,S,112.2,12.8,0.24,53.4
+gen_s145,145,Louisiana 1,s145_230,230.0,"NG,G",2900.0,331.1,0.55,601.9
+gen_s146,146,Plaquemine Cogeneration Plant,s146_230,230.0,"NG,G",5300.0,605.0,0.55,1100.0
+gen_s147,147,St. James Solar (LA),s147_230,230.0,S,45.4,5.2,0.24,21.6
+gen_s148,148,Geismar,s148_230,230.0,"NG,G",514.1,58.7,0.55,106.7
+gen_s150,150,Carville Energy LLC,s150_230,230.0,NG,3000.0,342.5,0.55,622.7
+gen_s151,151,LaO Energy Systems,s151_u230,230.0,"NG,G",1400.0,159.8,0.55,290.6
+gen_s152,152,Westlake Plaquemine,s152_u138,138.0,"NG,G",1400.0,159.8,0.55,290.6
+gen_s166,166,Oxbow Solar 1,s166_230,230.0,S,561.7,64.1,0.24,267.2

@@ -1,0 +1,14 @@
+component,repair_days,replacement_days
+power_transformer,365.0,365.0
+current_transformer,14.0,14.0
+potential_transformer,14.0,14.0
+disconnect_stick,7.0,7.0
+disconnect_motor,14.0,14.0
+voltage_regulator,365.0,365.0
+relay_house,3.0,3.0
+relay_panel,3.0,3.0
+accessory_box,3.0,3.0
+surge_arrester,3.0,3.0
+breaker_sf6,365.0,365.0
+breaker_vacuum_oil,365.0,365.0
+circuit_switcher,21.0,21.0

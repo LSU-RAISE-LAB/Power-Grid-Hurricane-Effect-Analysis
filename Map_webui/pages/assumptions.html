@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Assumptions</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">East Baton Rouge Parish</p>
+            <h1>Damage Model Assumptions</h1>
+        </div>
+        <nav>
+            <a href="../index.html">Map</a>
+            <a href="./resources.html">Resources</a>
+            <a href="/download">Results CSV</a>
+            <a href="/download-opendss">OpenDSS file</a>
+        </nav>
+    </header>
+
+    <main class="assumptionsPage">
+        <div class="tabList" id="tabs" role="tablist">
+            <button type="button" data-tab="substations" class="active">Substations</button>
+            <button type="button" data-tab="heights">Mounting heights</button>
+            <button type="button" data-tab="probabilities">Damage probabilities</button>
+            <button type="button" data-tab="costs">Costs</button>
+            <button type="button" data-tab="leadtimes">Lead times</button>
+            <button type="button" data-tab="voltage">Voltage classes</button>
+            <button type="button" data-tab="settings">General settings</button>
+            <button type="button" data-tab="legacy">Changes from spreadsheet</button>
+            <button type="button" id="resetAll" class="secondary">Restore original values</button>
+        </div>
+        <section class="tabPanel" id="panel"><p class="statusText">Loading…</p></section>
+    </main>
+
+    <script>
+    const panel = document.getElementById("panel");
+    const KIND_LABEL = {
+        transformers: "Transformer windings", breakers: "Breakers", control_boxes: "Control / motor boxes",
+        relay_panels: "Relay panels", pts: "Potential transformers (sets)", surge_arresters: "Surge arresters"
+    };
+    const CLASSES = ["69kV", "115kV", "138kV", "161kV", "230kV", "345kV", "500kV", "765kV"];
+    let A = null;          // /api/assumptions
+    let S = null;          // /api/substations
+    let current = "substations";
+    let selectedSub = null;
+
+    const esc = v => String(v ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const fmt = (v, d = 2) => (v === null || v === undefined || v === "") ? "" : Number(v).toLocaleString(undefined, { maximumFractionDigits: d });
+    const pretty = s => s.replace(/_/g, " ").replace(/^\w/, c => c.toUpperCase());
+
+    async function getJson(url) {
+        const r = await fetch(url);
+        const d = await r.json();
+        if (!d.success) throw new Error(d.error || url);
+        return d;
+    }
+    async function postJson(url, body) {
+        const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        const d = await r.json();
+        if (!d.success) throw new Error(d.error || "Save failed");
+        return d;
+    }
+
+    function toolbar(id, label = "Save") {
+        return `<div class="toolbar"><button type="button" id="${id}">${label}</button>
+                <p class="statusText" id="${id}Status">Edit a value, then save. The map recalculates with the new values.</p></div>`;
+    }
+    function markChanges(root) {
+        root.querySelectorAll("input[data-orig]").forEach(inp => {
+            inp.addEventListener("input", () => inp.classList.toggle("changed", inp.value !== inp.dataset.orig));
+        });
+    }
+    async function saveWith(btnId, fn) {
+        const status = document.getElementById(btnId + "Status");
+        const btn = document.getElementById(btnId);
+        btn.disabled = true;
+        status.textContent = "Saving and recalculating…";
+        try {
+            await fn();
+            A = await getJson("/api/assumptions");
+            S = await getJson("/api/substations");
+            render();
+            const s2 = document.getElementById(btnId + "Status");
+            if (s2) s2.textContent = "Saved. The previous version is kept in damage_model/data/history.";
+        } catch (e) {
+            status.textContent = `Not saved: ${e.message || e}`;
+            btn.disabled = false;
+        }
+    }
+    const cell = (value, attrs = "") => `<input type="text" inputmode="decimal" value="${esc(value)}" data-orig="${esc(value)}" ${attrs}>`;
+
+    // ------------------------------------------------------------------ substations
+    function subStatus(sid) {
+        const l = S.last[sid];
+        if (!l) return "";
+        if (l.outage || l.out_by_network || l.p_complete_outage >= 0.5) return `<span class="pill out">out</span>`;
+        if (l.reduced_by_network || l.p_reduced_capacity >= 0.5) return `<span class="pill reduced">reduced</span>`;
+        return `<span class="pill">ok</span>`;
+    }
+    function renderSubstations() {
+        const sc = S.scenario || {};
+        const scText = sc.source === "H" ? `hurricane category ${sc.category}` : sc.source === "G" ? "depth from ground"
+            : sc.source === "S" ? "water level above sea level" : "no inundation";
+        panel.innerHTML = `
+            <h2>Substations</h2>
+            <p class="lede">Lines and transformers seen are the survey inputs; equipment counts are estimated from them.
+            Type a number in an equipment cell to override the estimate for that substation (leave it empty to use the
+            estimate, shown in grey). Status column: current map scenario (${esc(scText)}).</p>
+            <div class="subLayout">
+                <div>
+                    <input type="text" id="subSearch" placeholder="Search name or number">
+                    <div class="tableWrap" style="margin-top:8px">
+                        <table class="grid" id="subList"><thead><tr><th>Substation</th><th>Depth ft</th><th>Status</th></tr></thead><tbody></tbody></table>
+                    </div>
+                </div>
+                <div class="subEditor" id="subEditor"><p class="hint">Choose a substation on the left.</p></div>
+            </div>`;
+        const tbody = panel.querySelector("#subList tbody");
+        const draw = q => {
+            q = (q || "").toLowerCase();
+            tbody.innerHTML = S.rows.filter(r => !q || r.name.toLowerCase().includes(q) || String(r.id) === q).map(r => `
+                <tr class="clickable ${String(r.id) === String(selectedSub) ? "selected" : ""}" data-id="${r.id}">
+                    <td>${r.id}. ${esc(r.name)}</td><td>${fmt(S.last[r.id]?.depth_ft, 1)}</td><td>${subStatus(String(r.id))}</td></tr>`).join("");
+        };
+        draw("");
+        panel.querySelector("#subSearch").addEventListener("input", e => draw(e.target.value));
+        tbody.addEventListener("click", e => {
+            const tr = e.target.closest("tr[data-id]");
+            if (!tr) return;
+            selectedSub = tr.dataset.id;
+            tbody.querySelectorAll("tr").forEach(x => x.classList.toggle("selected", x === tr));
+            renderSubEditor(selectedSub);
+        });
+        if (selectedSub) renderSubEditor(selectedSub);
+    }
+
+    function renderSubEditor(sid) {
+        const row = S.rows.find(r => String(r.id) === String(sid));
+        const est = S.estimated[sid] || {};
+        const ov = S.overrides[sid] || {};
+        const last = S.last[sid] || {};
+        const G = S.groups;
+        const fieldInputs = (keys) => keys.map(k => `
+            <div><label>${esc(pretty(k.replace(/^lines_/, "lines ")))}</label>
+            <input type="text" data-field="${k}" value="${esc(row[k])}" data-orig="${esc(row[k])}"></div>`).join("");
+        const invRows = S.inventory.map(kind => `<tr><td>${KIND_LABEL[kind]}</td>${G.map(g => {
+            const key = `${kind}_${g}`;
+            const v = ov[key] ?? "";
+            return `<td>${cell(v, `data-ov="${key}" placeholder="${est[kind]?.[g] ?? ""}"`)}</td>`;
+        }).join("")}</tr>`).join("");
+        const costs = last.cost_usd ? Object.entries(last.cost_usd).filter(([, v]) => v > 0)
+            .map(([k, v]) => `${pretty(k)} $${fmt(v, 0)}`).join(" · ") : "";
+        document.getElementById("subEditor").innerHTML = `
+            <h3>${row.id}. ${esc(row.name)}</h3>
+            <p class="hint">Current scenario: water ${fmt(last.depth_ft, 2)} ft (${fmt(last.depth_after_dam_ft, 2)} ft after tiger dam) ·
+               no outage ${fmt(100 * (last.p_no_outage ?? 0), 1)}% · complete outage ${fmt(100 * (last.p_complete_outage ?? 0), 1)}% ·
+               reduced capacity ${fmt(100 * (last.p_reduced_capacity ?? 0), 1)}% · repair $${fmt(last.repair_cost_usd, 0)},
+               longest lead time ${fmt(last.lead_time_days, 0)} days${last.out_by_network ? " · no working feeder substation" : ""}
+               ${costs ? `<br>${costs}` : ""}</p>
+            <h4>Survey inputs</h4>
+            <div class="fieldGrid">${fieldInputs(["name", "grid_level", "transformers_seen", "good_image", "tiger_dam_ft", "elevation_ft"])}</div>
+            <div class="fieldGrid">${fieldInputs(G.map(g => `lines_${g}`))}</div>
+            <div class="fieldGrid">${fieldInputs(["surge_color_cat1", "surge_color_cat2", "surge_color_cat3", "surge_color_cat4", "surge_color_cat5"])}</div>
+            <div class="fieldGrid" style="grid-template-columns:1fr">${fieldInputs(["connected_to"])}</div>
+            <p class="hint">grid_level: 0 distribution/industrial, 1 switching, 2 small subtransmission, 3 large subtransmission,
+               4 transmission, 5 local generation, 6 large generation. connected_to: substation numbers separated by ";"
+               (9999 long-distance transmission, 9997 working level-3 source, 9998 source that is out).
+               Surge colors: N none, B &lt;3 ft, Y 3–6 ft, O 6–9 ft, R &gt;9 ft, L levee.</p>
+            <h4>Equipment per voltage (grey = estimate, type to override)</h4>
+            <div class="tableWrap"><table class="grid" id="invTable"><thead><tr><th>Equipment</th>${G.map(g => `<th>${g}</th>`).join("")}</tr></thead>
+            <tbody>${invRows}</tbody></table></div>
+            ${toolbar("saveSub", "Save substation")}`;
+        const ed = document.getElementById("subEditor");
+        markChanges(ed);
+        document.getElementById("saveSub").addEventListener("click", () => saveWith("saveSub", async () => {
+            const inputs = {};
+            ed.querySelectorAll("input[data-field]").forEach(i => { if (i.value !== i.dataset.orig) inputs[i.dataset.field] = i.value; });
+            const overrides = {};
+            ed.querySelectorAll("input[data-ov]").forEach(i => { overrides[i.dataset.ov] = i.value.trim() === "" ? null : i.value.trim(); });
+            await postJson(`/api/substation/${sid}`, { inputs, overrides });
+        }));
+    }
+
+    // ------------------------------------------------------------------ generic table pages
+    function longToMatrix(rows, rowKey, colKey, valKey) {
+        const m = new Map();
+        rows.forEach(r => { if (!m.has(r[rowKey])) m.set(r[rowKey], {}); m.get(r[rowKey])[r[colKey]] = r[valKey]; });
+        return m;
+    }
+    function matrixTable(id, title, matrix, cols, valKey) {
+        return `<h4>${title}</h4><div class="tableWrap"><table class="grid" id="${id}"><thead><tr><th></th>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>
+            ${[...matrix.entries()].map(([rk, vals]) => `<tr><td>${esc(pretty(rk))}</td>${cols.map(c =>
+                `<td>${cell(vals[c], `data-row="${esc(rk)}" data-col="${esc(c)}" data-val="${valKey}"`)}</td>`).join("")}</tr>`).join("")}
+            </tbody></table></div>`;
+    }
+    function readMatrixInto(rows, rowKey, colKey) {
+        panel.querySelectorAll("input[data-row]").forEach(i => {
+            const r = rows.find(x => x[rowKey] === i.dataset.row && x[colKey] === i.dataset.col);
+            if (r) r[i.dataset.val] = i.value.trim();
+        });
+    }
+    function plainTable(id, table, keyCols) {
+        const cols = table.columns;
+        return `<div class="tableWrap"><table class="grid" id="${id}"><thead><tr>${cols.map(c => `<th>${esc(pretty(c))}</th>`).join("")}</tr></thead><tbody>
+            ${table.rows.map((r, i) => `<tr>${cols.map(c => keyCols.includes(c) ? `<td>${esc(pretty(r[c]))}</td>`
+                : `<td>${cell(r[c], `data-i="${i}" data-c="${c}"`)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    }
+    function readPlain(tableId, rows) {
+        panel.querySelectorAll(`#${tableId} input[data-i]`).forEach(i => { rows[+i.dataset.i][i.dataset.c] = i.value.trim(); });
+    }
+    const clone = rows => rows.map(r => ({ ...r }));
+
+    function renderHeights() {
+        const t = A.tables.component_heights;
+        panel.innerHTML = `<h2>Mounting heights</h2><p class="lede">${esc(t.description)} Surge arresters sit on top of
+            transformers, so their heights are added to the transformer heights (General settings).</p>
+            ${matrixTable("hLow", "Lowest point [ft above pad]", longToMatrix(t.rows, "component", "voltage_class", "lowest_point_ft"), CLASSES, "lowest_point_ft")}
+            ${matrixTable("hHigh", "Highest point [ft above pad]", longToMatrix(t.rows, "component", "voltage_class", "highest_point_ft"), CLASSES, "highest_point_ft")}
+            ${toolbar("saveHeights")}`;
+        markChanges(panel);
+        document.getElementById("saveHeights").addEventListener("click", () => saveWith("saveHeights", async () => {
+            const rows = clone(t.rows);
+            readMatrixInto(rows, "component", "voltage_class");
+            await postJson("/api/assumptions/table/component_heights", { rows });
+        }));
+    }
+
+    function renderSimple(name, title, extra = "") {
+        const t = A.tables[name];
+        panel.innerHTML = `<h2>${title}</h2><p class="lede">${esc(t.description)} ${extra}</p>
+            ${plainTable("tbl", t, [t.columns[0]])}${toolbar("saveTbl")}`;
+        markChanges(panel);
+        document.getElementById("saveTbl").addEventListener("click", () => saveWith("saveTbl", async () => {
+            const rows = clone(t.rows);
+            readPlain("tbl", rows);
+            await postJson(`/api/assumptions/table/${name}`, { rows });
+        }));
+    }
+
+    function renderCosts() {
+        const u = A.tables.unit_costs, tc = A.tables.transformer_cost_per_mva;
+        panel.innerHTML = `<h2>Costs</h2><p class="lede">${esc(u.description)}</p>
+            ${matrixTable("cMat", "Material (or total, where there is no installation figure) [USD per unit]", longToMatrix(u.rows, "item", "voltage_class", "material_usd"), CLASSES, "material_usd")}
+            ${matrixTable("cInst", "Installation [USD per unit]", longToMatrix(u.rows, "item", "voltage_class", "installation_usd"), CLASSES, "installation_usd")}
+            ${toolbar("saveCosts", "Save unit costs")}
+            <h4>Transformers [USD per MVA]</h4><p class="hint">${esc(tc.description)}</p>
+            ${plainTable("tcost", tc, ["bus_group"])}
+            ${toolbar("saveTcost", "Save transformer costs")}`;
+        markChanges(panel);
+        document.getElementById("saveCosts").addEventListener("click", () => saveWith("saveCosts", async () => {
+            const rows = clone(u.rows);
+            panel.querySelectorAll("#cMat input[data-row], #cInst input[data-row]").forEach(i => {
+                const r = rows.find(x => x.item === i.dataset.row && x.voltage_class === i.dataset.col);
+                if (r) r[i.dataset.val] = i.value.trim();
+            });
+            await postJson("/api/assumptions/table/unit_costs", { rows });
+        }));
+        document.getElementById("saveTcost").addEventListener("click", () => saveWith("saveTcost", async () => {
+            const rows = clone(tc.rows);
+            readPlain("tcost", rows);
+            await postJson("/api/assumptions/table/transformer_cost_per_mva", { rows });
+        }));
+    }
+
+    function renderVoltage() {
+        const v = A.tables.voltage_class_settings, g = A.tables.voltage_groups;
+        panel.innerHTML = `<h2>Voltage classes</h2><p class="lede">${esc(v.description)}</p>
+            ${plainTable("vcs", v, ["voltage_class"])}${toolbar("saveVcs")}
+            <h4>Line voltage groups</h4><p class="hint">${esc(g.description)} The cost class must be one of ${CLASSES.join(", ")}.</p>
+            ${plainTable("vg", g, ["group", "code"])}${toolbar("saveVg")}`;
+        markChanges(panel);
+        document.getElementById("saveVcs").addEventListener("click", () => saveWith("saveVcs", async () => {
+            const rows = clone(v.rows); readPlain("vcs", rows);
+            await postJson("/api/assumptions/table/voltage_class_settings", { rows });
+        }));
+        document.getElementById("saveVg").addEventListener("click", () => saveWith("saveVg", async () => {
+            const rows = clone(g.rows); readPlain("vg", rows);
+            if (rows.some(r => !CLASSES.includes(r.cost_class))) throw new Error("unknown cost class");
+            await postJson("/api/assumptions/table/voltage_groups", { rows });
+        }));
+    }
+
+    const SETTING_HELP = {
+        flood_rise_rate_ft_per_h: "Flood rise rate [ft/h]",
+        flood_decay_rate_ft_per_h: "Flood decay rate [ft/h]",
+        tiger_dam_override_enabled: "Use one tiger dam height for every substation (true/false)",
+        tiger_dam_override_ft: "That height [ft]",
+        default_fixed_depth_ft: "Default depth for 'depth from ground' without CSV [ft]",
+        default_sea_level_ft: "Default water level for 'above sea level' without CSV [ft]",
+        repair_cost_fraction_of_equipment: "Repair cost = installation + this fraction of material",
+        accessory_box_cost_fraction_of_relay_panel: "Accessory box cost as a fraction of a relay panel",
+        disconnects_per_breaker: "Disconnect switches per breaker (equipment value only)",
+        surge_arrester_height_adds_transformer_height: "Surge arrester heights are measured from the transformer top (true/false)",
+        unknown_voltage_windings_single_transformer: "Single-transformer substations: unknown-voltage windings = 'remaining' (2 minus known windings) or 'present' (1 if unknown lines exist)",
+        outage_probability_threshold: "A substation counts as out / reduced when the probability reaches this",
+        long_lead_time_days: "Lead time counted as 'long' [days]",
+        temporary_restoration_hours: "Outage estimate: hours after the water recedes until load is restored temporarily",
+        use_electrical_network: "true: 'out by network' comes from the electrical model (supply from a 9999 source, or from generation within reach; overloaded line or partly covered load = reduced); false: from grid levels and connected_to",
+        island_reach_large_generation: "Electrical model: how many substations away large generation (grid level 6) can supply when cut off from every 9999 source",
+        island_reach_local_generation: "Electrical model: the same for local generation (other levels); 1 = itself and adjacent substations, 0 = itself only"
+    };
+    function renderSettings() {
+        const st = A.settings;
+        const keys = Object.keys(st).filter(k => !k.startsWith("surge_depth_ft_by_color"));
+        const table = st.surge_depth_ft_by_color;
+        const colors = Object.keys(table);
+        panel.innerHTML = `<h2>General settings</h2>
+            <div class="fieldGrid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+            ${keys.map(k => `<div><label>${esc(SETTING_HELP[k] || pretty(k))}</label>
+                <input type="text" data-set="${k}" value="${esc(st[k])}" data-orig="${esc(st[k])}"></div>`).join("")}</div>
+            <h4>Hurricane surge depth [ft]</h4>
+            <p class="hint">${esc(st.surge_depth_ft_by_color_note || "")}. Rows: color at the chosen category; columns: color at the category below.</p>
+            <div class="tableWrap"><table class="grid"><thead><tr><th>now \\ below</th>${colors.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>
+            ${colors.map(r => `<tr><td>${r}</td>${colors.map(c => `<td>${cell(table[r][c], `data-sr="${r}" data-sc="${c}"`)}</td>`).join("")}</tr>`).join("")}
+            </tbody></table></div>${toolbar("saveSet")}`;
+        markChanges(panel);
+        document.getElementById("saveSet").addEventListener("click", () => saveWith("saveSet", async () => {
+            const out = {};
+            panel.querySelectorAll("input[data-set]").forEach(i => {
+                const old = st[i.dataset.set];
+                let v = i.value.trim();
+                if (typeof old === "boolean") v = ["true", "1", "yes"].includes(v.toLowerCase());
+                else if (typeof old === "number") { v = Number(v); if (Number.isNaN(v)) throw new Error(`${i.dataset.set} must be a number`); }
+                out[i.dataset.set] = v;
+            });
+            const t2 = JSON.parse(JSON.stringify(table));
+            panel.querySelectorAll("input[data-sr]").forEach(i => {
+                const v = Number(i.value);
+                if (Number.isNaN(v)) throw new Error("surge depth must be a number");
+                t2[i.dataset.sr][i.dataset.sc] = v;
+            });
+            out.surge_depth_ft_by_color = t2;
+            await postJson("/api/assumptions/settings", { settings: out });
+        }));
+    }
+
+    function renderLegacy() {
+        panel.innerHTML = `<h2>Changes from the spreadsheet</h2>
+            <p class="lede">The Python model was checked against the spreadsheet: run with <code>compat=True</code> it reproduces every
+            output column (AC–AK) for all substations in 19 scenarios. These formula mistakes were found on the way and are
+            corrected in the normal model:</p>
+            <ol class="legacyList">${A.legacy.map(x => `<li>${esc(x.spreadsheet)}<span>Now: ${esc(x.now)}</span></li>`).join("")}</ol>
+            <h2 style="margin-top:24px">Revised assumptions</h2>
+            <p class="lede">Deliberate changes to what the spreadsheet assumed (recorded in REVISIONS in damage_model/model.py).</p>
+            <ol class="legacyList">${(A.revisions || []).map(x => `<li>${esc(x.what)} (${esc(x.date)})<span>${esc(x.why)}</span></li>`).join("")}</ol>`;
+    }
+
+    function render() {
+        document.querySelectorAll("#tabs button[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === current));
+        ({
+            substations: renderSubstations, heights: renderHeights,
+            probabilities: () => renderSimple("damage_probabilities", "Damage probabilities", "Partly = water between the lowest and highest point; fully = above the highest point."),
+            costs: renderCosts,
+            leadtimes: () => renderSimple("lead_times", "Lead times"),
+            voltage: renderVoltage, settings: renderSettings, legacy: renderLegacy
+        })[current]();
+    }
+
+    document.getElementById("tabs").addEventListener("click", e => {
+        const b = e.target.closest("button[data-tab]");
+        if (!b) return;
+        current = b.dataset.tab;
+        render();
+    });
+    document.getElementById("resetAll").addEventListener("click", async () => {
+        if (!confirm("Replace every assumption with the values originally taken from the spreadsheet? The current values are kept in damage_model/data/history.")) return;
+        await postJson("/api/assumptions/reset", {});
+        A = await getJson("/api/assumptions");
+        S = await getJson("/api/substations");
+        render();
+    });
+    (async () => {
+        try {
+            [A, S] = await Promise.all([getJson("/api/assumptions"), getJson("/api/substations")]);
+            render();
+        } catch (e) {
+            panel.innerHTML = `<p class="statusText">Could not load: ${esc(e.message || e)}. Is the dashboard server (app.py) running?</p>`;
+        }
+    })();
+    </script>
+</body>
+</html>

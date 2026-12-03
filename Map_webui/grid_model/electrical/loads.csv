@@ -1,0 +1,102 @@
+﻿name,substation_id,substation,bus,kv,avg_mw,avg_mvar,peak_mw,peak_mvar,residential_mw,building_mw,industrial_mw,households,plants,energized
+load_s5,5,Alsen Entergy Power Station,s5_lv,13.8,4.581,1.5057,8.3291,2.7376,3.7761,0.8049,0.0,2262,,yes
+load_s6,6,Baker Entergy Power Station,s6_lv,13.8,4.8165,1.5831,8.7572,2.8784,4.1044,0.7121,0.0,2458,,yes
+load_s9,9,Bayview Entergy Power Station,s9_lv,13.8,0.1331,0.0438,0.242,0.0796,0.1331,0.0,0.0,80,,yes
+load_s10,10,Beauregard Entergy Power Station,s10_lv,13.8,4.6552,1.5301,8.464,2.782,3.0223,1.6329,0.0,1810,,yes
+load_s11,11,Belfair Entergy Power Station,s11_lv,13.8,13.8814,4.5626,25.239,8.2957,9.3417,4.5397,0.0,5595,,yes
+load_s13,13,Blount Entergy Power Station,s13_lv,13.8,1.9788,0.6504,3.5979,1.1826,1.4188,0.56,0.0,850,,yes
+load_s14,14,Capitol Entergy Power Station,s14_lv,13.8,3.6939,1.2141,6.7162,2.2075,2.2252,1.4687,0.0,1333,,yes
+load_s20,20,Concord Entergy Power Station,s20_lv,13.8,10.7341,3.5281,19.5165,6.4148,8.2324,2.5017,0.0,4931,,yes
+load_s23,23,Crown Zellerbach Entergy Power Station,s23_lv,13.8,0.0047,0.0015,0.0085,0.0028,0.0047,0.0,0.0,3,,yes
+load_s24,24,Dawson Creek Entergy Power Station,s24_lv,13.8,18.4674,6.07,33.5771,11.0363,11.5734,6.894,0.0,6932,,yes
+load_s25,25,Delmont Entergy Power Station,s25_lv,13.8,7.3485,2.4153,13.361,4.3915,5.4317,1.9168,0.0,3253,,yes
+load_s26,26,Denham Springs Entergy Power Station,s26_lv,13.8,6.3462,2.0859,11.5385,3.7925,5.0422,1.3039,0.0,3020,,yes
+load_s29,29,Dixie Baker Entergy Power Station,s29_lv,13.8,4.2558,1.3988,7.7379,2.5433,3.4616,0.7942,0.0,2073,,yes
+load_s30,30,Downtown Entergy Power Station,s30_lv,13.8,8.7831,2.8869,15.9692,5.2488,5.3181,3.465,0.0,3185,,yes
+load_s31,31,Drusilla Entergy Power Station,s31_lv,13.8,6.6573,2.1882,12.1043,3.9785,4.5297,2.1276,0.0,2713,,yes
+load_s32,32,East Entergy Power Station,s32_lv,13.8,12.7382,4.1868,23.1604,7.6124,8.239,4.4992,0.0,4935,,yes
+load_s34,34,Enco Entergy Power Station,s34_lv,13.8,0.0003,0.0001,0.0005,0.0002,0.0003,0.0,0.0,0,,yes
+load_s35,35,Esso Entergy Power Station,s35_lv,13.8,0.0079,0.0026,0.0144,0.0047,0.0079,0.0,0.0,5,,yes
+load_s37,37,Exxon Co Entergy Power Station,s37_lv,13.8,0.4502,0.148,0.8185,0.269,0.2165,0.2337,0.0,130,,yes
+load_s39,39,Fancy Point Entergy Power Station,s39_lv,13.8,0.1714,0.0563,0.3117,0.1024,0.1694,0.002,0.0,101,,yes
+load_s41,41,Formosa Co Entergy Power Station,s41_lv,13.8,0.0041,0.0013,0.0074,0.0024,0.0,0.004,0.0,0,,yes
+load_s42,42,Gardere Entergy Power Station,s42_lv,13.8,13.9007,4.5689,25.2739,8.3071,10.0504,3.8503,0.0,6020,,yes
+load_s43,43,Gloria Entergy Power Station,s43_lv,13.8,9.6935,3.1861,17.6245,5.7929,7.4575,2.236,0.0,4467,,yes
+load_s44,44,Gonzales Entergy Power Station,s44_lv,13.8,0.4337,0.1426,0.7886,0.2592,0.2961,0.1376,0.0,177,,yes
+load_s45,45,Goudchaux Entergy Power Station,s45_lv,13.8,3.9323,1.2925,7.1497,2.35,2.4365,1.4959,0.0,1459,,yes
+load_s46,46,Grace Entergy Power Station,s46_lv,13.8,1.3779,0.4529,2.5053,0.8234,1.1762,0.2017,0.0,705,,yes
+load_s48,48,Greenwell Springs Entergy Power Station,s48_lv,13.8,8.6281,2.8359,15.6874,5.1562,6.1457,2.4824,0.0,3681,,yes
+load_s50,50,Harrelson Entergy Power Station,s50_lv,13.8,14.7689,4.8543,26.8526,8.826,10.7128,4.0561,0.0,6416,,yes
+load_s51,51,Highland [LA] Entergy Power Station,s51_lv,13.8,15.2919,5.0262,27.8034,9.1385,11.2979,3.994,0.0,6767,,yes
+load_s52,52,Hoechst Entergy Power Station,s52_lv,13.8,0.003,0.001,0.0055,0.0018,0.003,0.0,0.0,2,,yes
+load_s57,57,Jones Creek Entergy Power Station,s57_lv,13.8,8.2249,2.7034,14.9544,4.9153,6.2358,1.9891,0.0,3735,,yes
+load_s58,58,Julia Entergy Power Station,s58_lv,13.8,6.4519,2.1207,11.7308,3.8557,3.8462,2.6058,0.0,2304,,yes
+load_s59,59,Kaiser Entergy Power Station,s59_lv,13.8,0.0061,0.002,0.011,0.0036,0.002,0.004,0.0,1,,yes
+load_s61,61,Loblolly Entergy Power Station,s61_lv,13.8,0.0013,0.0004,0.0023,0.0008,0.0013,0.0,0.0,1,,yes
+load_s63,63,LSU Entergy Power Station,s63_lv,13.8,10.7061,3.5189,19.4655,6.398,8.4082,2.2979,0.0,5036,,yes
+load_s65,65,Main Line Entergy Power Station,s65_lv,13.8,2.2048,0.7247,4.0087,1.3176,1.6339,0.5709,0.0,979,,yes
+load_s67,67,Mickens Entergy Power Station,s67_lv,13.8,10.1626,3.3403,18.4775,6.0733,7.5515,2.6111,0.0,4523,,yes
+load_s69,69,Moler Entergy Power Station,s69_lv,13.8,0.6021,0.1979,1.0948,0.3598,0.5671,0.035,0.0,340,,yes
+load_s73,73,Nesser Entergy Power Station,s73_lv,13.8,12.15,3.9935,22.0909,7.2609,7.2765,4.8735,0.0,4358,,yes
+load_s74,74,Northdale Entergy Power Station,s74_lv,13.8,9.5433,3.1367,17.3514,5.7031,6.0115,3.5318,0.0,3601,,yes
+load_s75,75,Oak Villa Entergy Power Station,s75_lv,13.8,8.279,2.7212,15.0527,4.9476,6.1041,2.1749,0.0,3656,,yes
+load_s80,80,Pecue Entergy Power Station,s80_lv,13.8,15.7495,5.1766,28.6354,9.412,9.9945,5.755,0.0,5986,,yes
+load_s85,85,Port Hudson Entergy Power Station,s85_lv,13.8,0.583,0.1916,1.0599,0.3484,0.4204,0.1625,0.0,252,,yes
+load_s86,86,Repapco Entergy Power Station,s86_lv,13.8,0.1206,0.0396,0.2193,0.0721,0.1186,0.002,0.0,71,,yes
+load_s89,89,Sandy Creek Entergy Power Station,s89_lv,13.8,3.5115,1.1542,6.3846,2.0985,2.526,0.9855,0.0,1513,,yes
+load_s90,90,Sears Entergy Power Station,s90_lv,13.8,5.2721,1.7329,9.5856,3.1506,3.7101,1.562,0.0,2222,,yes
+load_s91,91,Sharp Entergy Power Station,s91_lv,13.8,8.3997,2.7608,15.2722,5.0197,6.557,1.8427,0.0,3927,,yes
+load_s92,92,Shenandoah Entergy Power Station,s92_lv,13.8,8.0401,2.6427,14.6184,4.8048,5.5631,2.477,0.0,3332,,yes
+load_s98,98,Starhill Entergy Power Station,s98_lv,13.8,0.0047,0.0015,0.0085,0.0028,0.0047,0.0,0.0,3,,yes
+load_s103,103,Thomas Entergy Power Station,s103_lv,13.8,5.7629,1.8942,10.4779,3.4439,4.4468,1.316,0.0,2663,,yes
+load_s104,104,Tiger Entergy Power Station,s104_lv,13.8,8.5342,2.8051,15.5167,5.1001,6.8526,1.6816,0.0,4104,,yes
+load_s107,107,Ward Creek Entergy Power Station,s107_lv,13.8,19.473,6.4005,35.4055,11.6372,12.3207,7.1523,0.0,7380,,yes
+load_s108,108,Weiner Entergy Power Station,s108_lv,13.8,10.0719,3.3105,18.3126,6.0191,7.3952,2.6767,0.0,4429,,yes
+load_s109,109,Westdale Entergy Power Station,s109_lv,13.8,6.4749,2.1282,11.7725,3.8694,3.8697,2.6052,0.0,2318,,yes
+load_s112,112,Willow Glen Entergy Power Station,s112_lv,13.8,7.2581,2.3856,13.1966,4.3375,5.2885,1.9696,0.0,3168,,yes
+load_s114,114,Wintz Entergy Power Station,s114_lv,13.8,0.3701,0.1216,0.6729,0.2212,0.3649,0.0052,0.0,219,,yes
+load_s117,117,Zachary Entergy Power Station,s117_lv,13.8,3.2986,1.0842,5.9975,1.9713,2.4536,0.845,0.0,1470,,yes
+load_s118,118,Zachary Rea Entergy Power Station,s118_lv,13.8,4.2215,1.3875,7.6754,2.5228,3.0954,1.1261,0.0,1854,,yes
+load_s119,119,Zoar Entergy Power Station,s119_lv,13.8,9.5427,3.1365,17.3503,5.7028,7.3279,2.2147,0.0,4389,,yes
+load_s120,120,Unknown substation at Jefferson Hwy,s120_lv,13.8,15.4923,5.0921,28.1678,9.2583,9.4672,6.0251,0.0,5670,,yes
+load_s121,121,Unknown substation at Jefferson Hwy#2,s121_lv,13.8,11.7439,3.86,21.3525,7.0182,6.9556,4.7883,0.0,4166,,yes
+load_s122,122,Unknown substation at Alaska St,s122_lv,13.8,6.4056,2.1054,11.6465,3.828,4.9307,1.4749,0.0,2953,,yes
+load_s123,123,Unknown substation at Powell Ln,s123_lv,13.8,0.1103,0.0363,0.2006,0.0659,0.1103,0.0,0.0,66,,yes
+load_s124,124,Unknown substation at Lockhart Rd,s124_lv,13.8,0.6068,0.1995,1.1034,0.3627,0.5718,0.035,0.0,343,,yes
+load_s125,125,Unknown substation next to Flannery Rea,s125_lv,13.8,4.9675,1.6327,9.0318,2.9686,4.1902,0.7773,0.0,2510,,yes
+load_s127,127,Unknown substation at Wooddale Blvd,s127_lv,13.8,7.668,2.5203,13.9418,4.5825,5.4261,2.2419,0.0,3250,,yes
+load_s128,128,Unknown substation at Broussard St,s128_lv,13.8,3.8588,1.2683,7.016,2.3061,2.4689,1.3899,0.0,1479,,yes
+load_s129,129,Unknown substation at Evangeline St,s129_lv,13.8,9.1297,3.0008,16.5995,5.456,6.635,2.4947,0.0,3974,,yes
+load_s130,130,Unknown substation at W.K. Gordon St,s130_lv,13.8,2.6708,0.8778,4.856,1.5961,2.0314,0.6394,0.0,1217,,yes
+load_s131,131,Unknown substation at 72nd Ave,s131_lv,13.8,8.4426,2.7749,15.3502,5.0454,5.9991,2.4435,0.0,3593,,yes
+load_s133,133,Unknown substation at ExxonMobil Baton Rouge Polyolefins,s133_lv,13.8,0.0024,0.0008,0.0044,0.0014,0.0024,0.0,0.0,1,,yes
+load_s134,134,Unknown substation at ExxonMobil Baton Rouge Plastics Plant,s134_lv,13.8,0.8351,0.2745,1.5184,0.4991,0.7231,0.112,0.0,433,,yes
+load_s135,135,Unknown substation at Denham Rd,s135_lv,13.8,7.6512,2.5148,13.9112,4.5724,5.9057,1.7454,0.0,3537,,yes
+load_s142,142,Unknown substation at ExxonMobil Baton Rouge Chemical North,s142_lv,13.8,0.7505,0.2467,1.3645,0.4485,0.6635,0.087,0.0,397,,yes
+load_s145,145,Louisiana 1,s145_lv,13.8,0.0128,0.0042,0.0232,0.0076,0.0087,0.004,0.0,5,,yes
+load_s159,159,Unknown subsation at Darville Rd,s159_lv,13.8,5.8773,1.9318,10.6859,3.5123,4.6029,1.2743,0.0,2757,,yes
+load_s161,161,Unknown subsation at Allen Ln,s161_lv,13.8,1.1068,0.3638,2.0124,0.6614,0.923,0.1839,0.0,553,,yes
+load_s162,162,Unknown subsation at Walker Dr,s162_lv,13.8,2.4923,0.8192,4.5315,1.4894,1.6979,0.7944,0.0,1017,,yes
+load_s163,163,Unknown subsation at Hybiscus Dr,s163_lv,13.8,3.1039,1.0202,5.6435,1.8549,2.1485,0.9555,0.0,1287,,yes
+load_s171,171,Unknown subsation at S Harrells Ferry Rd,s171_lv,13.8,5.9791,1.9652,10.8711,3.5732,4.7002,1.2789,0.0,2815,,yes
+load_s172,172,Unknown subsation at Rolling Acres Dr,s172_lv,13.8,3.4393,1.1305,6.2533,2.0554,2.4256,1.0137,0.0,1453,,yes
+load_s175,175,Unknown subsation at Lake Village Rd,s175_lv,13.8,0.5152,0.1693,0.9367,0.3079,0.3776,0.1376,0.0,226,,yes
+load_s176,176,Unknown subsation at Reinninger Rd,s176_lv,13.8,0.5746,0.1889,1.0447,0.3434,0.5072,0.0674,0.0,304,,yes
+load_s180,180,Unknown subsation at Duff Rd,s180_lv,13.8,0.0002,0.0001,0.0003,0.0001,0.0002,0.0,0.0,0,,yes
+load_s181,181,Unknown subsation at Kripple K Rd,s181_lv,13.8,4.0805,1.3412,7.419,2.4385,3.3386,0.7419,0.0,2000,,yes
+load_s5_ind,5,Alsen Entergy Power Station,s5_ind,13.8,1.5947,0.7723,1.8761,0.9086,0.0,0.0,1.5947,0,OXBOW CALCINING LLC - BATON ROUGE CALCINED COKE PLANT,yes
+load_s10_ind,10,Beauregard Entergy Power Station,s10_ind,13.8,0.7089,0.3433,0.834,0.4039,0.0,0.0,0.7089,0,CANE LAND DISTILLING COMPANY LLC,yes
+load_s13_ind,13,Blount Entergy Power Station,s13_ind,13.8,15.144,7.3346,17.8165,8.6289,0.0,0.0,15.144,0,"BATON ROUGE, CITY OF",yes
+load_s34_ind,34,Enco Entergy Power Station,s34_ind,13.8,6.342,3.0716,7.4612,3.6136,0.0,0.0,6.342,0,ETHYL CORPORATION,yes
+load_s35_ind,35,Esso Entergy Power Station,s35_ind,13.8,196.0411,94.947,230.6366,111.7024,0.0,0.0,196.0411,0,EXXONMOBIL BATON ROUGE REFINERY; ALBEMARLE CORP - PROCESS DEVELOPMENT CENTER; DOLESE BROTHERS CO - CHOCTAW PLANT,yes
+load_s38_ind,38,Exxon Pipeline Entergy Power Station,s38_ind,13.8,3.917,1.8971,4.6082,2.2319,0.0,0.0,3.917,0,AIR PRODUCTS - BATON ROUGE SMR,yes
+load_s41_ind,41,Formosa Co Entergy Power Station,s41_ind,13.8,50.0,24.2161,58.8235,28.4895,0.0,0.0,50.0,0,FORMOSA PLASTICS LOUISIANA,yes
+load_s42_ind,42,Gardere Entergy Power Station,s42_ind,13.8,25.24,12.2243,29.6941,14.3815,0.0,0.0,25.24,0,E BATON ROUGE CITY-PAR (SOUTH),yes
+load_s59_ind,59,Kaiser Entergy Power Station,s59_ind,13.8,4.6312,2.243,5.4485,2.6388,0.0,0.0,4.6312,0,ECO SERVICES BATON ROUGE SITE; SYENSQO USA LLC,yes
+load_s62_ind,62,Louisiana Station Entergy Power Station,s62_ind,13.8,20.4201,9.8899,24.0236,11.6352,0.0,0.0,20.4201,0,SOLSTICE ADVANCED MATERIALS US INC - BATON ROUGE FACILITY,yes
+load_s65_ind,65,Main Line Entergy Power Station,s65_ind,13.8,7.762,3.7593,9.1318,4.4227,0.0,0.0,7.762,0,MARATHON PIPE LINE LLC - PLANTATION STORAGE FACILITY,yes
+load_s73_ind,73,Nesser Entergy Power Station,s73_ind,13.8,0.768,0.372,0.9035,0.4376,0.0,0.0,0.768,0,BATON ROUGE COCA-COLA BOTTLING CO,yes
+load_s86_ind,86,Repapco Entergy Power Station,s86_ind,13.8,53.0,25.6691,62.3529,30.1989,0.0,0.0,53.0,0,SPECIALTY MINERALS INC; GEORGIA-PACIFIC CONSUMER OPERATIONS LLC - PORT HUDSON OPERATIONS,yes
+load_s133_ind,133,Unknown substation at ExxonMobil Baton Rouge Polyolefins,s133_ind,13.8,45.216,21.8991,53.1953,25.7637,0.0,0.0,45.216,0,EXXONMOBIL CHEMICAL POLYOLEFINS PLANT; CHEMICAL SPECIALISTS & DEVELOPMENT INC; BARRIERE CONSTRUCTION CO LLC - ASPHALT PLANT,yes
+load_s134_ind,134,Unknown substation at ExxonMobil Baton Rouge Plastics Plant,s134_ind,13.8,56.661,27.4422,66.66,32.2849,0.0,0.0,56.661,0,EXXONMOBIL BATON ROUGE PLASTICS PLANT; STUPP COATINGS LLC,yes
+load_s142_ind,142,Unknown substation at ExxonMobil Baton Rouge Chemical North,s142_ind,13.8,151.6267,73.4362,178.3844,86.3955,0.0,0.0,151.6267,0,LION COPOLYMER; EXXONMOBIL  BATON ROUGE CHEMICAL PLANT,yes

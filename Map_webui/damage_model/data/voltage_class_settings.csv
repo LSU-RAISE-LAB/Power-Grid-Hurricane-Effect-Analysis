@@ -1,0 +1,9 @@
+voltage_class,pct_motor_operated_disconnects,pct_vacuum_oil_breakers
+69kV,10.0,15.0
+115kV,30.0,15.0
+138kV,50.0,15.0
+161kV,100.0,0.0
+230kV,100.0,0.0
+345kV,100.0,0.0
+500kV,100.0,0.0
+765kV,100.0,0.0

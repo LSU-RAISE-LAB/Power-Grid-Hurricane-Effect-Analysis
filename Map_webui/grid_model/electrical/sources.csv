@@ -1,0 +1,23 @@
+﻿name,substation_id,substation,bus,kv,code,short_circuit_mva,peak_gen_on_mw,peak_gen_off_mw,base_mw
+src_s1,1,Addis Entergy Power Station,s1_230,230.0,9999,10000,-599.9,255.5,-306.9
+src_s16,16,Claire Entergy Power Station,s16_230,230.0,9999,10000,-687.2,226.0,-358.2
+src_s49,49,Hammond Substation,s49_230,230.0,9998 9999,10000,-88.5,75.6,-47.7
+src_s60,60,Livonia Entergy Power Station,s60_138,138.0,9999,5000,-14.2,8.8,-6.7
+src_s72,72,Napoleonville Entergy Power Station,s72_138,138.0,9999,5000,-10.3,5.0,-5.3
+src_s89,89,Sandy Creek Entergy Power Station,s89_69,69.0,9999,2000,18.6,97.9,19.1
+src_s94,94,Sorrento Entergy Power Station,s94_230,230.0,9999,10000,-195.2,113.9,-102.9
+src_s111,111,Wilbert Entergy Power Station,s111_230,230.0,9999,10000,-387.4,252.1,-183.9
+src_s112,112,Willow Glen Entergy Power Station,s112_500,500.0,9999,20000,-124.7,36.4,-61.4
+src_s113,113,Wilton Entergy Power Station,s113_u230,230.0,9999,10000,-63.4,26.6,-32.7
+src_s135,135,Unknown substation at Denham Rd,s135_69,69.0,9999,2000,15.6,44.8,9.8
+src_s136,136,Big Cajun 2 Power Plant,s136_500,500.0,9999,20000,-311.4,15.6,-146.9
+src_s137,137,Unknown substation at Patin Dyke Rd,s137_69,69.0,9999,2000,-4.2,1.3,-2.7
+src_s138,138,Unknown substation at Sweet Home Ln,s138_230,230.0,9999,10000,-361.2,107.0,-226.8
+src_s139,139,Unknown substation at Ventress Rd,s139_230,230.0,9999,10000,-366.4,110.2,-236.4
+src_s147,147,St. James Solar (LA),s147_230,230.0,9998 9999,10000,-81.8,27.9,-37.9
+src_s154,154,Unknown subsation at Hurdle Rd,s154_500,500.0,9999,20000,-144.1,18.4,-69.0
+src_s161,161,Unknown subsation at Allen Ln,s161_500,500.0,9999,20000,-133.4,17.7,-64.2
+src_s173,173,Unknown subsation at Keller Ln,s173_230,230.0,9999,10000,-86.1,57.9,-45.4
+src_s177,177,Unknown subsation at Courtney Ln,s177_69,69.0,9999,2000,2.9,26.8,2.5
+src_s183,183,Unknown subsation at W Atena Flaya,s183_138,138.0,9999,5000,-4.0,2.5,-1.9
+src_s184,184,Francis Entergy Power Station,s184_230,230.0,9999,10000,-228.7,78.9,-165.2

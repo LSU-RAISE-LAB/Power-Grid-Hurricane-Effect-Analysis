@@ -11,11 +11,8 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 FILES_DIR = BASE_DIR / "files"
 
-from runtime_paths import libreoffice_program
-
-PROGRAM_DIR = libreoffice_program()
-LIBREOFFICE_EXE = str(PROGRAM_DIR / "soffice.exe")
-LIBREOFFICE_PYTHON = str(PROGRAM_DIR / "python.exe")
+LIBREOFFICE_EXE = r"C:\Program Files\LibreOffice\program\soffice.exe"
+LIBREOFFICE_PYTHON = r"C:\Program Files\LibreOffice\program\python.exe"
 
 PREFERRED_WEB_PORT = 5000
 UNO_PORT = 2002
@@ -145,7 +142,10 @@ def start_libreoffice_listener():
 
 
 def start_dashboard_app(port: int):
-    cmd = [LIBREOFFICE_PYTHON, "app.py"]
+    # The dashboard no longer needs LibreOffice: any Python 3.8+ runs app.py. LibreOffice's bundled Python is still
+    # used when it is installed, so existing shortcuts keep working.
+    python = LIBREOFFICE_PYTHON if Path(LIBREOFFICE_PYTHON).exists() else sys.executable
+    cmd = [python, "app.py"]
 
     print(f"Starting dashboard app on port {port}...")
     env = os.environ.copy()
@@ -177,11 +177,11 @@ def start_dashboard_app(port: int):
 def main():
     delete_stale_lock_files()
 
-    lo_proc = start_libreoffice_listener()
+    lo_proc = None                      # the damage model is now Python (damage_model/), no LibreOffice listener
     if port_is_open("127.0.0.1", PREFERRED_WEB_PORT):
         print(f"Port {PREFERRED_WEB_PORT} is already in use.")
         print("Run this first to stop the old dashboard:")
-        print(f"  {LIBREOFFICE_PYTHON} stop_dashboard.py")
+        print(f"  python stop_dashboard.py")
         return
     web_port = PREFERRED_WEB_PORT
     dashboard_proc = start_dashboard_app(web_port)

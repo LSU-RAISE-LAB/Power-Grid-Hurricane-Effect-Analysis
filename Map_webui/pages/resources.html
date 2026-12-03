@@ -1,26 +1,58 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resources</title>
     <link rel="stylesheet" href="../styles.css">
-    <script src="./resources.js" defer></script>
 </head>
 <body>
     <header class="topbar">
-        <div><p class="eyebrow">Reference Library</p><h1>Resources</h1></div>
-        <nav><a href="../index.html">Dashboard</a></nav>
-    </header>
-    <main class="resourcePage">
-        <p>Browse the categories and click a filename to download it.</p>
-        <div class="resourceActions">
-            <button id="expandAll" type="button" disabled>Expand all</button>
-            <button id="collapseAll" type="button" disabled>Collapse all</button>
+        <div>
+            <p class="eyebrow">Reference Library</p>
+            <h1>Sources</h1>
         </div>
-        <p id="resourceStatus" role="status">Loading resources…</p>
-        <div id="resourceTree" aria-label="Resources by folder"></div>
-        <noscript>Enable JavaScript to browse the resource library.</noscript>
+        <nav>
+            <a href="../index.html">Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="resourcePage">
+        <section class="resourceGrid">
+            <div class="resourceGroup">
+                <h2>Local: Hurricane Probability</h2>
+                <ul>
+                    <li><a href="../files/Hurricane_probability/Attachment-C2-4_FINAL_5.15.2017.pdf">CPRA tropical storm intensity and frequency</a></li>
+                </ul>
+            </div>
+
+            <div class="resourceGroup">
+                <h2>Local: Substations</h2>
+                <ul>
+                    <li><a href="../files/Substations_default.ods">Default outage and repair-cost spreadsheet</a></li>
+                    <li><a href="../files/Substations_calculated.ods">Current calculated spreadsheet</a></li>
+                    <li><a href="../files/90927-market-based-estimation-of-average-electricity-outage-costs-in-the-united-states.pdf">Market-based outage cost estimates</a></li>
+                </ul>
+            </div>
+
+            <div class="resourceGroup">
+                <h2>Local: ArcGIS</h2>
+                <ul>
+                    <li><a href="../files/ArcGis/Substations3/Substations3.aprx">ArcGIS Pro project</a></li>
+                    <li><a href="../data/dashboard_blocks.geojson">Dashboard census-block service layer</a></li>
+                    <li><a href="../files/IndustrialLoads.csv">Curated industrial loads</a></li>
+                </ul>
+            </div>
+
+            <div class="resourceGroup">
+                <h2>Nonlocal</h2>
+                <ul>
+                    <li><a href="https://www.eia.gov/consumption/residential/data/2020/index.php?view=state#ce">EIA residential energy consumption data</a></li>
+                    <li><a href="https://www.arcgis.com/">ArcGIS Online</a></li>
+                    <li><a href="https://www.fema.gov/flood-maps">FEMA flood maps</a></li>
+                </ul>
+            </div>
+        </section>
     </main>
 </body>
 </html>

@@ -1,0 +1,696 @@
+﻿bus,node,kv,unknown_voltage_bus,kind,substation_id,name,lat,lon,energized
+j1_138,J1,138.0,,junction/tap,,,30.564122,-91.203954,yes
+s47_138,S47,138.0,,substation,47,Grant Entergy Power Station,30.750807,-91.335075,yes
+s82_230,S82,230.0,,substation,82,Plaquemine Entergy Power Station,30.261526,-91.25441,yes
+jt157_100844_230,JT157_100844,230.0,,junction/tap,,,30.32749,-91.266099,yes
+s15_230,S15,230.0,,substation,15,Chenango Entergy Power Station,30.325515,-91.264003,yes
+j5_230,J5,230.0,,junction/tap,,,30.070092,-90.534313,yes
+j376_230,J376,230.0,,junction/tap,,,30.074419,-90.672518,yes
+s141_230,S141,230.0,,substation,141,River Bend Power Station,30.757572,-91.331745,yes
+s39_230,S39,230.0,,substation,39,Fancy Point Entergy Power Station,30.746026,-91.330986,yes
+s19_230,S19,230.0,,substation,19,Coly Entergy Power Station,30.488166,-90.896265,yes
+jt84_102509_230,JT84_102509,230.0,,junction/tap,,,30.488325,-90.923009,yes
+jt40_102509_230,JT40_102509,230.0,,junction/tap,,,30.474666,-91.032345,yes
+s56_230,S56,230.0,,substation,56,Jaguar Entergy Power Station,30.519377,-91.182672,yes
+j10_138,J10,138.0,,junction/tap,,,30.27431,-91.115945,yes
+s112_138,S112,138.0,,substation,112,Willow Glen Entergy Power Station,30.276825,-91.11033,yes
+h_union_carbide_230,H:UNION CARBIDE,230.0,,substation not in your table,,UNION CARBIDE,29.972645,-90.449699,yes
+h_dow_st_charles_operations_230,H:DOW ST CHARLES OPERATIONS,230.0,,substation not in your table,,DOW ST CHARLES OPERATIONS,29.986284,-90.441339,yes
+e12_230,E12,230.0,,open end,,,30.005096,-90.461571,yes
+h_little_gypsy_station_230,H:LITTLE GYPSY STATION,230.0,,substation not in your table,,LITTLE GYPSY STATION,30.005899,-90.459972,yes
+j13_69,J13,69.0,,junction/tap,,,30.833957,-90.684727,yes
+e378_69,E378,69.0,,open end,,,30.783282,-90.758813,yes
+j14_138,J14,138.0,,junction/tap,,,29.781459,-91.739073,yes
+j356_138,J356,138.0,,junction/tap,,,29.821583,-91.795317,yes
+s122_69,S122,69.0,,substation,122,Unknown substation at Alaska St,30.422777,-91.18409,yes
+j290_69,J290,69.0,,junction/tap,,,30.419756,-91.18414,yes
+s133_69,S133,69.0,,substation,133,Unknown substation at ExxonMobil Baton Rouge Polyolefins,30.560326,-91.213949,yes
+s5_69,S5,69.0,,substation,5,Alsen Entergy Power Station,30.577602,-91.212373,yes
+s85_230,S85,230.0,,substation,85,Port Hudson Entergy Power Station,30.638787,-91.245175,yes
+jt53_106540_230,JT53_106540,230.0,,junction/tap,,,30.670065,-91.275187,yes
+jt_bayview_69,JT_Bayview,69.0,,junction/tap,,,30.332738,-90.832321,yes
+s9_69,S9,69.0,,substation,9,Bayview Entergy Power Station,30.332831,-90.832497,yes
+h_teche_138,H:TECHE,138.0,,substation not in your table,,TECHE,29.82344,-91.543383,yes
+s135_u69,S135,69.0,yes,substation,135,Unknown substation at Denham Rd,30.591513,-91.00608,yes
+j194_69,J194,69.0,,junction/tap,,,30.538976,-91.00834,yes
+s128_u69,S128,69.0,yes,substation,128,Unknown substation at Broussard St,30.436443,-91.153507,yes
+j23_69,J23,69.0,,junction/tap,,,30.402298,-91.152587,yes
+s51_u69,S51,69.0,yes,substation,51,Highland [LA] Entergy Power Station,30.395399,-91.158769,yes
+h_waterford_230kv_230,H:WATERFORD 230KV,230.0,,substation not in your table,,WATERFORD 230KV,29.985809,-90.473865,yes
+h_luling_230,H:LULING,230.0,,substation not in your table,,LULING,29.91417,-90.350493,yes
+e25_69,E25,69.0,,open end,,,30.543875,-91.969692,no
+e380_69,E380,69.0,,open end,,,30.495464,-91.788294,no
+s21_230,S21,230.0,,substation,21,Conway Entergy Power Station,30.17394,-90.966746,yes
+s106_230,S106,230.0,,substation,106,Vulchlor Entergy Power Station,30.182813,-90.976639,yes
+j28_230,J28,230.0,,junction/tap,,,30.035583,-90.4426,yes
+j29_69,J29,69.0,,junction/tap,,,30.322754,-91.266938,yes
+j34_69,J34,69.0,,junction/tap,,,30.322737,-91.268036,yes
+h_hopkins_138,H:HOPKINS,138.0,,substation not in your table,,HOPKINS,29.999292,-91.854621,yes
+j257_138,J257,138.0,,junction/tap,,,29.907772,-91.72318,yes
+s78_u230,S78,230.0,yes,substation,78,Panama Entergy Power Station,30.122005,-90.86501,yes
+s170_u230,S170,230.0,yes,substation,170,Unknown subsation at Air Products Chemicals,30.120052,-90.869777,yes
+h_waterford_3_230,H:WATERFORD 3,230.0,,substation not in your table,,WATERFORD 3,29.993596,-90.471953,yes
+jp_willowglen_conway_138,JP_WillowGlen_Conway,138.0,,junction/tap,,,30.229562,-90.995226,yes
+s155_69,S155,69.0,,substation,155,Unknown substation at Bayou Bourbeaux,30.317913,-91.308259,yes
+s121_230,S121,230.0,,substation,121,Unknown substation at Jefferson Hwy#2,30.389243,-91.034295,yes
+jt108_115033_230,JT108_115033,230.0,,junction/tap,,,30.409864,-91.029613,yes
+s50_230,S50,230.0,,substation,50,Harrelson Entergy Power Station,30.43583,-91.058996,yes
+s46_69,S46,69.0,,substation,46,Grace Entergy Power Station,30.562194,-91.204565,yes
+jp52_115208_69,JP52_115208,69.0,,junction/tap,,,30.557423,-91.200506,yes
+s13_69,S13,69.0,,substation,13,Blount Entergy Power Station,30.54034,-91.193055,yes
+e40_230,E40,230.0,,open end,,,30.203001,-90.995939,yes
+s12_230,S12,230.0,,substation,12,Belle Helene Entergy Power Station,30.19736,-90.992082,yes
+s104_u69,S104,69.0,yes,substation,104,Tiger Entergy Power Station,30.384861,-91.176025,yes
+j42_69,J42,69.0,,junction/tap,,,30.391839,-91.175091,yes
+j250_69,J250,69.0,,junction/tap,,,30.405387,-91.172893,yes
+s112_230,S112,230.0,,substation,112,Willow Glen Entergy Power Station,30.276825,-91.11033,yes
+j44_138,J44,138.0,,junction/tap,,,30.005744,-91.891264,yes
+h_youngsville_138,H:YOUNGSVILLE,138.0,,substation not in your table,,YOUNGSVILLE,30.101287,-91.983323,yes
+s135_69,S135,69.0,,substation,135,Unknown substation at Denham Rd,30.591513,-91.00608,yes
+s181_69,S181,69.0,,substation,181,Unknown subsation at Kripple K Rd,30.584211,-90.949726,yes
+s117_69,S117,69.0,,substation,117,Zachary Entergy Power Station,30.650077,-91.157583,yes
+jt_zacharyrea_69,JT_ZacharyRea,69.0,,junction/tap,,,30.642301,-91.160238,yes
+e382_230,E382,230.0,,open end,,,29.58736,-90.437667,yes
+h_morbihan_138,H:MORBIHAN,138.0,,substation not in your table,,MORBIHAN,30.028707,-91.774997,yes
+j353_138,J353,138.0,,junction/tap,,,29.831798,-91.535706,yes
+j266_230,J266,230.0,,junction/tap,,,29.859468,-90.429484,yes
+j50_69,J50,69.0,,junction/tap,,,30.312141,-91.303334,yes
+s156_69,S156,69.0,,substation,156,Unknown substation at Bayou Bourbeaux#2,30.310576,-91.307067,yes
+s92_69,S92,69.0,,substation,92,Shenandoah Entergy Power Station,30.387853,-91.004869,yes
+jt108_122891_69,JT108_122891,69.0,,junction/tap,,,30.409571,-91.029166,yes
+jt121_122891_69,JT121_122891,69.0,,junction/tap,,,30.389183,-91.03388,yes
+j56_69,J56,69.0,,junction/tap,,,30.38043,-91.078337,yes
+jt_sandycreek_69,JT_SandyCreek,69.0,,junction/tap,,,30.696112,-91.265705,yes
+s85_69,S85,69.0,,substation,85,Port Hudson Entergy Power Station,30.638787,-91.245175,yes
+j55_230,J55,230.0,,junction/tap,,,29.995383,-90.39704,yes
+j384_230,J384,230.0,,junction/tap,,,29.993672,-90.392539,yes
+s73_69,S73,69.0,,substation,73,Nesser Entergy Power Station,30.408646,-91.071751,yes
+s167_230,S167,230.0,,substation,167,Unknown subsation at Westlake Geismar,30.214907,-91.003391,yes
+j57_115,J57,115.0,,junction/tap,,,31.007882,-90.782815,yes
+e386_115,E386,115.0,,open end,,,31.028998,-90.652923,yes
+j58_138,J58,138.0,,junction/tap,,,30.174903,-91.848179,no
+e387_138,E387,138.0,,open end,,,30.166671,-91.96345,no
+j59_69,J59,69.0,,junction/tap,,,30.085562,-90.995385,yes
+s66_u69,S66,69.0,yes,substation,66,McCall Entergy Power Station,30.104059,-91.089126,yes
+s34_230,S34,230.0,,substation,34,Enco Entergy Power Station,30.491019,-91.185171,yes
+jt79_127594_230,JT79_127594,230.0,,junction/tap,,,30.481772,-91.188398,yes
+s37_230,S37,230.0,,substation,37,Exxon Co Entergy Power Station,30.481764,-91.188907,yes
+h_norco_u230,H:NORCO,230.0,yes,substation not in your table,,NORCO,30.006745,-90.397954,yes
+j322_230,J322,230.0,,junction/tap,,,30.006037,-90.399525,yes
+j10_230,J10,230.0,,junction/tap,,,30.27431,-91.115945,yes
+s36_230,S36,230.0,,substation,36,Evergreen Entergy Power Station,30.247921,-91.17193,yes
+jt115_128646_230,JT115_128646,230.0,,junction/tap,,,30.250646,-91.163631,yes
+j339_230,J339,230.0,,junction/tap,,,29.97642,-90.448604,yes
+j123_230,J123,230.0,,junction/tap,,,29.999056,-90.476774,yes
+s61_u230,S61,230.0,yes,substation,61,Loblolly Entergy Power Station,30.496033,-90.854096,yes
+s19_u230,S19,230.0,yes,substation,19,Coly Entergy Power Station,30.488166,-90.896265,yes
+jt_cutrer_69,JT_Cutrer,69.0,,junction/tap,,,30.846599,-91.301276,yes
+s184_69,S184,69.0,,substation,184,Francis Entergy Power Station,30.788811,-91.382822,yes
+s74_69,S74,69.0,,substation,74,Northdale Entergy Power Station,30.468071,-91.169246,yes
+s14_69,S14,69.0,,substation,14,Capitol Entergy Power Station,30.458352,-91.189417,yes
+h_segura_138,H:SEGURA,138.0,,substation not in your table,,SEGURA,30.000532,-91.888622,yes
+h_delcambre_138,H:DELCAMBRE,138.0,,substation not in your table,,DELCAMBRE,29.964382,-91.993646,yes
+h_amite_115,H:AMITE,115.0,,substation not in your table,,AMITE,30.754218,-90.508502,yes
+h_kentwood_115,H:KENTWOOD,115.0,,substation not in your table,,KENTWOOD,30.936849,-90.503934,yes
+s27_230,S27,230.0,,substation,27,Derrick Entergy Power Station,30.236305,-91.243119,yes
+s24_230,S24,230.0,,substation,24,Dawson Creek Entergy Power Station,30.391278,-91.098624,yes
+s107_230,S107,230.0,,substation,107,Ward Creek Entergy Power Station,30.385434,-91.086189,yes
+s108_230,S108,230.0,,substation,108,Weiner Entergy Power Station,30.40986,-91.028945,yes
+j75_138,J75,138.0,,junction/tap,,,30.313246,-91.853514,yes
+h_celcia_138,H:CELCIA,138.0,,substation not in your table,,CELCIA,30.320096,-91.858067,yes
+h_vacherie_230,H:VACHERIE,230.0,,substation not in your table,,VACHERIE,29.98146,-90.721143,yes
+jt147_135706_230,JT147_135706,230.0,,junction/tap,,,29.978712,-90.735259,yes
+j297_230,J297,230.0,,junction/tap,,,29.90235,-90.751704,yes
+e78_138,E78,138.0,,open end,,,30.2598,-91.18455,yes
+s152_u138,S152,138.0,yes,substation,152,Westlake Plaquemine,30.264838,-91.185737,yes
+j156_138,J156,138.0,,junction/tap,,,30.28367,-91.111873,yes
+j79_69,J79,69.0,,junction/tap,,,30.438379,-91.173179,yes
+s58_69,S58,69.0,,substation,58,Julia Entergy Power Station,30.437263,-91.173501,yes
+s43_u138,S43,138.0,yes,substation,43,Gloria Entergy Power Station,30.456277,-91.018141,yes
+s50_u138,S50,138.0,yes,substation,50,Harrelson Entergy Power Station,30.43583,-91.058996,yes
+h_taft_cogeneration_facility_u230,H:TAFT COGENERATION FACILITY,230.0,yes,substation not in your table,,TAFT COGENERATION FACILITY,29.988459,-90.458322,yes
+h_hooker_u230,H:HOOKER,230.0,yes,substation not in your table,,HOOKER,29.988935,-90.454336,yes
+j82_138,J82,138.0,,junction/tap,,,30.320878,-90.967712,yes
+jt159_138352_138,JT159_138352,138.0,,junction/tap,,,30.300902,-90.959101,yes
+jh_duplessis_138,JH:DUPLESSIS,138.0,,junction/tap,,,30.273035,-90.938023,yes
+s182_138,S182,138.0,,substation,182,Unknown subsation near Air Products,30.246539,-91.101227,yes
+s99_138,S99,138.0,,substation,99,Stauffer Entergy Power Station,30.242894,-91.104067,yes
+j85_69,J85,69.0,,junction/tap,,,30.698229,-90.972863,yes
+j227_69,J227,69.0,,junction/tap,,,30.75228,-90.963627,yes
+s177_69,S177,69.0,,substation,177,Unknown subsation at Courtney Ln,30.516521,-90.672817,yes
+j191_69,J191,69.0,,junction/tap,,,30.695499,-90.712854,yes
+s20_230,S20,230.0,,substation,20,Concord Entergy Power Station,30.416138,-91.139355,yes
+e88_230,E88,230.0,,open end,,,30.427384,-90.19209,yes
+h_ponchatoula_230,H:PONCHATOULA,230.0,,substation not in your table,,PONCHATOULA,30.437621,-90.464317,yes
+h_claytonia_230,H:CLAYTONIA,230.0,,substation not in your table,,CLAYTONIA,30.019339,-90.407196,yes
+jt_greenwellsprings_138,JT_GreenwellSprings,138.0,,junction/tap,,,30.479183,-91.106789,yes
+s67_138,S67,138.0,,substation,67,Mickens Entergy Power Station,30.520898,-91.123693,yes
+d91_230,D91,230.0,,dead end (HIFLD),,,30.453309,-91.155897,yes
+j265_230,J265,230.0,,junction/tap,,,30.492906,-91.166035,yes
+j92_69,J92,69.0,,junction/tap,,,30.704606,-91.472094,yes
+j176_69,J176,69.0,,junction/tap,,,30.735141,-91.589528,yes
+s62_69,S62,69.0,,substation,62,Louisiana Station Entergy Power Station,30.491022,-91.187488,yes
+s68_69,S68,69.0,,substation,68,Mohican Entergy Power Station,30.492757,-91.188479,yes
+j94_230,J94,230.0,,junction/tap,,,30.907899,-90.871238,yes
+s69_230,S69,230.0,,substation,69,Moler Entergy Power Station,30.564603,-90.895093,yes
+h_norco_230,H:NORCO,230.0,,substation not in your table,,NORCO,30.006745,-90.397954,yes
+j96_138,J96,138.0,,junction/tap,,,30.426456,-91.434124,yes
+j97_138,J97,138.0,,junction/tap,,,30.328005,-91.788579,yes
+h_cecilia_138,H:CECILIA,138.0,,substation not in your table,,CECILIA,30.314886,-91.84412,yes
+h_kirk_substation_138,H:KIRK SUBSTATION,138.0,,substation not in your table,,KIRK SUBSTATION,30.110655,-91.814553,yes
+e99_138,E99,138.0,,open end,,,29.847463,-91.651847,yes
+j101_115,J101,115.0,,junction/tap,,,30.86658,-90.39791,yes
+j287_115,J287,115.0,,junction/tap,,,30.765761,-90.366691,yes
+j102_230,J102,230.0,,junction/tap,,,30.271563,-91.924122,no
+j343_230,J343,230.0,,junction/tap,,,30.269847,-91.900623,no
+s162_69,S162,69.0,,substation,162,Unknown subsation at Walker Dr,30.831374,-91.207699,yes
+j373_69,J373,69.0,,junction/tap,,,30.83671,-91.252607,yes
+j104_69,J104,69.0,,junction/tap,,,30.194757,-91.806688,yes
+h_kirk_substation_69,H:KIRK SUBSTATION,69.0,,substation not in your table,,KIRK SUBSTATION,30.110655,-91.814553,yes
+s112_500,S112,500.0,,substation,112,Willow Glen Entergy Power Station,30.276825,-91.11033,yes
+s7_500,S7,500.0,,substation,7,Bayou Labutte Entergy Power Station,30.256606,-91.168008,yes
+h_hooker_230,H:HOOKER,230.0,,substation not in your table,,HOOKER,29.988935,-90.454336,yes
+jt160_102440_230,JT160_102440,230.0,,junction/tap,,,30.150097,-90.914883,yes
+s78_230,S78,230.0,,substation,78,Panama Entergy Power Station,30.122005,-90.86501,yes
+s164_69,S164,69.0,,substation,164,Unknown subsation at Cutrer Rd,30.8467,-91.301328,yes
+s165_69,S165,69.0,,substation,165,Unknown subsation at Bains Rd,30.828254,-91.379383,yes
+s1_230,S1,230.0,,substation,1,Addis Entergy Power Station,30.38173,-91.25526,yes
+jt111_104301_230,JT111_104301,230.0,,junction/tap,,,30.45427,-91.313415,yes
+jt144_104301_230,JT144_104301,230.0,,junction/tap,,,30.468586,-91.313418,yes
+jt28_104301_230,JT28_104301,230.0,,junction/tap,,,30.469303,-91.313409,yes
+jt166_104301_230,JT166_104301,230.0,,junction/tap,,,30.669349,-91.374545,yes
+s140_230,S140,230.0,,substation,140,Big Cajun 1 Power Plant,30.672655,-91.35506,yes
+s134_230,S134,230.0,,substation,134,Unknown substation at ExxonMobil Baton Rouge Plastics Plant,30.553324,-91.177448,yes
+j113_69,J113,69.0,,junction/tap,,,30.794037,-90.651431,yes
+j114_69,J114,69.0,,junction/tap,,,30.834034,-90.67832,yes
+j208_69,J208,69.0,,junction/tap,,,30.83415,-90.67851,yes
+s157_230,S157,230.0,,substation,157,Unknown substation at Bayou Bourbeaux#3,30.327785,-91.265599,yes
+j116_230,J116,230.0,,junction/tap,,,30.061316,-90.589147,yes
+j164_230,J164,230.0,,junction/tap,,,30.060182,-90.593423,yes
+j117_230,J117,230.0,,junction/tap,,,29.982349,-90.446522,yes
+j253_230,J253,230.0,,junction/tap,,,29.982632,-90.447965,yes
+s65_69,S65,69.0,,substation,65,Main Line Entergy Power Station,30.545143,-91.167328,yes
+s173_u69,S173,69.0,yes,substation,173,Unknown subsation at Keller Ln,30.286597,-90.786119,yes
+s174_u69,S174,69.0,yes,substation,174,Unknown subsation at Colyell Creek,30.340956,-90.823464,yes
+j120_138,J120,138.0,,junction/tap,,,30.477757,-91.008316,yes
+j140_138,J140,138.0,,junction/tap,,,30.47718,-91.008577,yes
+s60_138,S60,138.0,,substation,60,Livonia Entergy Power Station,30.546877,-91.549792,yes
+s183_138,S183,138.0,,substation,183,Unknown subsation at W Atena Flaya,30.525289,-91.751829,yes
+s179_69,S179,69.0,,substation,179,Unknown subsation at Caney Branch,30.431219,-90.710593,yes
+h_waterford_1_2_230,H:WATERFORD 1 & 2,230.0,,substation not in your table,,WATERFORD 1 & 2,29.998521,-90.475788,yes
+s80_230,S80,230.0,,substation,80,Pecue Entergy Power Station,30.361667,-91.047811,yes
+s104_230,S104,230.0,,substation,104,Tiger Entergy Power Station,30.384861,-91.176025,yes
+s131_69,S131,69.0,,substation,131,Unknown substation at 72nd Ave,30.514978,-91.160519,yes
+s56_69,S56,69.0,,substation,56,Jaguar Entergy Power Station,30.519377,-91.182672,yes
+s120_69,S120,69.0,,substation,120,Unknown substation at Jefferson Hwy,30.42986,-91.108875,yes
+s32_69,S32,69.0,,substation,32,East Entergy Power Station,30.449443,-91.143262,yes
+s137_69,S137,69.0,,substation,137,Unknown substation at Patin Dyke Rd,30.683036,-91.374008,yes
+j127_69,J127,69.0,,junction/tap,,,30.704389,-91.471916,yes
+j128_138,J128,138.0,,junction/tap,,,30.285063,-91.946676,yes
+h_scott_138,H:SCOTT,138.0,,substation not in your table,,SCOTT,30.255192,-92.112873,yes
+s63_69,S63,69.0,,substation,63,LSU Entergy Power Station,30.409727,-91.181439,yes
+j130_115,J130,115.0,,junction/tap,,,31.054333,-90.448589,yes
+h_cecilia_69,H:CECILIA,69.0,,substation not in your table,,CECILIA,30.314886,-91.84412,yes
+j243_69,J243,69.0,,junction/tap,,,30.222098,-91.819963,yes
+e131_230,E131,230.0,,open end,,,29.688634,-90.806618,yes
+h_thibodaux_230,H:THIBODAUX,230.0,,substation not in your table,,THIBODAUX,29.819418,-90.817009,yes
+j133_138,J133,138.0,,junction/tap,,,30.255358,-91.045225,yes
+s119_138,S119,138.0,,substation,119,Zoar Entergy Power Station,30.567335,-91.003641,yes
+jt79_127505_230,JT79_127505,230.0,,junction/tap,,,30.481715,-91.188349,yes
+j137_230,J137,230.0,,junction/tap,,,29.968455,-90.443636,yes
+s3_138,S3,138.0,,substation,3,Air Products Entergy Power Station,30.252566,-91.093867,yes
+s4_138,S4,138.0,,substation,4,Alchem Entergy Power Station,30.229444,-91.052206,yes
+j219_138,J219,138.0,,junction/tap,,,30.248238,-91.031516,yes
+jt_flanneryrea_138_138,JT_FlanneryRea_138,138.0,,junction/tap,,,30.47483,-91.032305,yes
+s94_u230,S94,230.0,yes,substation,94,Sorrento Entergy Power Station,30.185512,-90.848824,yes
+s44_u230,S44,230.0,yes,substation,44,Gonzales Entergy Power Station,30.231036,-90.904416,yes
+e143_230,E143,230.0,,open end,,,29.986663,-90.443118,yes
+s41_230,S41,230.0,,substation,41,Formosa Co Entergy Power Station,30.498916,-91.185608,yes
+j144_230,J144,230.0,,junction/tap,,,29.984931,-90.455346,yes
+jh_mcmanus_69,JH:MCMANUS,69.0,,junction/tap,,,30.83719,-91.125208,yes
+jt_hybiscus_69,JT_Hybiscus,69.0,,junction/tap,,,30.857967,-91.047733,yes
+s172_69,S172,69.0,,substation,172,Unknown subsation at Rolling Acres Dr,30.392244,-90.892021,yes
+s171_69,S171,69.0,,substation,171,Unknown subsation at S Harrells Ferry Rd,30.41569,-90.972698,yes
+j147_230,J147,230.0,,junction/tap,,,30.032952,-90.458044,yes
+s110_u230,S110,230.0,yes,substation,110,Westlake Vinyls Entergy Power Station,30.210362,-91.007671,yes
+e70_136487_230,E70_136487,230.0,,open end,,,30.209023,-91.009708,yes
+j149_230,J149,230.0,,junction/tap,,,30.222682,-91.05593,yes
+jt150_135895_230,JT150_135895,230.0,,junction/tap,,,30.22741,-91.065164,yes
+s97_230,S97,230.0,,substation,97,St Gabriel Entergy Power Station,30.229801,-91.066538,yes
+s48_138,S48,138.0,,substation,48,Greenwell Springs Entergy Power Station,30.47906,-91.106939,yes
+s176_69,S176,69.0,,substation,176,Unknown subsation at Reinninger Rd,30.58785,-90.886333,yes
+s19_69,S19,69.0,,substation,19,Coly Entergy Power Station,30.488166,-90.896265,yes
+s90_138,S90,138.0,,substation,90,Sears Entergy Power Station,30.454409,-91.125473,yes
+j269_138,J269,138.0,,junction/tap,,,30.471039,-91.130359,yes
+j154_69,J154,69.0,,junction/tap,,,30.387095,-90.881096,yes
+d395_69,D395,69.0,,dead end (HIFLD),,,30.358199,-90.86122,yes
+j155_230,J155,230.0,,junction/tap,,,30.18129,-90.979654,yes
+s116_230,S116,230.0,,substation,116,Woodstock Co Entergy Power Station,30.186245,-90.986733,yes
+j156_230,J156,230.0,,junction/tap,,,30.28367,-91.111873,yes
+s42_230,S42,230.0,,substation,42,Gardere Entergy Power Station,30.345584,-91.141508,yes
+s57_230,S57,230.0,,substation,57,Jones Creek Entergy Power Station,30.423353,-91.022409,yes
+jt108_141215_230,JT108_141215,230.0,,junction/tap,,,30.41028,-91.028906,yes
+j160_138,J160,138.0,,junction/tap,,,29.94852,-91.859265,yes
+jt58_142820_230,JT58_142820,230.0,,junction/tap,,,30.437242,-91.173704,yes
+s30_230,S30,230.0,,substation,30,Downtown Entergy Power Station,30.452478,-91.177863,yes
+jt79_143997_230,JT79_143997,230.0,,junction/tap,,,30.48151,-91.188308,yes
+j229_230,J229,230.0,,junction/tap,,,30.068518,-90.595209,yes
+s94_230,S94,230.0,,substation,94,Sorrento Entergy Power Station,30.185512,-90.848824,yes
+s169_230,S169,230.0,,substation,169,Unknown subsation at Star Enterprise Rd,30.116784,-90.897457,yes
+j315_230,J315,230.0,,junction/tap,,,30.908868,-90.871621,yes
+h_segura_69,H:SEGURA,69.0,,substation not in your table,,SEGURA,30.000532,-91.888622,yes
+h_new_iberia_69,H:NEW IBERIA,69.0,,substation not in your table,,NEW IBERIA,30.032497,-91.844011,yes
+h_thibodaux_u138,H:THIBODAUX,138.0,yes,substation not in your table,,THIBODAUX,29.819418,-90.817009,yes
+s72_u138,S72,138.0,yes,substation,72,Napoleonville Entergy Power Station,29.94669,-91.030513,yes
+j166_230,J166,230.0,,junction/tap,,,30.055881,-90.794198,yes
+j296_230,J296,230.0,,junction/tap,,,30.058749,-90.828682,yes
+j167_69,J167,69.0,,junction/tap,,,30.32367,-91.254005,yes
+j323_69,J323,69.0,,junction/tap,,,30.338705,-91.25572,yes
+s19_500,S19,500.0,,substation,19,Coly Entergy Power Station,30.488166,-90.896265,yes
+j336_230,J336,230.0,,junction/tap,,,30.459524,-91.224167,yes
+j168_69,J168,69.0,,junction/tap,,,30.549478,-91.137877,yes
+s67_69,S67,69.0,,substation,67,Mickens Entergy Power Station,30.520898,-91.123693,yes
+s59_69,S59,69.0,,substation,59,Kaiser Entergy Power Station,30.504815,-91.184855,yes
+s119_230,S119,230.0,,substation,119,Zoar Entergy Power Station,30.567335,-91.003641,yes
+d170_138,D170,138.0,,dead end (HIFLD),,,30.32786,-91.788528,yes
+s114_230,S114,230.0,,substation,114,Wintz Entergy Power Station,30.254956,-91.095715,yes
+jt145_148909_230,JT145_148909,230.0,,junction/tap,,,30.49356,-91.178655,yes
+jt_dixiebaker_69,JT_DixieBaker,69.0,,junction/tap,,,30.611683,-91.16749,yes
+e174_230,E174,230.0,,open end,,,29.988755,-90.459779,yes
+j175_138,J175,138.0,,junction/tap,,,30.698345,-91.284237,yes
+s85_138,S85,138.0,,substation,85,Port Hudson Entergy Power Station,30.638787,-91.245175,yes
+j178_69,J178,69.0,,junction/tap,,,30.828455,-91.653331,yes
+e177_230,E177,230.0,,open end,,,30.503811,-90.762583,yes
+e400_69,E400,69.0,,open end,,,30.828896,-91.702199,yes
+j179_115,J179,115.0,,junction/tap,,,30.972596,-90.392807,yes
+h_independence_u230,H:INDEPENDENCE,230.0,yes,substation not in your table,,INDEPENDENCE,30.641464,-90.540981,yes
+e401_230,E401,230.0,,open end,,,30.626818,-90.79939,yes
+s138_230,S138,230.0,,substation,138,Unknown substation at Sweet Home Ln,30.673002,-91.371427,yes
+s139_230,S139,230.0,,substation,139,Unknown substation at Ventress Rd,30.673267,-91.37667,yes
+j293_230,J293,230.0,,junction/tap,,,30.711228,-91.361454,yes
+s153_230,S153,230.0,,substation,153,Unknown substation at Sid Richardson Rd,30.336133,-91.270827,yes
+s53_138,S53,138.0,,substation,53,Horseshoe Entergy Power Station,30.67007,-91.274379,yes
+s70_138,S70,138.0,,substation,70,Monochem Entergy Power Station,30.208918,-91.008342,yes
+jt33_102053_138,JT33_102053,138.0,,junction/tap,,,30.227461,-90.995615,yes
+s95_138,S95,138.0,,substation,95,Southwood Entergy Power Station/Geismar cogen,30.208596,-90.991144,yes
+j186_69,J186,69.0,,junction/tap,,,30.875067,-90.784895,yes
+s109_69,S109,69.0,,substation,109,Westdale Entergy Power Station,30.427797,-91.136963,yes
+s1_u230,S1,230.0,yes,substation,1,Addis Entergy Power Station,30.38173,-91.25526,yes
+s111_u230,S111,230.0,yes,substation,111,Wilbert Entergy Power Station,30.454599,-91.31337,yes
+s154_500,S154,500.0,,substation,154,Unknown subsation at Hurdle Rd,30.442081,-91.475563,yes
+s136_500,S136,500.0,,substation,136,Big Cajun 2 Power Plant,30.726832,-91.368647,yes
+j189_69,J189,69.0,,junction/tap,,,30.550162,-91.156626,yes
+e403_69,E403,69.0,,open end,,,30.548554,-91.162585,yes
+e404_230,E404,230.0,,open end,,,30.036436,-90.46067,yes
+s43_138,S43,138.0,,substation,43,Gloria Entergy Power Station,30.456277,-91.018141,yes
+j192_69,J192,69.0,,junction/tap,,,30.448175,-91.158586,yes
+d405_69,D405,69.0,,dead end (HIFLD),,,30.444803,-91.171536,yes
+s40_138,S40,138.0,,substation,40,Flannery Rea Entergy Power Station,30.47489,-91.032386,yes
+j273_69,J273,69.0,,junction/tap,,,30.515013,-91.019479,yes
+j195_115,J195,115.0,,junction/tap,,,30.762751,-90.378538,yes
+s38_230,S38,230.0,,substation,38,Exxon Pipeline Entergy Power Station,30.492735,-91.187308,yes
+jt145_110694_230,JT145_110694,230.0,,junction/tap,,,30.493417,-91.178657,yes
+s35_230,S35,230.0,,substation,35,Esso Entergy Power Station,30.489203,-91.177344,yes
+s126_69,S126,69.0,,substation,126,Sharp Entergy substation (Unknown substation at S Choctaw Dr),30.474181,-91.043096,yes
+s91_69,S91,69.0,,substation,91,Sharp Entergy Power Station,30.472116,-91.060637,yes
+s101_138,S101,138.0,,substation,101,Sutan Co Entergy Power Station,30.237019,-91.095644,yes
+e407_138,E407,138.0,,open end,,,30.254678,-91.19248,yes
+s83_230,S83,230.0,,substation,83,Point Pleasant Entergy Power Station,30.252039,-91.16059,yes
+jt143_113862_230,JT143_113862,230.0,,junction/tap,,,30.254029,-91.160468,yes
+s64_230,S64,230.0,,substation,64,Magnolia Entergy Power Station,30.270313,-91.154376,yes
+s49_230,S49,230.0,,substation,49,Hammond Substation,30.505061,-90.517116,yes
+jt61_114535_230,JT61_114535,230.0,,junction/tap,,,30.496622,-90.853428,yes
+j204_69,J204,69.0,,junction/tap,,,30.379529,-91.248366,yes
+e409_69,E409,69.0,,open end,,,30.457877,-91.207735,yes
+e410_115,E410,115.0,,open end,,,31.163718,-90.772447,yes
+j205_69,J205,69.0,,junction/tap,,,30.595589,-91.116265,yes
+s54_230,S54,230.0,,substation,54,Iberville Entergy Power Station,30.245573,-91.181591,yes
+s7_230,S7,230.0,,substation,7,Bayou Labutte Entergy Power Station,30.256606,-91.168008,yes
+d207_230,D207,230.0,,dead end (HIFLD),,,30.769845,-91.383283,yes
+s184_u230,S184,230.0,yes,substation,184,Francis Entergy Power Station,30.788811,-91.382822,yes
+h_angola_69,H:ANGOLA,69.0,,substation not in your table,,ANGOLA,30.939638,-91.567161,yes
+s10_69,S10,69.0,,substation,10,Beauregard Entergy Power Station,30.441049,-91.188285,yes
+jt_airliquide_chenango_230,JT_AirLiquide_Chenango,230.0,,junction/tap,,,30.327284,-91.265498,yes
+e412_115,E412,115.0,,open end,,,30.763313,-90.378371,yes
+s126_138,S126,138.0,,substation,126,Sharp Entergy substation (Unknown substation at S Choctaw Dr),30.474181,-91.043096,yes
+s118_69,S118,69.0,,substation,118,Zachary Rea Entergy Power Station,30.642126,-91.161212,yes
+j214_69,J214,69.0,,junction/tap,,,30.551674,-91.198197,yes
+d413_69,D413,69.0,,dead end (HIFLD),,,30.556059,-91.20045,yes
+s36_u138,S36,138.0,yes,substation,36,Evergreen Entergy Power Station,30.247921,-91.17193,yes
+j215_69,J215,69.0,,junction/tap,,,30.493166,-91.176629,yes
+h_destrehan_u230,H:DESTREHAN,230.0,yes,substation not in your table,,DESTREHAN,29.946385,-90.346894,yes
+s66_u230,S66,230.0,yes,substation,66,McCall Entergy Power Station,30.104059,-91.089126,yes
+s82_u230,S82,230.0,yes,substation,82,Plaquemine Entergy Power Station,30.261526,-91.25441,yes
+jp_east_124352_132002_69,JP_East_124352_132002,69.0,,junction/tap,,,30.448714,-91.143383,yes
+s57_69,S57,69.0,,substation,57,Jones Creek Entergy Power Station,30.423353,-91.022409,yes
+s173_69,S173,69.0,,substation,173,Unknown subsation at Keller Ln,30.286597,-90.786119,yes
+s16_230,S16,230.0,,substation,16,Claire Entergy Power Station,30.358108,-91.271176,yes
+s138_u230,S138,230.0,yes,substation,138,Unknown substation at Sweet Home Ln,30.673002,-91.371427,yes
+e414_230,E414,230.0,,open end,,,30.546151,-91.369969,yes
+s50_138,S50,138.0,,substation,50,Harrelson Entergy Power Station,30.43583,-91.058996,yes
+jt75_129521_138,JT75_129521,138.0,,junction/tap,,,30.457466,-91.086714,yes
+j268_138,J268,138.0,,junction/tap,,,30.470962,-91.116152,yes
+j26_69,J26,69.0,,junction/tap,,,30.552144,-91.556885,yes
+e415_69,E415,69.0,,open end,,,30.550949,-91.560376,yes
+h_wesco_u230,H:WESCO,230.0,yes,substation not in your table,,WESCO,29.997607,-90.402866,yes
+h_little_gypsy_station_u230,H:LITTLE GYPSY STATION,230.0,yes,substation not in your table,,LITTLE GYPSY STATION,30.005899,-90.459972,yes
+j226_230,J226,230.0,,junction/tap,,,29.985984,-90.455194,yes
+e416_230,E416,230.0,,open end,,,29.984994,-90.455567,yes
+j35_69,J35,69.0,,junction/tap,,,30.765457,-91.032975,yes
+s22_138,S22,138.0,,substation,22,Cosmar Entergy Power Station,30.227773,-91.068268,yes
+s11_69,S11,69.0,,substation,11,Belfair Entergy Power Station,30.473901,-91.144312,yes
+e417_69,E417,69.0,,open end,,,30.492605,-91.143674,yes
+j231_230,J231,230.0,,junction/tap,,,29.989502,-90.451238,yes
+e232_138,E232,138.0,,open end,,,31.075363,-92.085911,no
+e418_138,E418,138.0,,open end,,,30.992857,-91.848355,no
+s146_230,S146,230.0,,substation,146,Plaquemine Cogeneration Plant,30.32181,-91.241192,yes
+e419_230,E419,230.0,,open end,,,30.3217,-91.2347,yes
+s137_u69,S137,69.0,yes,substation,137,Unknown substation at Patin Dyke Rd,30.683036,-91.374008,yes
+s138_u69,S138,69.0,yes,substation,138,Unknown substation at Sweet Home Ln,30.673002,-91.371427,yes
+s158_230,S158,230.0,,substation,158,Unknown subsation at S Vignes Rd,30.371752,-90.976184,yes
+h_celcia_u138,H:CELCIA,138.0,yes,substation not in your table,,CELCIA,30.320096,-91.858067,yes
+e420_138,E420,138.0,,open end,,,30.410709,-91.944896,yes
+e421_230,E421,230.0,,open end,,,29.986028,-90.455349,yes
+s103_138,S103,138.0,,substation,103,Thomas Entergy Power Station,30.562637,-91.176729,yes
+s63_u69,S63,69.0,yes,substation,63,LSU Entergy Power Station,30.409727,-91.181439,yes
+s25_230,S25,230.0,,substation,25,Delmont Entergy Power Station,30.4947,-91.162638,yes
+jt36_150570_500,JT36_150570,500.0,,junction/tap,,,30.248105,-91.172004,yes
+d423_69,D423,69.0,,dead end (HIFLD),,,30.436381,-91.1446,yes
+s23_138,S23,138.0,,substation,23,Crown Zellerbach Entergy Power Station,30.710258,-91.321541,yes
+e424_69,E424,69.0,,open end,,,30.822889,-91.659315,yes
+s102_u69,S102,69.0,yes,substation,102,Texas Eastern Transmission,30.836179,-91.25301,yes
+s53_230,S53,230.0,,substation,53,Horseshoe Entergy Power Station,30.67007,-91.274379,yes
+h_independence_230,H:INDEPENDENCE,230.0,,substation not in your table,,INDEPENDENCE,30.641464,-90.540981,yes
+h_amite_230,H:AMITE,230.0,,substation not in your table,,AMITE,30.754218,-90.508502,yes
+s81_230,S81,230.0,,substation,81,Placid Co Entergy Power Station,30.475024,-91.210826,yes
+jt100_105151_230,JT100_105151,230.0,,junction/tap,,,30.490615,-91.216978,yes
+s62_230,S62,230.0,,substation,62,Louisiana Station Entergy Power Station,30.491022,-91.187488,yes
+e425_138,E425,138.0,,open end,,,30.570108,-91.762013,yes
+d249_230,D249,230.0,,dead end (HIFLD),,,30.44788,-91.168128,yes
+j251_69,J251,69.0,,junction/tap,,,30.416965,-91.17188,yes
+s122_u69,S122,69.0,yes,substation,122,Unknown substation at Alaska St,30.422777,-91.18409,yes
+j254_230,J254,230.0,,junction/tap,,,30.256778,-91.176711,yes
+s129_230,S129,230.0,,substation,129,Unknown substation at Evangeline St,30.492571,-91.134728,yes
+j256_138,J256,138.0,,junction/tap,,,30.366886,-90.986249,yes
+s92_138,S92,138.0,,substation,92,Shenandoah Entergy Power Station,30.387853,-91.004869,yes
+e258_138,E258,138.0,,open end,,,29.822998,-91.542912,yes
+h_wells_500,H:WELLS,500.0,,substation not in your table,,WELLS,30.448088,-92.136577,yes
+s60_69,S60,69.0,,substation,60,Livonia Entergy Power Station,30.546877,-91.549792,yes
+s66_u138,S66,138.0,yes,substation,66,McCall Entergy Power Station,30.104059,-91.089126,yes
+s76_u138,S76,138.0,yes,substation,76,Paincourtville Entergy Power Station,30.004,-91.091552,yes
+s123_69,S123,69.0,,substation,123,Unknown substation at Powell Ln,30.459949,-90.918187,yes
+s159_230,S159,230.0,,substation,159,Unknown subsation at Darville Rd,30.300918,-90.958387,yes
+s31_69,S31,69.0,,substation,31,Drusilla Entergy Power Station,30.430697,-91.085977,yes
+j428_138,J428,138.0,,junction/tap,,,30.542924,-91.914445,yes
+j262_230,J262,230.0,,junction/tap,,,29.977901,-90.276538,yes
+s75_230,S75,230.0,,substation,75,Oak Villa Entergy Power Station,30.457275,-91.08699,yes
+jt33_127754_138,JT33_127754,138.0,,junction/tap,,,30.22761,-90.995821,yes
+h_parks_69,H:PARKS,69.0,,substation not in your table,,PARKS,30.222297,-91.819516,yes
+s25_u230,S25,230.0,yes,substation,25,Delmont Entergy Power Station,30.4947,-91.162638,yes
+h_raceland_230,H:RACELAND,230.0,,substation not in your table,,RACELAND,29.748145,-90.571362,yes
+s21_138,S21,138.0,,substation,21,Conway Entergy Power Station,30.17394,-90.966746,yes
+j96_69,J96,69.0,,junction/tap,,,30.426456,-91.434124,yes
+s17_69,S17,69.0,,substation,17,Clinton Entergy Power Station,30.863584,-91.023041,yes
+s127_138,S127,138.0,,substation,127,Unknown substation at Wooddale Blvd,30.456051,-91.108126,yes
+jt33_133722_138,JT33_133722,138.0,,junction/tap,,,30.228117,-90.993867,yes
+s88_u138,S88,138.0,yes,substation,88,Saint James Entergy Power Station,30.001049,-90.893632,yes
+j320_138,J320,138.0,,junction/tap,,,30.0819,-90.922143,yes
+s130_69,S130,69.0,,substation,130,Unknown substation at W.K. Gordon St,30.530354,-91.188,yes
+s52_69,S52,69.0,,substation,52,Hoechst Entergy Power Station,30.555055,-91.20102,yes
+e272_230,E272,230.0,,open end,,,29.99477,-90.471379,yes
+s40_69,S40,69.0,,substation,40,Flannery Rea Entergy Power Station,30.47489,-91.032386,yes
+j274_69,J274,69.0,,junction/tap,,,30.55941,-91.207614,yes
+s133_u69,S133,69.0,yes,substation,133,Unknown substation at ExxonMobil Baton Rouge Polyolefins,30.560326,-91.213949,yes
+s125_69,S125,69.0,,substation,125,Unknown substation next to Flannery Rea,30.473179,-91.032655,yes
+s111_138,S111,138.0,,substation,111,Wilbert Entergy Power Station,30.454599,-91.31337,yes
+jt144_137304_138,JT144_137304,138.0,,junction/tap,,,30.468707,-91.313196,yes
+jt28_137304_138,JT28_137304,138.0,,junction/tap,,,30.469282,-91.313199,yes
+d432_138,D432,138.0,,dead end (HIFLD),,,30.284016,-91.110255,yes
+s96_230,S96,230.0,,substation,96,Springfield Entergy Power Station,30.450675,-90.573945,yes
+s173_230,S173,230.0,,substation,173,Unknown subsation at Keller Ln,30.286597,-90.786119,yes
+s124_69,S124,69.0,,substation,124,Unknown substation at Lockhart Rd,30.499975,-90.917894,yes
+s161_500,S161,500.0,,substation,161,Unknown subsation at Allen Ln,30.749677,-90.879405,yes
+s134_138,S134,138.0,,substation,134,Unknown substation at ExxonMobil Baton Rouge Plastics Plant,30.553324,-91.177448,yes
+s39_500,S39,500.0,,substation,39,Fancy Point Entergy Power Station,30.746026,-91.330986,yes
+s174_69,S174,69.0,,substation,174,Unknown subsation at Colyell Creek,30.340956,-90.823464,yes
+s6_69,S6,69.0,,substation,6,Baker Entergy Power Station,30.584339,-91.169511,yes
+j287_69,J287,69.0,,junction/tap,,,30.765761,-90.366691,yes
+e433_69,E433,69.0,,open end,,,30.820606,-90.27841,yes
+j288_138,J288,138.0,,junction/tap,,,30.471719,-91.099851,yes
+s91_138,S91,138.0,,substation,91,Sharp Entergy Power Station,30.472116,-91.060637,yes
+s175_69,S175,69.0,,substation,175,Unknown subsation at Lake Village Rd,30.287448,-90.871455,yes
+s11_138,S11,138.0,,substation,11,Belfair Entergy Power Station,30.473901,-91.144312,yes
+s76_138,S76,138.0,,substation,76,Paincourtville Entergy Power Station,30.004,-91.091552,yes
+s72_138,S72,138.0,,substation,72,Napoleonville Entergy Power Station,29.94669,-91.030513,yes
+j294_230,J294,230.0,,junction/tap,,,30.769972,-91.383225,yes
+s184_230,S184,230.0,,substation,184,Francis Entergy Power Station,30.788811,-91.382822,yes
+d434_69,D434,69.0,,dead end (HIFLD),,,29.983377,-91.890232,yes
+h_st_john_u69,H:ST JOHN,69.0,yes,substation not in your table,,ST JOHN,30.195038,-91.806374,yes
+e435_69,E435,69.0,,open end,,,30.211511,-91.77944,yes
+s153_69,S153,69.0,,substation,153,Unknown substation at Sid Richardson Rd,30.336133,-91.270827,yes
+s1_69,S1,69.0,,substation,1,Addis Entergy Power Station,30.38173,-91.25526,yes
+s113_u230,S113,230.0,yes,substation,113,Wilton Entergy Power Station,30.086036,-90.832889,yes
+s45_u69,S45,69.0,yes,substation,45,Goudchaux Entergy Power Station,30.510857,-91.177468,yes
+s142_u69,S142,69.0,yes,substation,142,Unknown substation at ExxonMobil Baton Rouge Chemical North,30.501445,-91.174217,yes
+s150_230,S150,230.0,,substation,150,Carville Energy LLC,30.228906,-91.064091,yes
+jt16_102355_230,JT16_102355,230.0,,junction/tap,,,30.358057,-91.271806,yes
+jt44_103945_230,JT44_103945,230.0,,junction/tap,,,30.231218,-90.904294,yes
+s29_69,S29,69.0,,substation,29,Dixie Baker Entergy Power Station,30.61168,-91.167254,yes
+s55_69,S55,69.0,,substation,55,Irion Entergy Power Station,30.273018,-91.257978,yes
+s105_69,S105,69.0,,substation,105,Turnerville Entergy Power Station,30.316179,-91.250655,yes
+s178_69,S178,69.0,,substation,178,Unknown subsation at Old Frost Rd,30.334021,-90.730357,yes
+jt173_107471_69,JT173_107471,69.0,,junction/tap,,,30.286299,-90.785792,yes
+e436_69,E436,69.0,,open end,,,30.264587,-90.771801,yes
+jt5_109028_69,JT5_109028,69.0,,junction/tap,,,30.577702,-91.212126,yes
+d437_69,D437,69.0,,dead end (HIFLD),,,30.513862,-91.175017,yes
+e438_69,E438,69.0,,open end,,,30.704381,-91.472082,yes
+s26_138,S26,138.0,,substation,26,Denham Springs Entergy Power Station,30.481163,-90.959881,yes
+s168_230,S168,230.0,,substation,168,Unknown subsation at Methanex USA,30.213554,-91.01966,yes
+s180_69,S180,69.0,,substation,180,Unknown subsation at Duff Rd,30.520737,-90.888449,yes
+j440_69,J440,69.0,,junction/tap,,,29.964945,-92.021033,yes
+s18_u138,S18,138.0,yes,substation,18,Colonial Springs Entergy Power Station,30.528222,-91.74679,yes
+s183_u138,S183,138.0,yes,substation,183,Unknown subsation at W Atena Flaya,30.525289,-91.751829,yes
+s2_230,S2,230.0,,substation,2,Air Liquide Entergy Power Station,30.324382,-91.250579,yes
+e310_69,E310,69.0,,open end,,,30.289686,-90.698522,yes
+s77_69,S77,69.0,,substation,77,Pam Entergy Power Station,30.387598,-91.319698,yes
+s8_u69,S8,69.0,yes,substation,8,Bayou Verret Entergy Power Station,30.083565,-90.952492,yes
+s26_u69,S26,69.0,yes,substation,26,Denham Springs Entergy Power Station,30.481163,-90.959881,yes
+s84_u69,S84,69.0,yes,substation,84,Polyform Entergy Power Station,30.487911,-90.922943,yes
+s19_u69,S19,69.0,yes,substation,19,Coly Entergy Power Station,30.488166,-90.896265,yes
+jt147_125579_230,JT147_125579,230.0,,junction/tap,,,29.978849,-90.735289,yes
+s88_230,S88,230.0,,substation,88,Saint James Entergy Power Station,30.001049,-90.893632,yes
+j44_230,J44,230.0,,junction/tap,,,30.005744,-91.891264,yes
+e443_230,E443,230.0,,open end,,,30.131537,-92.125843,yes
+h_university_city_230,H:UNIVERSITY CITY,230.0,,substation not in your table,,UNIVERSITY CITY,30.042652,-90.273358,yes
+jt62_128835_230,JT62_128835,230.0,,junction/tap,,,30.491745,-91.187716,yes
+jt87_128835_230,JT87_128835,230.0,,junction/tap,,,30.491253,-91.216149,yes
+s111_230,S111,230.0,,substation,111,Wilbert Entergy Power Station,30.454599,-91.31337,yes
+s50_u69,S50,69.0,yes,substation,50,Harrelson Entergy Power Station,30.43583,-91.058996,yes
+s31_u69,S31,69.0,yes,substation,31,Drusilla Entergy Power Station,30.430697,-91.085977,yes
+s2_69,S2,69.0,,substation,2,Air Liquide Entergy Power Station,30.324382,-91.250579,yes
+s8_138,S8,138.0,,substation,8,Bayou Verret Entergy Power Station,30.083565,-90.952492,yes
+s160_u230,S160,230.0,yes,substation,160,Unknown subsation at Hackett Canal,30.150636,-90.914717,yes
+h_franklin_500,H:FRANKLIN,500.0,,substation not in your table,,FRANKLIN,31.524479,-90.644043,yes
+s128_69,S128,69.0,,substation,128,Unknown substation at Broussard St,30.436443,-91.153507,yes
+s1_u69,S1,69.0,yes,substation,1,Addis Entergy Power Station,30.38173,-91.25526,yes
+e327_230,E327,230.0,,open end,,,30.018068,-90.223836,yes
+s170_230,S170,230.0,,substation,170,Unknown subsation at Air Products Chemicals,30.120052,-90.869777,yes
+e329_230,E329,230.0,,open end,,,30.427894,-90.193323,yes
+s110_230,S110,230.0,,substation,110,Westlake Vinyls Entergy Power Station,30.210362,-91.007671,yes
+e331_69,E331,69.0,,open end,,,30.406392,-91.174255,yes
+jt48_145959_230,JT48_145959,230.0,,junction/tap,,,30.479044,-91.106961,yes
+jt51_147186_69,JT51_147186,69.0,,junction/tap,,,30.395295,-91.158609,yes
+s104_69,S104,69.0,,substation,104,Tiger Entergy Power Station,30.384861,-91.176025,yes
+s11_u69,S11,69.0,yes,substation,11,Belfair Entergy Power Station,30.473901,-91.144312,yes
+s74_u69,S74,69.0,yes,substation,74,Northdale Entergy Power Station,30.468071,-91.169246,yes
+jt80_149101_230,JT80_149101,230.0,,junction/tap,,,30.361986,-91.048018,yes
+jt108_149101_230,JT108_149101,230.0,,junction/tap,,,30.409872,-91.029753,yes
+s142_69,S142,69.0,,substation,142,Unknown substation at ExxonMobil Baton Rouge Chemical North,30.501445,-91.174217,yes
+jt79_150528_230,JT79_150528,230.0,,junction/tap,,,30.481545,-91.188303,yes
+s163_69,S163,69.0,,substation,163,Unknown subsation at Hybiscus Dr,30.857938,-91.047739,yes
+s98_138,S98,138.0,,substation,98,Starhill Entergy Power Station,30.710534,-91.283893,yes
+j340_69,J340,69.0,,junction/tap,,,30.10803,-91.824184,yes
+e448_69,E448,69.0,,open end,,,30.121234,-91.822784,yes
+j342_69,J342,69.0,,junction/tap,,,30.090612,-91.905065,yes
+s165_u69,S165,69.0,yes,substation,165,Unknown subsation at Bains Rd,30.828254,-91.379383,yes
+e449_69,E449,69.0,,open end,,,30.959701,-91.46764,yes
+e450_230,E450,230.0,,open end,,,30.272305,-91.923048,no
+jt21_177715_230,JT21_177715,230.0,,junction/tap,,,30.173756,-90.968031,yes
+s148_230,S148,230.0,,substation,148,Geismar,30.18825,-91.01182,yes
+s71_230,S71,230.0,,substation,71,Mt Houmas Entergy Power Station,30.196215,-91.013984,yes
+e451_230,E451,230.0,,open end,,,30.076743,-90.856405,yes
+jt93_179454_69,JT93_179454,69.0,,junction/tap,,,30.329513,-91.268893,yes
+jt86_179841_230,JT86_179841,230.0,,junction/tap,,,30.653627,-91.272606,yes
+jt85_179841_230,JT85_179841,230.0,,junction/tap,,,30.63796,-91.245278,yes
+jt6_179841_230,JT6_179841,230.0,,junction/tap,,,30.584271,-91.169049,yes
+e10_104843_69,E10_104843,69.0,,open end,,,30.438939,-91.189783,yes
+d453_138,D453,138.0,,dead end (HIFLD),,,30.557441,-91.200459,yes
+e454_69,E454,69.0,,open end,,,30.794056,-90.651895,yes
+jt42_116719_230,JT42_116719,230.0,,junction/tap,,,30.345781,-91.141133,yes
+s134_69,S134,69.0,,substation,134,Unknown substation at ExxonMobil Baton Rouge Plastics Plant,30.553324,-91.177448,yes
+h_ninemile_point_230,H:NINEMILE POINT,230.0,,substation not in your table,,NINEMILE POINT,29.946993,-90.147705,yes
+s10_u69,S10,69.0,yes,substation,10,Beauregard Entergy Power Station,30.441049,-91.188285,yes
+j456_230,J456,230.0,,junction/tap,,,30.1871,-90.99184,yes
+j356_69,J356,69.0,,junction/tap,,,29.821583,-91.795317,yes
+e457_69,E457,69.0,,open end,,,29.808656,-91.814518,yes
+s44_138,S44,138.0,,substation,44,Gonzales Entergy Power Station,30.231036,-90.904416,yes
+jt42_128758_138,JT42_128758,138.0,,junction/tap,,,30.345735,-91.141217,yes
+jt104_128758_138,JT104_128758,138.0,,junction/tap,,,30.384182,-91.176006,yes
+s1_138,S1,138.0,,substation,1,Addis Entergy Power Station,30.38173,-91.25526,yes
+s89_69,S89,69.0,,substation,89,Sandy Creek Entergy Power Station,30.695914,-91.265631,yes
+h_waterford_500kv_500,H:WATERFORD 500KV,500.0,,substation not in your table,,WATERFORD 500KV,29.985864,-90.478565,yes
+h_daniel_station_500,H:DANIEL STATION,500.0,,substation not in your table,,DANIEL STATION,30.531518,-88.554295,yes
+s66_230,S66,230.0,,substation,66,McCall Entergy Power Station,30.104059,-91.089126,yes
+jt24_136093_69,JT24_136093,69.0,,junction/tap,,,30.391565,-91.098404,yes
+jt107_136093_69,JT107_136093,69.0,,junction/tap,,,30.385265,-91.08585,yes
+h_wesco_230,H:WESCO,230.0,,substation not in your table,,WESCO,29.997607,-90.402866,yes
+s45_69,S45,69.0,,substation,45,Goudchaux Entergy Power Station,30.510857,-91.177468,yes
+jt75_139865_138,JT75_139865,138.0,,junction/tap,,,30.457494,-91.086673,yes
+h_waterford_500kv_230,H:WATERFORD 500KV,230.0,,substation not in your table,,WATERFORD 500KV,29.985864,-90.478565,yes
+e367_138,E367,138.0,,open end,,,30.301669,-92.019895,no
+e369_115,E369,115.0,,open end,,,30.78251,-90.123521,yes
+e458_69,E458,69.0,,open end,,,30.695638,-90.713215,yes
+d459_69,D459,69.0,,dead end (HIFLD),,,30.766406,-91.033351,yes
+j371_115,J371,115.0,,junction/tap,,,30.963593,-90.234225,yes
+j460_138,J460,138.0,,junction/tap,,,29.778351,-91.51599,yes
+h_new_iberia_u69,H:NEW IBERIA,69.0,yes,substation not in your table,,NEW IBERIA,30.032497,-91.844011,yes
+e461_69,E461,69.0,,open end,,,30.031142,-91.853607,yes
+h_st_john_69,H:ST JOHN,69.0,,substation not in your table,,ST JOHN,30.195038,-91.806374,yes
+h_chackbay_230,H:CHACKBAY,230.0,,substation not in your table,,CHACKBAY,29.902974,-90.752203,yes
+s40_230,S40,230.0,,substation,40,Flannery Rea Entergy Power Station,30.47489,-91.032386,yes
+s108_69,S108,69.0,,substation,108,Weiner Entergy Power Station,30.40986,-91.028945,yes
+s121_69,S121,69.0,,substation,121,Unknown substation at Jefferson Hwy#2,30.389243,-91.034295,yes
+s79_230,S79,230.0,,substation,79,PDC 12,30.48134,-91.188421,yes
+s147_230,S147,230.0,,substation,147,St. James Solar (LA),29.975381,-90.735096,yes
+s160_230,S160,230.0,,substation,160,Unknown subsation at Hackett Canal,30.150636,-90.914717,yes
+s58_230,S58,230.0,,substation,58,Julia Entergy Power Station,30.437263,-91.173501,yes
+s145_230,S145,230.0,,substation,145,Louisiana 1,30.493901,-91.178623,yes
+s61_230,S61,230.0,,substation,61,Loblolly Entergy Power Station,30.496033,-90.854096,yes
+s75_138,S75,138.0,,substation,75,Oak Villa Entergy Power Station,30.457275,-91.08699,yes
+s36_500,S36,500.0,,substation,36,Evergreen Entergy Power Station,30.247921,-91.17193,yes
+s16_u230,S16,230.0,yes,substation,16,Claire Entergy Power Station,30.358108,-91.271176,yes
+s44_230,S44,230.0,,substation,44,Gonzales Entergy Power Station,30.231036,-90.904416,yes
+s87_230,S87,230.0,,substation,87,Riverview Entergy Power Station,30.491818,-91.216494,yes
+s48_230,S48,230.0,,substation,48,Greenwell Springs Entergy Power Station,30.47906,-91.106939,yes
+s51_69,S51,69.0,,substation,51,Highland [LA] Entergy Power Station,30.395399,-91.158769,yes
+s42_138,S42,138.0,,substation,42,Gardere Entergy Power Station,30.345584,-91.141508,yes
+s104_138,S104,138.0,,substation,104,Tiger Entergy Power Station,30.384861,-91.176025,yes
+s24_69,S24,69.0,,substation,24,Dawson Creek Entergy Power Station,30.391278,-91.098624,yes
+s107_69,S107,69.0,,substation,107,Ward Creek Entergy Power Station,30.385434,-91.086189,yes
+s6_230,S6,230.0,,substation,6,Baker Entergy Power Station,30.584339,-91.169511,yes
+s86_230,S86,230.0,,substation,86,Repapco Entergy Power Station,30.652764,-91.279973,yes
+s84_230,S84,230.0,,substation,84,Polyform Entergy Power Station,30.487911,-90.922943,yes
+s100_230,S100,230.0,,substation,100,Sugar House Entergy Power Station,30.488665,-91.215746,yes
+s143_230,S143,230.0,,substation,143,Magnolia Power Generation,30.25412,-91.163372,yes
+s166_230,S166,230.0,,substation,166,Oxbow Solar 1,30.667414,-91.391503,yes
+s28_230,S28,230.0,,substation,28,Devin Entergy Power Station,30.469289,-91.311979,yes
+s28_138,S28,138.0,,substation,28,Devin Entergy Power Station,30.469289,-91.311979,yes
+s144_230,S144,230.0,,substation,144,LA3 West Baton Rouge Solar Facility,30.468677,-91.322612,yes
+s144_138,S144,138.0,,substation,144,LA3 West Baton Rouge Solar Facility,30.468677,-91.322612,yes
+s115_230,S115,230.0,,substation,115,Wise Entergy Power Station,30.246276,-91.161627,yes
+s93_69,S93,69.0,,substation,93,Sidco Entergy Power Station,30.328801,-91.277457,yes
+s159_138,S159,138.0,,substation,159,Unknown subsation at Darville Rd,30.300918,-90.958387,yes
+s33_138,S33,138.0,,substation,33,Ellem Entergy Power Station,30.227078,-90.995123,yes
+s146_u230,S146,230.0,yes,substation,146,Plaquemine Cogeneration Plant,30.32181,-91.241192,yes
+s151_u230,S151,230.0,yes,substation,151,LaO Energy Systems,30.318327,-91.226533,yes
+s5_lv,S5,13.8,,load bus,5,Alsen Entergy Power Station,30.5776017,-91.2123728,yes
+s6_lv,S6,13.8,,load bus,6,Baker Entergy Power Station,30.5843388,-91.1695111,yes
+s9_lv,S9,13.8,,load bus,9,Bayview Entergy Power Station,30.3328309,-90.8324971,yes
+s10_lv,S10,13.8,,load bus,10,Beauregard Entergy Power Station,30.4410485,-91.188285,yes
+s11_lv,S11,13.8,,load bus,11,Belfair Entergy Power Station,30.4739011,-91.1443119,yes
+s13_lv,S13,13.8,,load bus,13,Blount Entergy Power Station,30.5403402,-91.1930555,yes
+s14_lv,S14,13.8,,load bus,14,Capitol Entergy Power Station,30.458352,-91.1894173,yes
+s20_lv,S20,13.8,,load bus,20,Concord Entergy Power Station,30.4161378,-91.1393548,yes
+s23_lv,S23,13.8,,load bus,23,Crown Zellerbach Entergy Power Station,30.7102582,-91.3215407,yes
+s24_lv,S24,13.8,,load bus,24,Dawson Creek Entergy Power Station,30.3912781,-91.0986245,yes
+s25_lv,S25,13.8,,load bus,25,Delmont Entergy Power Station,30.4946998,-91.1626381,yes
+s26_lv,S26,13.8,,load bus,26,Denham Springs Entergy Power Station,30.4811634,-90.959881,yes
+s29_lv,S29,13.8,,load bus,29,Dixie Baker Entergy Power Station,30.6116802,-91.1672538,yes
+s30_lv,S30,13.8,,load bus,30,Downtown Entergy Power Station,30.452478,-91.1778632,yes
+s31_lv,S31,13.8,,load bus,31,Drusilla Entergy Power Station,30.4306966,-91.0859772,yes
+s32_lv,S32,13.8,,load bus,32,East Entergy Power Station,30.4494428,-91.1432618,yes
+s34_lv,S34,13.8,,load bus,34,Enco Entergy Power Station,30.4910188,-91.1851714,yes
+s35_lv,S35,13.8,,load bus,35,Esso Entergy Power Station,30.4892025,-91.1773442,yes
+s37_lv,S37,13.8,,load bus,37,Exxon Co Entergy Power Station,30.481764,-91.1889068,yes
+s39_lv,S39,13.8,,load bus,39,Fancy Point Entergy Power Station,30.7460264,-91.3309856,yes
+s41_lv,S41,13.8,,load bus,41,Formosa Co Entergy Power Station,30.4989157,-91.1856083,yes
+s42_lv,S42,13.8,,load bus,42,Gardere Entergy Power Station,30.345584,-91.1415081,yes
+s43_lv,S43,13.8,,load bus,43,Gloria Entergy Power Station,30.4562767,-91.0181406,yes
+s44_lv,S44,13.8,,load bus,44,Gonzales Entergy Power Station,30.2310357,-90.9044163,yes
+s45_lv,S45,13.8,,load bus,45,Goudchaux Entergy Power Station,30.5108568,-91.1774676,yes
+s46_lv,S46,13.8,,load bus,46,Grace Entergy Power Station,30.5621937,-91.2045653,yes
+s48_lv,S48,13.8,,load bus,48,Greenwell Springs Entergy Power Station,30.4790598,-91.1069389,yes
+s50_lv,S50,13.8,,load bus,50,Harrelson Entergy Power Station,30.4358297,-91.0589958,yes
+s51_lv,S51,13.8,,load bus,51,Highland [LA] Entergy Power Station,30.3953994,-91.158769,yes
+s52_lv,S52,13.8,,load bus,52,Hoechst Entergy Power Station,30.5550553,-91.2010199,yes
+s57_lv,S57,13.8,,load bus,57,Jones Creek Entergy Power Station,30.4233529,-91.0224089,yes
+s58_lv,S58,13.8,,load bus,58,Julia Entergy Power Station,30.4372633,-91.1735006,yes
+s59_lv,S59,13.8,,load bus,59,Kaiser Entergy Power Station,30.5048146,-91.1848555,yes
+s61_lv,S61,13.8,,load bus,61,Loblolly Entergy Power Station,30.4960326,-90.854096,yes
+s63_lv,S63,13.8,,load bus,63,LSU Entergy Power Station,30.4097275,-91.1814391,yes
+s65_lv,S65,13.8,,load bus,65,Main Line Entergy Power Station,30.5451426,-91.1673284,yes
+s67_lv,S67,13.8,,load bus,67,Mickens Entergy Power Station,30.5208975,-91.1236927,yes
+s69_lv,S69,13.8,,load bus,69,Moler Entergy Power Station,30.5646026,-90.8950927,yes
+s73_lv,S73,13.8,,load bus,73,Nesser Entergy Power Station,30.408646,-91.0717512,yes
+s74_lv,S74,13.8,,load bus,74,Northdale Entergy Power Station,30.4680708,-91.1692464,yes
+s75_lv,S75,13.8,,load bus,75,Oak Villa Entergy Power Station,30.4572751,-91.08699,yes
+s80_lv,S80,13.8,,load bus,80,Pecue Entergy Power Station,30.3616672,-91.047811,yes
+s85_lv,S85,13.8,,load bus,85,Port Hudson Entergy Power Station,30.6387872,-91.2451753,yes
+s86_lv,S86,13.8,,load bus,86,Repapco Entergy Power Station,30.6527643,-91.2799731,yes
+s89_lv,S89,13.8,,load bus,89,Sandy Creek Entergy Power Station,30.695914,-91.2656305,yes
+s90_lv,S90,13.8,,load bus,90,Sears Entergy Power Station,30.4544089,-91.1254732,yes
+s91_lv,S91,13.8,,load bus,91,Sharp Entergy Power Station,30.4721164,-91.0606373,yes
+s92_lv,S92,13.8,,load bus,92,Shenandoah Entergy Power Station,30.3878528,-91.0048692,yes
+s98_lv,S98,13.8,,load bus,98,Starhill Entergy Power Station,30.710534168947245,-91.28389252659508,yes
+s103_lv,S103,13.8,,load bus,103,Thomas Entergy Power Station,30.5626368,-91.1767289,yes
+s104_lv,S104,13.8,,load bus,104,Tiger Entergy Power Station,30.3848613,-91.176025,yes
+s107_lv,S107,13.8,,load bus,107,Ward Creek Entergy Power Station,30.3854338,-91.0861894,yes
+s108_lv,S108,13.8,,load bus,108,Weiner Entergy Power Station,30.4098597,-91.028945,yes
+s109_lv,S109,13.8,,load bus,109,Westdale Entergy Power Station,30.4277968,-91.1369631,yes
+s112_lv,S112,13.8,,load bus,112,Willow Glen Entergy Power Station,30.2768246,-91.1103295,yes
+s114_lv,S114,13.8,,load bus,114,Wintz Entergy Power Station,30.2549557,-91.0957154,yes
+s117_lv,S117,13.8,,load bus,117,Zachary Entergy Power Station,30.6500773,-91.1575826,yes
+s118_lv,S118,13.8,,load bus,118,Zachary Rea Entergy Power Station,30.6421257,-91.1612123,yes
+s119_lv,S119,13.8,,load bus,119,Zoar Entergy Power Station,30.5673351,-91.0036409,yes
+s120_lv,S120,13.8,,load bus,120,Unknown substation at Jefferson Hwy,30.4298598,-91.1088748,yes
+s121_lv,S121,13.8,,load bus,121,Unknown substation at Jefferson Hwy#2,30.3892429,-91.0342951,yes
+s122_lv,S122,13.8,,load bus,122,Unknown substation at Alaska St,30.4227766,-91.1840903,yes
+s123_lv,S123,13.8,,load bus,123,Unknown substation at Powell Ln,30.4599489,-90.918187,yes
+s124_lv,S124,13.8,,load bus,124,Unknown substation at Lockhart Rd,30.4999749,-90.9178942,yes
+s125_lv,S125,13.8,,load bus,125,Unknown substation next to Flannery Rea,30.4731786,-91.0326547,yes
+s127_lv,S127,13.8,,load bus,127,Unknown substation at Wooddale Blvd,30.4560513,-91.1081257,yes
+s128_lv,S128,13.8,,load bus,128,Unknown substation at Broussard St,30.4364429,-91.153507,yes
+s129_lv,S129,13.8,,load bus,129,Unknown substation at Evangeline St,30.4925707,-91.1347283,yes
+s130_lv,S130,13.8,,load bus,130,Unknown substation at W.K. Gordon St,30.5303542,-91.188,yes
+s131_lv,S131,13.8,,load bus,131,Unknown substation at 72nd Ave,30.5149778,-91.1605189,yes
+s133_lv,S133,13.8,,load bus,133,Unknown substation at ExxonMobil Baton Rouge Polyolefins,30.5603256,-91.2139492,yes
+s134_lv,S134,13.8,,load bus,134,Unknown substation at ExxonMobil Baton Rouge Plastics Plant,30.5533244,-91.1774479,yes
+s135_lv,S135,13.8,,load bus,135,Unknown substation at Denham Rd,30.5915131,-91.0060798,yes
+s142_lv,S142,13.8,,load bus,142,Unknown substation at ExxonMobil Baton Rouge Chemical North,30.501445,-91.1742167,yes
+s145_lv,S145,13.8,,load bus,145,Louisiana 1,30.4939012,-91.1786227,yes
+s159_lv,S159,13.8,,load bus,159,Unknown subsation at Darville Rd,30.3009178,-90.958387,yes
+s161_lv,S161,13.8,,load bus,161,Unknown subsation at Allen Ln,30.7496772,-90.8794052,yes
+s162_lv,S162,13.8,,load bus,162,Unknown subsation at Walker Dr,30.8313739,-91.2076993,yes
+s163_lv,S163,13.8,,load bus,163,Unknown subsation at Hybiscus Dr,30.8579378,-91.0477387,yes
+s171_lv,S171,13.8,,load bus,171,Unknown subsation at S Harrells Ferry Rd,30.4156899,-90.9726981,yes
+s172_lv,S172,13.8,,load bus,172,Unknown subsation at Rolling Acres Dr,30.3922444,-90.892021,yes
+s175_lv,S175,13.8,,load bus,175,Unknown subsation at Lake Village Rd,30.2874481,-90.8714551,yes
+s176_lv,S176,13.8,,load bus,176,Unknown subsation at Reinninger Rd,30.5878498,-90.8863333,yes
+s180_lv,S180,13.8,,load bus,180,Unknown subsation at Duff Rd,30.5207374,-90.888449,yes
+s181_lv,S181,13.8,,load bus,181,Unknown subsation at Kripple K Rd,30.584211,-90.949726,yes
+s5_ind,S5,13.8,,load bus (industrial),5,Alsen Entergy Power Station,30.5776017,-91.2123728,yes
+s10_ind,S10,13.8,,load bus (industrial),10,Beauregard Entergy Power Station,30.4410485,-91.188285,yes
+s13_ind,S13,13.8,,load bus (industrial),13,Blount Entergy Power Station,30.5403402,-91.1930555,yes
+s34_ind,S34,13.8,,load bus (industrial),34,Enco Entergy Power Station,30.4910188,-91.1851714,yes
+s35_ind,S35,13.8,,load bus (industrial),35,Esso Entergy Power Station,30.4892025,-91.1773442,yes
+s38_ind,S38,13.8,,load bus (industrial),38,Exxon Pipeline Entergy Power Station,30.4927349,-91.187308,yes
+s41_ind,S41,13.8,,load bus (industrial),41,Formosa Co Entergy Power Station,30.4989157,-91.1856083,yes
+s42_ind,S42,13.8,,load bus (industrial),42,Gardere Entergy Power Station,30.345584,-91.1415081,yes
+s59_ind,S59,13.8,,load bus (industrial),59,Kaiser Entergy Power Station,30.5048146,-91.1848555,yes
+s62_ind,S62,13.8,,load bus (industrial),62,Louisiana Station Entergy Power Station,30.4910222,-91.1874883,yes
+s65_ind,S65,13.8,,load bus (industrial),65,Main Line Entergy Power Station,30.5451426,-91.1673284,yes
+s73_ind,S73,13.8,,load bus (industrial),73,Nesser Entergy Power Station,30.408646,-91.0717512,yes
+s86_ind,S86,13.8,,load bus (industrial),86,Repapco Entergy Power Station,30.6527643,-91.2799731,yes
+s133_ind,S133,13.8,,load bus (industrial),133,Unknown substation at ExxonMobil Baton Rouge Polyolefins,30.5603256,-91.2139492,yes
+s134_ind,S134,13.8,,load bus (industrial),134,Unknown substation at ExxonMobil Baton Rouge Plastics Plant,30.5533244,-91.1774479,yes
+s142_ind,S142,13.8,,load bus (industrial),142,Unknown substation at ExxonMobil Baton Rouge Chemical North,30.501445,-91.1742167,yes

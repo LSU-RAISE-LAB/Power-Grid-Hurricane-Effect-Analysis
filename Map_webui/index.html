@@ -13,10 +13,11 @@
             <h1>Hurricane Power Grid Outage Dashboard</h1>
         </div>
         <nav>
+            <a href="./pages/assumptions.html">Assumptions</a>
+            <a href="./pages/outage.html">Outage estimate</a>
             <a href="./pages/resources.html">Resources</a>
-            <a href="/download">Spreadsheet</a>
-            <button id="downloadResultsCsv" type="button" disabled>Results CSV</button>
-            <button id="downloadResultsJson" type="button" disabled>Results JSON</button>
+            <a href="/download">Results CSV</a>
+            <a href="/download-opendss">OpenDSS file</a>
             <a href="/download-map">Map data</a>
         </nav>
     </header>
@@ -29,11 +30,13 @@
                     <span><i class="swatch partial"></i> Partial outage</span>
                     <span><i class="swatch full"></i> Full outage</span>
                 </div>
-                <label class="substationToggle"><input id="showSubstations" type="checkbox"> Show substations (◆)</label>
-                <label class="substationToggle"><input id="showTransmission" type="checkbox" disabled> Transmission lines</label>
-                <label class="substationToggle"><input id="showPlants" type="checkbox" disabled> Generation plants (▲)</label>
-                <span class="voltageLegend" title="Transmission voltage colors">Lines: <span style="color:#0891b2">&lt;100</span> · <span style="color:#dc2626">100–219</span> · <span style="color:#7c3aed">220–344</span> · <span style="color:#ea580c">345–499</span> · <span style="color:#b45309">500–734</span> · <span style="color:#d946ef">735+ kV</span> · gray: unknown</span>
-                <span id="referenceStatus" role="status">Loading reference layers…</span>
+                <label class="substationToggle"><input id="showSubstations" type="checkbox" checked> Substations (◆)</label>
+                <label class="substationToggle"><input id="showTransmission" type="checkbox" checked> Transmission graph</label>
+                <label class="substationToggle"><input id="showPlants" type="checkbox" checked> Generation (▲) and sources (■)</label>
+                <button id="resetView" type="button" class="mapButton" title="Scroll to zoom, drag to move the map. This button returns to East Baton Rouge Parish.">Reset view</button>
+                <span class="voltageLegend" title="Line colors by voltage">Lines: <span style="color:#0891b2">69</span> · <span style="color:#dc2626">115–138</span> · <span style="color:#7c3aed">230</span> · <span style="color:#b45309">500 kV</span> · dashed black: switched out · dashed gray: no supply · thin: unknown voltage</span>
+                <span class="substationLegend"><span class="good">◆ Good</span> <span class="partial">◆ Partial</span> <span class="full">◆ Out</span></span>
+                <span id="networkMethod" class="voltageLegend"></span>
                 <div id="mapHint">Loading ArcGIS-derived census block layer...</div>
             </div>
             <svg id="map" role="img" aria-label="Census blocks colored by outage status"></svg>
@@ -49,8 +52,8 @@
                 <select id="scenarioSource">
                     <option value="H">Hurricane category</option>
                     <option value="N">No inundation</option>
-                    <option value="G">Custom CSV, depth from ground</option>
-                    <option value="S">Custom CSV, elevation from sea level</option>
+                    <option value="G">Depth from ground (fixed or CSV)</option>
+                    <option value="S">Water level above sea level (fixed or CSV)</option>
                 </select>
 
                 <label for="hCategory">Hurricane category</label>
@@ -62,8 +65,19 @@
                     <option value="5">Category 5</option>
                 </select>
 
-                <label for="customCsv">Custom inundation CSV</label>
-                <input id="customCsv" type="file" accept=".csv">
+                <div id="fixedDepthField" hidden>
+                    <label for="fixedDepth">Depth at every substation [ft], used when no CSV is chosen</label>
+                    <input id="fixedDepth" type="number" step="0.1" min="0" value="3">
+                </div>
+                <div id="seaLevelField" hidden>
+                    <label for="seaLevel">Water level above sea level [ft], used when no CSV is chosen</label>
+                    <input id="seaLevel" type="number" step="0.1" value="48">
+                </div>
+
+                <div id="customCsvField" hidden>
+                    <label for="customCsv">Custom inundation CSV (name or id, depth_ft / water_level_ft)</label>
+                    <input id="customCsv" type="file" accept=".csv">
+                </div>
 
                 <div class="actions">
                     <button type="button" id="calculateButton">Recalculate</button>
@@ -89,25 +103,16 @@
                     <span>Affected households</span>
                     <strong id="households">0</strong>
                 </div>
+                <div>
+                    <span>Substations out / reduced</span>
+                    <strong id="substationsOut">0 / 0</strong>
+                </div>
+                <div>
+                    <span>Most likely repair cost</span>
+                    <strong id="repairCost">$0</strong>
+                </div>
             </section>
 
-            <section class="panelSection">
-                <h2>Substations</h2>
-                <h3>EBRP — shown on map</h3>
-                <p id="ebrpStationCount" class="empty"></p>
-                <div class="metricGrid">
-                    <div><span>Fully outaged substations</span><strong id="ebrpFullSubstations">0</strong></div>
-                    <div><span>Total repair cost (USD)</span><strong id="ebrpRepairCost">$0</strong></div>
-                </div>
-                <h3>Whole modeled system</h3>
-                <p id="systemStationCount" class="empty">Includes EBRP and external substations</p>
-                <div class="metricGrid">
-                    <div><span>Fully outaged substations</span><strong id="fullSubstations">0</strong></div>
-                    <div><span>Total repair cost (USD)</span><strong id="repairCost">$0</strong></div>
-                </div>
-                <p id="substationNote" class="empty">Map markers show substations within East Baton Rouge Parish.</p>
-                <div class="substationLegend"><span class="good">◆ Good</span> <span class="partial">◆ Partial outage</span> <span class="full">◆ Full outage</span> <span class="unknown">◆ Status unavailable</span></div>
-            </section>
             <section class="panelSection">
                 <h2>Affected Building Loads</h2>
                 <p id="buildingSelectionStatus" class="buildingSelectionStatus">No category selected.</p>
@@ -116,7 +121,6 @@
         </aside>
     </main>
 
-    <script src="./result_exports.js"></script>
     <script>
         const map = document.getElementById("map");
         const hoverCard = document.getElementById("hoverCard");
@@ -125,10 +129,6 @@
         const buildingSelectionStatus = document.getElementById("buildingSelectionStatus");
         const statusText = document.getElementById("status");
         const mapHint = document.getElementById("mapHint");
-        let transmissionLayer = null;
-        let plantLayer = null;
-        let substationLayer = null;
-        let substationResults = new Map();
         let featureLayer = null;
         let featurePaths = new Map();
         let buildingLayer = null;
@@ -144,6 +144,20 @@
 
         function fmtNumber(value) {
             return new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 }).format(value || 0);
+        }
+
+        function fmtUsd(value) {
+            const v = value || 0;
+            if (v >= 1e6) return `$${new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(v / 1e6)}M`;
+            return `$${fmtNumber(v)}`;
+        }
+
+        function syncScenarioFields() {
+            const source = document.getElementById("scenarioSource").value;
+            document.getElementById("hCategory").disabled = source !== "H";
+            document.getElementById("fixedDepthField").hidden = source !== "G";
+            document.getElementById("seaLevelField").hidden = source !== "S";
+            document.getElementById("customCsvField").hidden = !(source === "G" || source === "S");
         }
 
         function fmtMw(value) {
@@ -186,130 +200,183 @@
             return polys.map(poly => poly.map(drawRing).join(" ")).join(" ");
         }
 
-        const normalizeSubstation = name => String(name || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/\b(\d+)\s+(st|nd|rd|th)\b/g, "$1$2");
-        const fmtCost = value => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value);
+        let gridData = null;
+        const svgEl = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
+        const fmtH = v => Number.isFinite(v) ? `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(v)} h` : "–";
 
-        const fmtHours = value => Number.isFinite(value)
-            ? `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(value)} hours`
-            : "Unavailable";
+        function voltageColor(kv) {
+            if (kv >= 500) return "#b45309";
+            if (kv >= 220) return "#7c3aed";
+            if (kv >= 100) return "#dc2626";
+            return kv > 0 ? "#0891b2" : "#64748b";
+        }
+
+        function placeCard(lines, x, y) {
+            hoverCard.replaceChildren();
+            for (const [tag, text] of lines) {
+                if (!text) continue;
+                const el = document.createElement(tag);
+                el.textContent = text;
+                hoverCard.append(el);
+            }
+            const panel = map.parentElement.getBoundingClientRect();
+            hoverCard.hidden = false;
+            hoverCard.style.left = `${Math.max(4, Math.min(panel.width - 244, x + 14))}px`;
+            hoverCard.style.top = `${Math.max(4, Math.min(panel.height - hoverCard.offsetHeight - 4, y + 14))}px`;
+        }
+
+        function substationCard(s) {
+            const label = { good: "In service", partial: "Partial outage", full: "Out" }[s.status];
+            const g = s.generation;
+            return [["strong", `${s.id} ${s.name}`], ["span", s.cause ? `${label} – ${s.cause}` : label],
+                ["span", s.supply && s.supply !== "source" ? `Supplied by ${s.supply}` : ""],
+                ["span", s.depth_ft > 0 ? `Water depth: ${s.depth_ft.toFixed(1)} ft, flooded ${fmtH(s.flood_duration_h)}` : ""],
+                ["span", s.repair_cost_usd > 0 ? `Repair cost: ${fmtUsd(s.repair_cost_usd)}, lead time ${s.lead_time_days} days` : ""],
+                ["span", g ? `${g.large ? "Large" : "Local"} generation: ${fmtMw(g.avg_mw)} average, ${fmtMw(g.capacity_mw)} capacity` : ""],
+                ["span", s.source ? "Long-distance transmission source (9999)" : ""]];
+        }
+
+        // ---- view: the map is projected once for the whole system; zoom and pan only change the SVG viewBox
+        let mapSize = { width: 900, height: 620 }, mapView = null, homeView = null, gridBoundsApplied = false, redrawTimer = null;
+        const MAX_ZOOM = 60;
+
+        function fitRect(x, y, w, h) {                       // smallest view of the map's shape that contains the rectangle
+            const aspect = mapSize.width / mapSize.height;
+            let vw = w * 1.06, vh = h * 1.06;
+            if (vw / vh < aspect) vw = vh * aspect; else vh = vw / aspect;
+            return { x: x + w / 2 - vw / 2, y: y + h / 2 - vh / 2, w: vw, h: vh };
+        }
+
+        function clampView() {
+            const v = mapView;
+            v.w = Math.max(mapSize.width / MAX_ZOOM, Math.min(mapSize.width, v.w));
+            v.h = v.w * mapSize.height / mapSize.width;
+            v.x = Math.max(0, Math.min(mapSize.width - v.w, v.x));
+            v.y = Math.max(0, Math.min(mapSize.height - v.h, v.y));
+        }
+
+        function applyViewBox() {
+            map.setAttribute("viewBox", `${mapView.x.toFixed(2)} ${mapView.y.toFixed(2)} ${mapView.w.toFixed(2)} ${mapView.h.toFixed(2)}`);
+        }
+
+        const unitsPerPixel = () => mapView ? mapView.w / (map.getBoundingClientRect().width || mapSize.width) : 1;
+
+        function toScreen(x, y) {                            // map coordinates -> pixels inside the map element
+            const rect = map.getBoundingClientRect();
+            return [(x - mapView.x) / mapView.w * rect.width, (y - mapView.y) / mapView.h * rect.height];
+        }
+
+        function updateBuildingMarkers() {
+            if (!mapView) return;
+            const u = unitsPerPixel();
+            buildingOverlay?.querySelectorAll("circle").forEach(c => c.setAttribute("r", (Number(c.dataset.r || 5.2) * u).toFixed(2)));
+            buildingMarkers.querySelectorAll(".buildingMarker").forEach(el => {
+                const [px, py] = toScreen(Number(el.dataset.x), Number(el.dataset.y));
+                el.style.left = `${px}px`;
+                el.style.top = `${py}px`;
+            });
+        }
+
+        function viewChanged() {
+            clampView();
+            applyViewBox();
+            hoverCard.hidden = true;
+            drawSubstations();
+            updateBuildingMarkers();
+            clearTimeout(redrawTimer);
+            redrawTimer = setTimeout(drawGridLayers, 60);     // symbols are redrawn at their fixed screen size
+        }
+
+        function zoomAt(clientX, clientY, factor) {
+            if (!mapView) return;
+            const rect = map.getBoundingClientRect();
+            const fx = (clientX - rect.left) / rect.width, fy = (clientY - rect.top) / rect.height;
+            const cx = mapView.x + fx * mapView.w, cy = mapView.y + fy * mapView.h;
+            mapView.w = Math.max(mapSize.width / MAX_ZOOM, Math.min(mapSize.width, mapView.w * factor));
+            mapView.h = mapView.w * mapSize.height / mapSize.width;
+            mapView.x = cx - fx * mapView.w;
+            mapView.y = cy - fy * mapView.h;
+            viewChanged();
+        }
+
+        function drawGridLayers() {
+            map.querySelectorAll(".gridReferenceOverlay").forEach(el => el.remove());
+            if (!gridData || !mapProjection) return;
+            const panel = () => map.parentElement.getBoundingClientRect();
+            const u = unitsPerPixel();
+            const group = svgEl("g");
+            group.classList.add("gridReferenceOverlay");
+            if (document.getElementById("showTransmission").checked) {
+                const order = { on: 0, dead: 1, out: 2 };
+                for (const line of [...gridData.lines].sort((a, b) => order[a.status] - order[b.status])) {
+                    const path = svgEl("path");
+                    path.setAttribute("d", line.coords.map(part => part.map((pt, i) => {
+                        const [x, y] = mapProjection(pt);
+                        return `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`;
+                    }).join(" ")).join(" "));
+                    path.setAttribute("class", `transmissionLine ${line.status}${line.cls === "unknown" ? " unknownVoltage" : ""}`);
+                    path.setAttribute("stroke", line.status === "out" ? "#111827" : line.status === "dead" ? "#64748b" : voltageColor(Number(line.kv)));
+                    const state = { on: "in service", dead: "no supply", out: "switched out with a flooded substation" }[line.status];
+                    path.addEventListener("mousemove", event => placeCard([["strong", `${line.a} – ${line.b}`],
+                        ["span", `${line.kv} kV${line.cls === "unknown" ? " (voltage unknown, assumed)" : ""}, ${line.km} km`], ["span", state]],
+                        event.clientX - panel().left, event.clientY - panel().top));
+                    path.addEventListener("mouseleave", () => hoverCard.hidden = true);
+                    group.append(path);
+                }
+            }
+            if (document.getElementById("showPlants").checked) {
+                for (const s of gridData.substations) {
+                    if (!s.generation && !s.source) continue;
+                    const [x, y] = mapProjection([s.lon, s.lat]);
+                    const marker = svgEl("path");
+                    const r = (s.generation ? (s.generation.large ? 11 : 8) : 7) * u, up = 8 * u, down = 9 * u;
+                    marker.setAttribute("d", s.generation ? `M${x},${y - r - up} L${x + r},${y - up + r * 0.8} L${x - r},${y - up + r * 0.8} Z`
+                                                          : `M${x - r},${y + down} h${2 * r} v${2 * r} h${-2 * r} Z`);
+                    marker.setAttribute("class", `generationPlant${s.generation ? "" : " gridSource"}${s.status === "full" ? " off" : ""}`);
+                    marker.addEventListener("mousemove", event => placeCard(substationCard(s), event.clientX - panel().left, event.clientY - panel().top));
+                    marker.addEventListener("mouseleave", () => hoverCard.hidden = true);
+                    group.append(marker);
+                }
+            }
+            map.insertBefore(group, buildingOverlay || null);
+        }
 
         function drawSubstations() {
             const container = document.getElementById("substationMarkers");
             container.replaceChildren();
-            if (!document.getElementById("showSubstations").checked || !substationLayer || !mapProjection) return;
-            const mapRect = map.getBoundingClientRect();
-            const panelRect = map.parentElement.getBoundingClientRect();
-            for (const feature of substationLayer.features) {
-                const name = feature.properties.name;
-                const aliases = {
-                    "Unknown substation at S Choctaw Dr": "Sharp Entergy substation (Unknown substation at S Choctaw Dr)",
-                };
-                const result = substationResults.get(normalizeSubstation(name)) || substationResults.get(normalizeSubstation(aliases[name]));
-                const status = !result ? "unknown" : result.full ? "full" : result.partial ? "partial" : "good";
-                const label = {good: "Good", partial: "Partial outage", full: "Full outage", unknown: "Status unavailable"}[status];
-                const [x, y] = mapProjection(feature.geometry.coordinates);
+            if (!gridData || !mapProjection || !document.getElementById("showSubstations").checked) return;
+            const mapRect = map.getBoundingClientRect(), panelRect = map.parentElement.getBoundingClientRect();
+            const order = { good: 0, partial: 1, full: 2 };
+            for (const s of [...gridData.substations].sort((a, b) => order[a.status] - order[b.status])) {
+                const [x, y] = mapProjection([s.lon, s.lat]);
+                const [px, py] = toScreen(x, y);
+                if (px < 0 || py < 0 || px > mapRect.width || py > mapRect.height) continue;
                 const marker = document.createElement("button");
                 marker.type = "button";
-                marker.className = `substationMarker ${status}`;
+                marker.className = `substationMarker ${s.status}`;
                 marker.textContent = "\u25c6";
-                marker.style.left = `${x + mapRect.left - panelRect.left}px`;
-                marker.style.top = `${y + mapRect.top - panelRect.top}px`;
-                marker.setAttribute("aria-label", `${name}: ${label}`);
-                const show = () => {
-                    hoverCard.replaceChildren();
-                    for (const [tag, text] of [["strong", result?.name || name], ["span", label], ["span", `Repair cost: ${result ? fmtCost(result.repair_cost) : "Unavailable"}`],
-                        ["span", `Time until inundation ends: ${fmtHours(result?.total_flood_time_hours)}`],
-                        ["span", `Time until repaired: ${fmtHours(result?.time_until_repaired_hours)}`]]) {
-                        const line = document.createElement(tag);
-                        line.textContent = text;
-                        hoverCard.append(line);
-                    }
-                    const rect = marker.getBoundingClientRect();
-                    hoverCard.hidden = false;
-                    hoverCard.style.left = `${Math.max(4, Math.min(panelRect.width - 244, rect.left - panelRect.left + 20))}px`;
-                    hoverCard.style.top = `${Math.max(4, Math.min(panelRect.height - hoverCard.offsetHeight - 4, rect.top - panelRect.top + 20))}px`;
-                };
-                marker.addEventListener("mouseenter", show);
-                marker.addEventListener("focus", show);
-                marker.addEventListener("click", show);
-                marker.addEventListener("mouseleave", () => hoverCard.hidden = true);
-                marker.addEventListener("blur", () => hoverCard.hidden = true);
+                marker.style.left = `${px + mapRect.left - panelRect.left}px`;
+                marker.style.top = `${py + mapRect.top - panelRect.top}px`;
+                marker.setAttribute("aria-label", `${s.name}: ${s.status}`);
+                const show = () => placeCard(substationCard(s), px + mapRect.left - panelRect.left, py + mapRect.top - panelRect.top);
+                for (const ev of ["mouseenter", "focus", "click"]) marker.addEventListener(ev, show);
+                for (const ev of ["mouseleave", "blur"]) marker.addEventListener(ev, () => hoverCard.hidden = true);
                 container.append(marker);
             }
         }
 
-        function voltageColor(voltage) {
-            if (voltage >= 735) return "#d946ef";
-            if (voltage >= 500) return "#b45309";
-            if (voltage >= 345) return "#ea580c";
-            if (voltage >= 220) return "#7c3aed";
-            if (voltage >= 100) return "#dc2626";
-            return voltage > 0 ? "#0891b2" : "#64748b";
-        }
-
-        function drawReferenceLayers() {
-            const svg = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
-            const group = svg("g");
-            group.classList.add("gridReferenceOverlay");
-            if (document.getElementById("showTransmission").checked && transmissionLayer) {
-                for (const feature of transmissionLayer.features) {
-                    const geom = feature.geometry;
-                    const lines = geom.type === "LineString" ? [geom.coordinates] : geom.type === "MultiLineString" ? geom.coordinates : [];
-                    const path = svg("path");
-                    path.setAttribute("d", lines.map(line => line.map((point, i) => {
-                        const [x,y] = mapProjection(point);
-                        return `${i ? "L" : "M"}${x},${y}`;
-                    }).join(" ")).join(" "));
-                    path.setAttribute("class", "transmissionLine");
-                    path.setAttribute("stroke", voltageColor(Number(feature.properties.VOLTAGE)));
-                    const title = svg("title");
-                    const props = feature.properties;
-                    title.textContent = `${props.OWNER || "Transmission line"} · ${Number(props.VOLTAGE) > 0 ? props.VOLTAGE + " kV" : props.VOLT_CLASS || "Voltage unknown"}`;
-                    path.append(title);
-                    group.append(path);
-                }
+        async function loadGrid() {
+            try {
+                const response = await fetch("/api/grid-map");
+                const data = await response.json();
+                if (!data.success) throw new Error(data.error || "grid");
+                gridData = data;
+                document.getElementById("networkMethod").textContent = `Network outages from: ${data.network_method || "?"}`;
+                if (!gridBoundsApplied && featureLayer) { mapView = null; drawMap(featureLayer); }   // first time: make room for the whole system
+                else { drawGridLayers(); drawSubstations(); }
+            } catch (error) {
+                console.log("grid layers unavailable", error);
             }
-            if (document.getElementById("showPlants").checked && plantLayer) {
-                for (const feature of plantLayer.features) {
-                    const [x,y] = mapProjection(feature.geometry.coordinates);
-                    const props = feature.properties;
-                    const marker = svg("path");
-                    marker.setAttribute("d", `M${x},${y-9} L${x+8},${y+7} L${x-8},${y+7} Z`);
-                    marker.setAttribute("class", "generationPlant");
-                    marker.setAttribute("tabindex", "0");
-                    marker.setAttribute("role", "button");
-                    marker.setAttribute("aria-label", props.Plant_Name || "Generation plant");
-                    const show = () => {
-                        hoverCard.replaceChildren();
-                        for (const [tag,text] of [["strong",props.Plant_Name || "Generation plant"],["span",`Fuel: ${props.PrimSource || "Unknown"}`],["span",`Capacity: ${props.Total_MW == null ? "Unavailable" : fmtMw(props.Total_MW)}`]]) {
-                            const line=document.createElement(tag);line.textContent=text;hoverCard.append(line);
-                        }
-                        const rect=map.getBoundingClientRect(), panel=map.parentElement.getBoundingClientRect();
-                        hoverCard.hidden=false;
-                        hoverCard.style.left=`${Math.max(4,Math.min(panel.width-244,x+rect.left-panel.left+12))}px`;
-                        hoverCard.style.top=`${Math.max(4,Math.min(panel.height-hoverCard.offsetHeight-4,y+rect.top-panel.top+12))}px`;
-                    };
-                    for (const event of ["mouseenter","focus","click"]) marker.addEventListener(event,show);
-                    marker.addEventListener("keydown",event=>{if(event.key==="Enter" || event.key===" "){event.preventDefault();show();}});
-                    for (const event of ["mouseleave","blur"]) marker.addEventListener(event,()=>hoverCard.hidden=true);
-                    group.append(marker);
-                }
-            }
-            map.append(group);
-        }
-
-        async function loadReferenceLayers() {
-            const failures=[];
-            await Promise.all([["transmission","showTransmission"],["plants","showPlants"]].map(async ([name,id])=>{
-                try {
-                    const response=await fetch(`/data/dashboard_${name}.geojson`);
-                    if(!response.ok) throw new Error(name);
-                    const data=await response.json();
-                    if(name==="transmission") transmissionLayer=data; else plantLayer=data;
-                    document.getElementById(id).disabled=false;
-                } catch { failures.push(name); }
-            }));
-            document.getElementById("referenceStatus").textContent=failures.length ? `Unavailable: ${failures.join(", ")}` : "Reference layers only; no modeled outage status.";
         }
 
         function drawMap(geojson) {
@@ -317,16 +384,24 @@
             featurePaths = new Map();
             const width = map.clientWidth || 900;
             const height = map.clientHeight || 620;
-            const bounds = projectBounds(geojson);
-            for (const [id,layer] of [["showTransmission",transmissionLayer],["showPlants",plantLayer]]) {
-                if (document.getElementById(id).checked && layer?.extent) {
-                    const [west,south,east,north]=layer.extent;
-                    bounds.minX=Math.min(bounds.minX,west);bounds.minY=Math.min(bounds.minY,south);
-                    bounds.maxX=Math.max(bounds.maxX,east);bounds.maxY=Math.max(bounds.maxY,north);
+            const home = projectBounds(geojson);
+            const bounds = { ...home };
+            if (gridData) {
+                gridBoundsApplied = true;
+                for (const s of gridData.substations) {
+                    bounds.minX = Math.min(bounds.minX, s.lon); bounds.maxX = Math.max(bounds.maxX, s.lon);
+                    bounds.minY = Math.min(bounds.minY, s.lat); bounds.maxY = Math.max(bounds.maxY, s.lat);
                 }
             }
+            const mx = (bounds.maxX - bounds.minX) * 0.06, my = (bounds.maxY - bounds.minY) * 0.06;   // a little beyond the system
+            bounds.minX -= mx; bounds.maxX += mx; bounds.minY -= my; bounds.maxY += my;
             mapProjection = makeProjection(bounds, width, height);
-            map.setAttribute("viewBox", `0 0 ${width} ${height}`);
+            mapSize = { width, height };
+            const [hx0, hy1] = mapProjection([home.minX, home.minY]), [hx1, hy0] = mapProjection([home.maxX, home.maxY]);
+            homeView = fitRect(hx0, hy0, hx1 - hx0, hy1 - hy0);
+            if (!mapView) mapView = { ...homeView };
+            clampView();
+            applyViewBox();
             map.replaceChildren();
 
             const fragment = document.createDocumentFragment();
@@ -342,11 +417,11 @@
                 featurePaths.set(String(feature.id), path);
             });
             map.appendChild(fragment);
-            drawReferenceLayers();
             buildingOverlay = document.createElementNS("http://www.w3.org/2000/svg", "g");
             buildingOverlay.setAttribute("class", "buildingOverlay");
             map.appendChild(buildingOverlay);
             mapHint.textContent = `${geojson.features.length.toLocaleString()} census-block service polygons`;
+            drawGridLayers();
             drawSubstations();
             if (activeBuildingCategory) {
                 showAffectedBuildings(activeBuildingCategory);
@@ -449,6 +524,7 @@
                 circle.setAttribute("cx", x.toFixed(2));
                 circle.setAttribute("cy", y.toFixed(2));
                 circle.setAttribute("r", status === "full" ? "6.2" : "5.2");
+                circle.dataset.r = status === "full" ? "6.2" : "5.2";
                 circle.setAttribute("class", `buildingDot ${status}`);
                 circle.addEventListener("mousemove", event => showBuildingHover(event, props, status));
                 circle.addEventListener("mouseleave", () => hoverCard.hidden = true);
@@ -457,8 +533,8 @@
                 const marker = document.createElement("button");
                 marker.type = "button";
                 marker.className = `buildingMarker ${status}`;
-                marker.style.left = `${x}px`;
-                marker.style.top = `${y}px`;
+                marker.dataset.x = x;
+                marker.dataset.y = y;
                 marker.title = `${props.label || "Building load"} - ${fmtNumber(props.load_kw)} kW`;
                 marker.addEventListener("mousemove", event => showBuildingHover(event, props, status));
                 marker.addEventListener("mouseleave", () => hoverCard.hidden = true);
@@ -468,6 +544,7 @@
             buildingOverlay.appendChild(fragment);
             map.appendChild(buildingOverlay);
             buildingMarkers.appendChild(markerFragment);
+            updateBuildingMarkers();
 
             mapHint.textContent = count
                 ? `Showing ${count.toLocaleString()} affected ${label.toLowerCase()} location${count === 1 ? "" : "s"}`
@@ -477,34 +554,8 @@
                 : `${label}: no affected locations found.`;
         }
 
-        let displayedResults = null;
-        function downloadResults(format) {
-            if (!displayedResults) return;
-            const text = format === "csv" ? ResultExports.toCsv(displayedResults) : JSON.stringify(displayedResults, null, 2);
-            const blob = new Blob([format === "csv" ? "\uFEFF" : "", text], {type: format === "csv" ? "text/csv;charset=utf-8" : "application/json"});
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = `outage-results-${displayedResults.captured_at.replace(/[:.]/g, "-")}.${format}`;
-            document.body.append(link); link.click(); link.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-        }
-        document.getElementById("downloadResultsCsv").addEventListener("click", () => downloadResults("csv"));
-        document.getElementById("downloadResultsJson").addEventListener("click", () => downloadResults("json"));
-
         function updateSummary(data) {
-            displayedResults = ResultExports.snapshot(data);
-            document.getElementById("downloadResultsCsv").disabled = false;
-            document.getElementById("downloadResultsJson").disabled = false;
-            hoverCard.hidden = true;
-            substationResults = new Map((data.substations || []).map(item => [normalizeSubstation(item.name), item]));
-            document.getElementById("ebrpFullSubstations").textContent = fmtNumber(data.summary.ebrp_fully_outaged_substations);
-            document.getElementById("ebrpRepairCost").textContent = fmtCost(data.summary.ebrp_substation_repair_cost || 0);
-            document.getElementById("ebrpStationCount").textContent = `${fmtNumber(data.summary.ebrp_modeled_substations)} matched substations`;
-            document.getElementById("systemStationCount").textContent = `${fmtNumber(data.summary.modeled_substations)} substations, including EBRP and external connections`;
-            document.getElementById("fullSubstations").textContent = fmtNumber(data.summary.fully_outaged_substations);
-            document.getElementById("repairCost").textContent = fmtCost(data.summary.substation_repair_cost || 0);
-            drawSubstations();
+            loadGrid();
             const summary = data.summary;
             document.getElementById("totalMw").textContent = fmtMw(summary.total_full_and_partial_mw);
             document.getElementById("fullMw").textContent = fmtMw(summary.full_outage_mw);
@@ -512,6 +563,9 @@
             document.getElementById("households").textContent = fmtNumber(
                 summary.residential_full_customers + summary.residential_partial_customers
             );
+            document.getElementById("substationsOut").textContent =
+                `${fmtNumber(summary.substations_full)} / ${fmtNumber(summary.substations_partial)}`;
+            document.getElementById("repairCost").textContent = fmtUsd(summary.repair_cost_usd);
 
             const rows = Object.entries(data.load_labels).map(([field, label]) => {
                 const fullMw = summary.building_full_mw[field] || 0;
@@ -546,23 +600,17 @@
             form.append("source", source);
             form.append("category", category);
             if (includeGeojson) form.append("includeGeojson", "1");
-            if (csv) form.append("customCsv", csv);
+            form.append("depth", document.getElementById("fixedDepth").value);
+            form.append("seaLevel", document.getElementById("seaLevel").value);
+            if (csv && (source === "G" || source === "S")) form.append("customCsv", csv);
             return form;
         }
 
         async function loadState() {
-            statusText.textContent = "Calculating initial scenario in LibreOffice...";
+            statusText.textContent = "Calculating initial scenario...";
             const [response] = await Promise.all([
                 fetch("/calculate", { method: "POST", body: scenarioForm(true) }),
-                loadBuildingLayer(),
-                loadReferenceLayers(),
-                fetch("/data/dashboard_substations.geojson").then(response => {
-                    if (!response.ok) throw new Error("Location data unavailable");
-                    return response.json();
-                }).then(data => { substationLayer = data; }).catch(() => {
-                    document.getElementById("substationNote").textContent = "Substation locations could not be loaded. Refresh to try again.";
-                    document.getElementById("showSubstations").disabled = true;
-                })
+                loadBuildingLayer()
             ]);
             const data = await response.json();
             if (!data.success) throw new Error(data.error || "Could not calculate startup state");
@@ -574,7 +622,7 @@
         async function calculateSpreadsheet() {
             const button = document.getElementById("calculateButton");
             clearBuildingOverlay();
-            statusText.textContent = "Recalculating in LibreOffice...";
+            statusText.textContent = "Recalculating...";
             button.disabled = true;
 
             try {
@@ -589,7 +637,7 @@
                     applyStatuses(data);
                 }
                 const csvNote = data.custom_csv && data.custom_csv.rows
-                    ? ` CSV rows matched: ${data.custom_csv.matched}/${data.custom_csv.rows}.`
+                    ? ` CSV rows matched: ${data.custom_csv.matched}/${data.custom_csv.rows}; substations not in the CSV are treated as dry.`
                     : "";
                 statusText.textContent = `Calculation complete.${csvNote}`;
             } catch (err) {
@@ -600,7 +648,7 @@
         }
 
         async function resetSpreadsheet() {
-            statusText.textContent = "Resetting spreadsheet...";
+            statusText.textContent = "Resetting scenario...";
             const response = await fetch("/reset", { method: "POST" });
             const data = await response.json();
             if (!data.success) {
@@ -610,6 +658,7 @@
             document.getElementById("scenarioSource").value = "H";
             document.getElementById("hCategory").value = "2";
             document.getElementById("customCsv").value = "";
+            syncScenarioFields();
             clearBuildingOverlay();
             updateSummary(data);
             if (data.geojson) {
@@ -617,9 +666,11 @@
             } else {
                 applyStatuses(data);
             }
-            statusText.textContent = "Spreadsheet reset complete.";
+            statusText.textContent = "Scenario reset to hurricane category 2.";
         }
 
+        document.getElementById("scenarioSource").addEventListener("change", syncScenarioFields);
+        syncScenarioFields();
         document.getElementById("calculateButton").addEventListener("click", calculateSpreadsheet);
         document.getElementById("resetButton").addEventListener("click", resetSpreadsheet);
         buildingLoads.addEventListener("click", event => {
@@ -637,12 +688,34 @@
             event.preventDefault();
             row.click();
         });
-        document.getElementById("showSubstations").addEventListener("change", () => { hoverCard.hidden = true; drawSubstations(); });
-        for (const id of ["showTransmission","showPlants"]) document.getElementById(id).addEventListener("change",()=>{
-            hoverCard.hidden=true;
-            if(featureLayer) drawMap(featureLayer);
+        window.addEventListener("resize", () => { mapView = null; if (featureLayer) drawMap(featureLayer); });
+        document.getElementById("resetView").addEventListener("click", () => { if (homeView) { mapView = { ...homeView }; viewChanged(); } });
+        map.parentElement.addEventListener("wheel", event => {
+            if (!mapView || event.target.closest(".mapToolbar")) return;
+            event.preventDefault();
+            zoomAt(event.clientX, event.clientY, event.deltaY < 0 ? 1 / 1.25 : 1.25);
+        }, { passive: false });
+        map.addEventListener("dblclick", event => zoomAt(event.clientX, event.clientY, 1 / 1.6));
+        let drag = null;
+        map.addEventListener("mousedown", event => {
+            if (event.button !== 0 || !mapView) return;
+            drag = { x: event.clientX, y: event.clientY, vx: mapView.x, vy: mapView.y, moved: false };
         });
-        window.addEventListener("resize", () => featureLayer && drawMap(featureLayer));
+        window.addEventListener("mousemove", event => {
+            if (!drag) return;
+            const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+            if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+            drag.moved = true;
+            map.classList.add("dragging");
+            const u = unitsPerPixel();
+            mapView.x = drag.vx - dx * u;
+            mapView.y = drag.vy - dy * u;
+            viewChanged();
+        });
+        window.addEventListener("mouseup", () => { drag = null; map.classList.remove("dragging"); });
+        for (const id of ["showSubstations", "showTransmission", "showPlants"]) {
+            document.getElementById(id).addEventListener("change", () => { hoverCard.hidden = true; drawGridLayers(); drawSubstations(); });
+        }
         loadState().catch(err => {
             statusText.textContent = `Startup failed: ${err.message || err}`;
             mapHint.textContent = "Map layer unavailable.";

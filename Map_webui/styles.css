@@ -251,6 +251,8 @@ label {
 
 select,
 input[type="file"],
+input[type="number"],
+input[type="text"],
 button {
     width: 100%;
     min-height: 38px;
@@ -262,7 +264,9 @@ button {
 }
 
 select,
-input[type="file"] {
+input[type="file"],
+input[type="number"],
+input[type="text"] {
     padding: 8px;
 }
 
@@ -397,7 +401,249 @@ button:disabled {
     padding-left: 18px;
 }
 
+/* ---------------------------------------------------------------- assumptions page */
+.assumptionsPage {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px;
+    min-height: calc(100vh - 79px);
+}
+
+.tabList {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-self: start;
+    position: sticky;
+    top: 18px;
+}
+
+.tabList button {
+    text-align: left;
+    padding: 0 12px;
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-weight: 400;
+}
+
+.tabList button.active {
+    background: #eef6ff;
+    border-color: var(--blue);
+    box-shadow: inset 3px 0 0 var(--blue);
+    font-weight: 700;
+}
+
+.tabPanel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.tabPanel > p.lede {
+    margin: 6px 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 75ch;
+    line-height: 1.45;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.toolbar button {
+    width: auto;
+    padding: 0 16px;
+}
+
+.toolbar .statusText {
+    margin: 0;
+}
+
+.tableWrap {
+    overflow: auto;
+    max-height: calc(100vh - 260px);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+table.grid {
+    border-collapse: collapse;
+    font-size: 13px;
+    width: 100%;
+}
+
+table.grid th,
+table.grid td {
+    border-bottom: 1px solid var(--line);
+    padding: 4px 6px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+table.grid th {
+    position: sticky;
+    top: 0;
+    background: var(--panel-soft);
+    color: var(--muted);
+    font-weight: 700;
+    z-index: 1;
+}
+
+table.grid th:first-child,
+table.grid td:first-child {
+    text-align: left;
+    position: sticky;
+    left: 0;
+    background: var(--panel);
+}
+
+table.grid th:first-child {
+    background: var(--panel-soft);
+    z-index: 2;
+}
+
+table.grid input {
+    width: 92px;
+    min-height: 28px;
+    padding: 3px 6px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    font: inherit;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+table.grid input:hover {
+    border-color: var(--line);
+}
+
+table.grid input:focus {
+    border-color: var(--blue);
+    outline: none;
+    background: #ffffff;
+}
+
+table.grid input.changed {
+    background: #fff6dd;
+}
+
+table.grid tr.clickable {
+    cursor: pointer;
+}
+
+table.grid tr.clickable:hover td,
+table.grid tr.selected td {
+    background: #eef6ff;
+}
+
+#subList td:first-child {
+    white-space: normal;
+    min-width: 200px;
+}
+
+#invTable input {
+    width: 56px;
+}
+
+.subLayout {
+    display: grid;
+    grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+    gap: 16px;
+}
+
+.subEditor h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+.subEditor h4 {
+    margin: 18px 0 6px;
+    font-size: 14px;
+}
+
+.fieldGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 4px 12px;
+}
+
+.fieldGrid label {
+    margin-top: 6px;
+}
+
+.fieldGrid input,
+.fieldGrid select {
+    min-height: 32px;
+    padding: 4px 8px;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.pill {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+}
+
+.pill.out {
+    background: #fbe3e3;
+    border-color: #efb3b3;
+}
+
+.pill.reduced {
+    background: #fdf0d2;
+    border-color: #f1d08a;
+}
+
+.legacyList li {
+    margin-bottom: 10px;
+    line-height: 1.45;
+}
+
+.legacyList span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+
 @media (max-width: 980px) {
+    .assumptionsPage,
+    #subList td:first-child {
+    white-space: normal;
+    min-width: 200px;
+}
+
+#invTable input {
+    width: 56px;
+}
+
+.subLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .tabList {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
     .shell {
         grid-template-columns: 1fr;
         height: auto;
@@ -425,36 +671,40 @@ button:disabled {
     }
 }
 
-/* Numbered, collapsible resource hierarchy. */
-.resourcePage { max-width: 1200px; margin: 0 auto; }
-.resourceActions { display: flex; gap: 10px; margin-top: 16px; }
-.resourceTreeList { list-style: none; padding-left: 22px; margin: 8px 0; }
-#resourceTree > .resourceTreeList { padding-left: 0; }
-#resourceTree > .resourceTreeList > li { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; margin: 10px 0; padding: 12px; }
-.resourceTreeList summary { cursor: pointer; font-weight: 600; padding: 6px 0; overflow-wrap: anywhere; }
-.resourceFile { padding: 5px 0; line-height: 1.5; overflow-wrap: anywhere; }
-.resourceMeta { font-size: 0.85em; font-weight: 400; color: #526174; }
-.resourceActions button:disabled { opacity: 0.5; cursor: default; }
-@media (max-width: 680px) {
-    .resourcePage { padding: 14px; }
-    .resourceTreeList { padding-left: 12px; }
-}
-
-.substationToggle { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+/* grid layers on the map */
+.mapPanel { position: relative; }
+.substationToggle { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; }
 .substationToggle input { width: auto; margin: 0; }
-.substationMarkers { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
-.substationMarker { position: absolute; width: 24px; height: 24px; min-height: 0; padding: 0; border: 0; background: transparent; font-size: 24px; line-height: 24px; transform: translate(-50%, -50%); pointer-events: auto; text-shadow: -1px -1px white, 1px -1px white, -1px 1px white, 1px 1px white; }
-.substationMarker.good, .substationLegend .good { color: #14532d; }
-.substationMarker.partial, .substationLegend .partial { color: #c65d00; }
-.substationMarker.full, .substationLegend .full { color: #8b111b; }
-.substationMarker.unknown { color: #64748b; }
-.substationMarker:hover, .substationMarker:focus-visible { background: transparent; outline: 2px solid #152235; outline-offset: 2px; }
+.voltageLegend { font-size: 12px; }
+.substationMarkers { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+.substationMarker { position: absolute; width: 16px; height: 16px; min-height: 0; padding: 0; border: 0; background: transparent; font-size: 15px; line-height: 16px; transform: translate(-50%, -50%); pointer-events: auto; cursor: pointer; text-shadow: -1px -1px white, 1px -1px white, -1px 1px white, 1px 1px white; }
+/* green, orange, red that also differ in brightness: light, medium, very dark */
+.substationMarker.good, .substationLegend .good { color: #a7f3d0; text-shadow: -1px -1px #064e3b, 1px -1px #064e3b, -1px 1px #064e3b, 1px 1px #064e3b; }
+.substationMarker.partial, .substationLegend .partial { color: #f97316; text-shadow: -1px -1px #111827, 1px -1px #111827, -1px 1px #111827, 1px 1px #111827; }
+.substationMarker.full, .substationLegend .full { color: #7f1d1d; text-shadow: -1px -1px white, 1px -1px white, -1px 1px white, 1px 1px white, 0 0 3px white; }
+.substationLegend .good, .substationLegend .partial, .substationLegend .full { color: inherit; text-shadow: none; }
+.substationLegend .good::first-letter { color: #a7f3d0; text-shadow: -1px -1px #064e3b, 1px -1px #064e3b, -1px 1px #064e3b, 1px 1px #064e3b; }
+.substationLegend .partial::first-letter { color: #f97316; text-shadow: -1px -1px #111827, 1px -1px #111827, -1px 1px #111827, 1px 1px #111827; }
+.substationLegend .full::first-letter { color: #7f1d1d; }
+.substationMarker.partial, .substationMarker.full { font-size: 20px; }
+.substationMarker:hover, .substationMarker:focus-visible { background: transparent; outline: 2px solid #152235; outline-offset: 1px; }
 .substationLegend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; }
-.mapToolbar { flex-wrap: wrap; }
-.substationLegend span { background: transparent; } .substationLegend .unknown { color: #64748b; }
+.substationLegend span { background: transparent; }
 .transmissionLine { fill: none; stroke-width: 1.8; stroke-linecap: round; opacity: 0.85; pointer-events: stroke; }
+.transmissionLine.unknownVoltage { stroke-width: 1; }
+.transmissionLine.out { stroke-dasharray: 5 4; stroke-width: 2.2; opacity: 1; }
+.transmissionLine.dead { stroke-dasharray: 2 4; opacity: 0.9; }
+.transmissionLine:hover { stroke-width: 4; }
 .generationPlant { fill: #153e75; stroke: white; stroke-width: 1.5; cursor: pointer; }
-.generationPlant:hover, .generationPlant:focus { fill: #2563eb; stroke: #111827; outline: none; }
-#referenceStatus { font-size: 11px; color: #526174; }
-.topbar nav { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.topbar nav button { width: auto; min-height: 0; padding: 6px 10px; font-size: 13px; }
+.generationPlant.gridSource { fill: #0f766e; }
+.generationPlant.off { fill: #9ca3af; }
+.generationPlant:hover { stroke: #111827; }
+
+/* zoom and pan */
+#map { cursor: grab; }
+#map.dragging { cursor: grabbing; }
+#map.dragging .block { pointer-events: none; }
+.block, .transmissionLine, .generationPlant, .buildingDot { vector-effect: non-scaling-stroke; }
+.mapToolbar { z-index: 6; }                 /* above the substation markers (4) */
+.hoverCard { z-index: 8; }
+.mapButton { width: auto; min-height: 0; padding: 4px 10px; font-size: 12px; white-space: nowrap; }

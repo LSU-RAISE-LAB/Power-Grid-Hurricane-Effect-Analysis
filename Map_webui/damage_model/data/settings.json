@@ -1,0 +1,70 @@
+{
+  "flood_rise_rate_ft_per_h": 2.04,
+  "flood_decay_rate_ft_per_h": 0.44,
+  "tiger_dam_override_enabled": false,
+  "tiger_dam_override_ft": 1.5,
+  "default_fixed_depth_ft": 3.0,
+  "default_sea_level_ft": 48.0,
+  "surge_depth_ft_by_color": {
+    "N": {
+      "N": 0.0,
+      "B": 0.0,
+      "Y": 0.0,
+      "O": 0.0,
+      "R": 0.0,
+      "L": 0.0
+    },
+    "B": {
+      "N": 1.0,
+      "B": 3.0,
+      "Y": 0.0,
+      "O": 0.0,
+      "R": 0.0,
+      "L": 0.0
+    },
+    "Y": {
+      "N": 3.0,
+      "B": 4.5,
+      "Y": 6.0,
+      "O": 0.0,
+      "R": 0.0,
+      "L": 0.0
+    },
+    "O": {
+      "N": 6.0,
+      "B": 7.0,
+      "Y": 8.0,
+      "O": 9.0,
+      "R": 0.0,
+      "L": 0.0
+    },
+    "R": {
+      "N": 9.0,
+      "B": 12.66,
+      "Y": 16.32,
+      "O": 19.98,
+      "R": 23.64,
+      "L": 0.0
+    },
+    "L": {
+      "N": 0.0,
+      "B": 0.0,
+      "Y": 0.0,
+      "O": 0.0,
+      "R": 0.0,
+      "L": 0.0
+    }
+  },
+  "surge_depth_ft_by_color_note": "depth [color at this category][color at the category below]; colors: N none, B <3 ft, Y 3-6 ft, O 6-9 ft, R >9 ft, L levee",
+  "repair_cost_fraction_of_equipment": 0.75,
+  "accessory_box_cost_fraction_of_relay_panel": 0.3,
+  "disconnects_per_breaker": 2,
+  "surge_arrester_height_adds_transformer_height": true,
+  "unknown_voltage_windings_single_transformer": "remaining",
+  "outage_probability_threshold": 0.5,
+  "long_lead_time_days": 14,
+  "temporary_restoration_hours": 24,
+  "use_electrical_network": true,
+  "island_reach_large_generation": 3,
+  "island_reach_local_generation": 1
+}

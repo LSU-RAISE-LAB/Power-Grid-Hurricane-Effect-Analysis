@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outage estimate</title>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        .outagePage { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .outagePage h2 { margin-top: 28px; }
+        .outagePage td.num, .outagePage th.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .outagePage .hint { max-width: 900px; }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Current scenario</p>
+            <h1>Outage estimate</h1>
+        </div>
+        <nav>
+            <a href="../index.html">Dashboard</a>
+            <a href="./assumptions.html">Assumptions</a>
+        </nav>
+    </header>
+    <main class="outagePage">
+        <p class="hint" id="scenario">Loading…</p>
+        <div id="content"></div>
+    </main>
+<script>
+    const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const n = (v, d = 0) => (v === null || v === undefined || v === "" || Number.isNaN(Number(v))) ? "–"
+        : Number(v).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+    const CLASSES = [["residential", "Residential"], ["building", "Buildings (public, retail, …)"], ["industrial", "Industrial"]];
+
+    function scenarioText(sc) {
+        if (sc.source === "H") return `Hurricane category ${sc.category}`;
+        if (sc.source === "G") return sc.depth ? `Fixed flood depth ${sc.depth} ft` : "Flood depth per substation (uploaded CSV or default depth)";
+        if (sc.source === "S") return "Water level above sea level";
+        return sc.source;
+    }
+
+    function render(d) {
+        const T = d.modes.temporary, R = d.modes.repair;
+        document.getElementById("scenario").textContent =
+            `${scenarioText(d.scenario)}. Run a different scenario on the Dashboard page, then reload this page.`;
+        const row = (label, f, dec = 0) => `<tr><td>${label}</td><td class="num">${n(f(T), dec)}</td><td class="num">${n(f(R), dec)}</td></tr>`;
+        let h = `<h2>Estimate</h2>
+            <p class="hint">Two assumptions for how long the load of a flooded substation stays off.
+            <b>Temporary restoration:</b> the load is back ${n(d.temporary_restoration_hours)} h after the water has receded
+            (switching to other feeders, mobile equipment, drying out; change the hours under Assumptions → General settings),
+            but never later than the repair. <b>Until repaired:</b> the load stays off for the flood duration plus the longest
+            lead time of the damaged equipment. A substation that is out only because its feeders are out returns with the first of them.</p>
+            <div class="tableWrap"><table class="grid"><thead><tr><th></th><th class="num">Temporary restoration</th><th class="num">Until repaired</th></tr></thead><tbody>
+            ${row("Load out at the start [MW]", m => m.mw_total, 1)}
+            ${row("Hours until 50 % of that load is back", m => m.hours_to_50pct, 1)}
+            ${row("Hours until 90 % is back", m => m.hours_to_10pct, 1)}
+            ${CLASSES.map(([k, l]) => row(`Unserved energy, ${l.toLowerCase()} [MWh]`, m => m.mwh[k], 0)).join("")}
+            ${row("<b>Unserved energy, total [MWh]</b>", m => m.mwh_total, 0)}
+            ${row("Check: MWh ÷ (2 × hours to 50 %) [MW]", m => m.mw_from_mwh_over_2_t50, 1)}
+            ${row("Households out at the start", m => m.customers, 0)}
+            ${row("Household-hours without power", m => m.customer_hours, 0)}
+            </tbody></table></div>
+            <h2>Load out at the start, by type [MW]</h2>
+            <div class="tableWrap"><table class="grid"><thead><tr>${CLASSES.map(c => `<th class="num">${c[1]}</th>`).join("")}<th class="num">Total</th></tr></thead>
+            <tbody><tr>${CLASSES.map(c => `<td class="num">${n(T.mw[c[0]], 1)}</td>`).join("")}<td class="num">${n(T.mw_total, 1)}</td></tr></tbody></table></div>`;
+
+        h += `<h2>Recorded outages for comparison (EAGLE-I)</h2>`;
+        if (d.recorded.length) {
+            const extra = Object.keys(d.recorded[0]).filter(k => !["event", "parish", "baseline_customers", "peak_customers", "peak_time_utc",
+                "customer_hours", "est_mwh_unserved", "hours_to_50pct", "hours_to_10pct", "hours_to_5pct", "reported_share"].includes(k));
+            const keep = d.recorded.filter(r => ["East Baton Rouge", "ALL LISTED PARISHES"].includes(r.parish));
+            h += `<p class="hint">Customers without power as recorded by utilities, per parish (from flood_hazard\\outage_data\\eaglei_event_summary.csv).
+                Compare "peak customers" with "households out at the start" and "customer-hours" with "household-hours" above:
+                both count customers, so no load assumption is involved. The recorded MWh uses an assumed average load per customer.
+                Hurricane rows are dominated by wind damage to distribution lines, which this model does not include.</p>
+                <div class="tableWrap"><table class="grid"><thead><tr><th>Event</th><th>Parish</th><th class="num">Peak customers</th><th>Peak (UTC)</th>
+                <th class="num">Customer-hours</th><th class="num">Est. MWh</th><th class="num">Hours to 50 %</th><th class="num">Hours to 10 %</th>
+                ${extra.map(k => `<th class="num">${esc(k)}</th>`).join("")}</tr></thead><tbody>
+                ${keep.map(r => `<tr><td>${esc(r.event)}</td><td>${esc(r.parish)}</td><td class="num">${n(r.peak_customers)}</td><td>${esc(r.peak_time_utc)}</td>
+                <td class="num">${n(r.customer_hours)}</td><td class="num">${n(r.est_mwh_unserved)}</td><td class="num">${esc(r.hours_to_50pct)}</td>
+                <td class="num">${esc(r.hours_to_10pct)}</td>${extra.map(k => `<td class="num">${esc(r[k])}</td>`).join("")}</tr>`).join("")}
+                </tbody></table></div>`;
+        } else {
+            h += `<p class="hint">No recorded-outage summary found (flood_hazard\\outage_data\\eaglei_event_summary.csv).</p>`;
+        }
+
+        h += `<h2>Substations out or reduced (${d.substations.length})</h2>
+            <p class="hint">Load share: each census block's load is divided equally among the substations that feed it; a reduced substation counts half.</p>
+            <div class="tableWrap"><table class="grid"><thead><tr><th>Id</th><th>Substation</th><th>Status</th><th>Cause</th><th class="num">Depth [ft]</th>
+            <th class="num">Flood [h]</th><th class="num">Lead time [d]</th><th class="num">Back, temporary [h]</th><th class="num">Back, repaired [h]</th>
+            <th class="num">Load [MW]</th><th class="num">Households</th></tr></thead><tbody>
+            ${d.substations.map(s => `<tr><td>${s.id}</td><td>${esc(s.name)}</td><td>${s.status}</td><td>${s.cause}</td><td class="num">${n(s.depth_ft, 1)}</td>
+                <td class="num">${n(s.flood_duration_h, 1)}</td><td class="num">${n(s.lead_time_days, 0)}</td><td class="num">${n(s.t.temporary, 1)}</td>
+                <td class="num">${n(s.t.repair, 1)}</td><td class="num">${n(s.mw.residential + s.mw.building + s.mw.industrial, 2)}</td>
+                <td class="num">${n(s.customers, 0)}</td></tr>`).join("")}
+            </tbody></table></div>`;
+        document.getElementById("content").innerHTML = h;
+    }
+
+    fetch("/api/outage-estimate").then(r => r.json()).then(d => {
+        if (!d.success) throw new Error(d.error || "failed");
+        render(d);
+    }).catch(e => { document.getElementById("scenario").textContent = "Could not load the estimate: " + e.message; });
+</script>
+</body>
+</html>

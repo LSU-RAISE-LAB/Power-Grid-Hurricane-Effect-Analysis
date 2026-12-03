@@ -1,0 +1,8 @@
+group,code,cost_class,line_capacity_mva
+735kV,7,765kV,1500.0
+500kV,6,500kV,1000.0
+345kV,5,345kV,600.0
+220-287kV,4,230kV,380.0
+100-161kV,3,138kV,80.0
+under100kV,2,69kV,50.0
+unknown,1,230kV,
